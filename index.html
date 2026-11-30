@@ -519,7 +519,7 @@ const EXPS = [
     book: [], links: [["Big Buddha map", gmap("Big Buddha Phuket")], ["Karon Viewpoint map", gmap("Karon Viewpoint")]] },
   { id: "beach", toggle: "beach", img: "kamala", name: "Sunset beach club, Café del Mar Kamala", thb: 1500,
     what: "A Mediterranean-style beach club on Kamala Beach, 20 minutes north of Patong: an infinity pool, day beds and sofas on the sand, DJs and cocktails, with the sun setting straight over the Andaman Sea. You don't pay entry; you book a sofa or bed with a minimum spend and eat and drink it off.",
-    note: "Official list: sofa for 4 ฿8,000, bed for 4 ฿10,000, so about ฿1,500 pp for 6 across two spots. Smart-casual after sunset. Free swap: sunset at Promthep Cape.",
+    note: "Live for Sat 6 Feb, 6 guests (SevenRooms, 30 Nov 2026): restaurant table ฿1,000 pp, all food and drink credit, 2 hours max, so book 17:00 for the 18:30 sunset (pool access is listed only with beds). Beach bed and sofa for up to 8: ฿20,000 incl. ฿16,000 credit (฿3,333 pp), check in by 14:00. Pool (Oasis) bed: ฿30,000 incl. ฿24,000 credit. All non-refundable. Menu: Singha ฿200, cocktails ฿460–490, soft drinks ฿160, all incl. tax and service. Beach chic dress code. Free swap: sunset at Promthep Cape.",
     book: [["Café del Mar (official)", "https://phuket.cafedelmar.com/"]], links: [["Map", gmap("Cafe del Mar Phuket")]] },
   { id: "jetski", add: true, img: "jetski", name: "Guided jet ski island tour (half day)", thb: 3600,
     what: "You ride your own jet ski (2 people per ski) in a convoy behind a guide boat, crossing open sea to small islands off Phuket's east coast, with swim and photo stops. Quite different from renting a ski off the beach: licensed operators include a briefing, life jackets and insurance.",
@@ -712,7 +712,8 @@ const day3A = { id: "d3", tab: "Sat 6", sub: "Views + fight", title: "Saturday 6
     S("11:30", "Big Buddha", "45 m marble Buddha with views over Kata, Karon and Chalong. Dress code applies.", { map: "Big Buddha Phuket", cost: "free" }),
     S("12:45", "Karon Viewpoint", "Kata Noi, Kata and Karon beaches in one shot.", { map: "Karon Viewpoint" }),
     S("13:30", "Lunch by the sea", "Chalong seafood, or eat Indian back in Patong later.", { food: "chalong" }),
-    S("15:00", "Café del Mar, Kamala", "Pool, DJs, sunset around 18:30. Smart-casual after sunset.", { map: "Cafe del Mar Phuket", cost: "฿1,500 pp min spend" }),
+    S("15:30", "Kamala Beach", "Free public beach right next to Café del Mar: swim and chill first.", { map: "Kamala Beach Phuket", img: "kamala" }),
+    S("17:00", "Café del Mar: restaurant table for sunset", "฿1,000 pp minimum, all spent on food and drinks; table held 2 hours, so 17:00 covers the ~18:30 sunset. DJs, fire shows Fri to Sun. Beach chic dress code.", { map: "Cafe del Mar Phuket", cost: "฿1,000–1,500 pp" }),
     S("19:30", "Back to Patong, quick dinner", "", { food: "dinnerD2" }),
     S("21:00", "Muay Thai at Bangla Boxing Stadium", "Saturday card adds MMA and kickboxing. Book seats together a week ahead.", { map: "Bangla Boxing Stadium Patong", cost: "฿1,550 pp" }),
     S("00:00", "Last night on Bangla", "", { map: "Bangla Road Patong" })
@@ -724,7 +725,8 @@ const day3BC = { ...day3A, title: "Saturday 6 Feb · Old Town on CNY, Big Buddha
     S("11:45", "Big Buddha", "Dress code: shoulders and knees covered.", { map: "Big Buddha Phuket", cost: "free" }),
     S("13:00", "Karon Viewpoint", "", { map: "Karon Viewpoint" }),
     S("13:45", "Lunch", "", { food: "chalong" }),
-    S("15:30", "Café del Mar, Kamala", "Sunset around 18:30.", { map: "Cafe del Mar Phuket", cost: "฿1,500 pp min spend" }),
+    S("15:30", "Kamala Beach", "Free public beach right next to Café del Mar.", { map: "Kamala Beach Phuket", img: "kamala" }),
+    S("17:00", "Café del Mar: restaurant table for sunset", "฿1,000 pp minimum, all spent on food and drinks; table held 2 hours. Sunset around 18:30.", { map: "Cafe del Mar Phuket", cost: "฿1,000–1,500 pp" }),
     S("19:30", "Back to Patong, dinner", "", { food: "dinnerD2" }),
     S("21:00", "Muay Thai at Bangla Boxing Stadium", "", { map: "Bangla Boxing Stadium Patong", cost: "฿1,550 pp" }),
     S("23:30", "Pack tonight", "Early start tomorrow. 7 kg cabin bags only on the way home unless you add bags.", {})
