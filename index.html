@@ -395,7 +395,7 @@ footer.foot p { max-width: 90ch; }
 </div>
 
 <footer class="foot wrap">
-  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Phi Phi boat prices are live from GetYourGuide, Viator, Boat and Beyond and Phuket All Tours, captured 29 Nov 2026 23:07–23:45 EST (marketplace prices are "from" prices, USD at ECB $1 = ฿33.93); operator ratings from Google Maps via SerpApi. Klook blocked automated access. Other activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%.</p>
+  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Phi Phi boat prices are live from GetYourGuide, Viator, Boat and Beyond and Phuket All Tours, captured 29 Nov 2026 23:07–23:45 EST (marketplace prices are "from" prices, USD at ECB $1 = ฿33.93); operator ratings from Google Maps via SerpApi. Klook blocked automated access; date-specific totals come from pages saved by hand on 30 Nov 2026 (GetYourGuide for Sat 6 Feb, Viator Simba for Fri 5 Feb). Other activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%.</p>
   <p>Photos are openly licensed images from Wikimedia Commons and Wikipedia; each one's author and licence show when you enlarge it. They illustrate the place or dish, not the exact restaurant or operator.</p>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="x" id="lb-x" aria-label="Close">×</button><div class="box" id="lb-box"></div></div>
@@ -698,7 +698,7 @@ const day1 = { id: "d1", tab: "Thu 4", sub: "Arrive", title: "Thursday 4 Feb · 
   ] };
 const day2 = { id: "d2", tab: "Fri 5", sub: "Phi Phi", title: "Friday 5 Feb · Phi Phi by speedboat (Chinese New Year's Eve)", line: "Full day on the water, then the big night out.",
   slots: [
-    S("07:15", "Hotel pickup to the pier", "Shared van from Patong (pick the pickup option when booking). Pack swimwear, towel, reef-safe sunscreen, dry bag, ฿400 cash for the park fee, motion-sickness tablets.", { cost: "฿1,825 pp incl. park fee" }),
+    S("07:15", "Hotel pickup to the pier", "Shared van, 07:00–08:00 (included in this option). Pack swimwear, towel, reef-safe sunscreen, dry bag, motion-sickness tablets.", { cost: "฿2,596 pp incl. pickup + park fee" }),
     S("09:00", "Speedboat leaves", "Briefing, then Maya Bay (walk the boardwalk, no swimming), Pileh Lagoon, Viking Cave, Monkey Beach.", { map: "Maya Bay Phi Phi" }),
     S("12:30", "Lunch on Phi Phi Don", "Buffet included. Ask the operator for vegetarian plates when booking.", { img: "phiphidon" }),
     S("14:00", "Bamboo Island", "Powder-white sand and shallow turquoise water.", { map: "Bamboo Island Phi Phi", img: "bamboo" }),
@@ -786,7 +786,7 @@ const d2Private = (b, last) => [
 ];
 const DAY2 = {
   shared: [
-    S("07:15", "Hotel pickup to the pier", "Shared van from Patong (pick the pickup option when booking). Pack swimwear, towel, reef-safe sunscreen, dry bag, ฿400 cash for the park fee, motion-sickness tablets.", { cost: "฿1,825 pp incl. park fee" }),
+    S("07:15", "Hotel pickup to the pier", "Shared van, 07:00–08:00 (included in this option). Pack swimwear, towel, reef-safe sunscreen, dry bag, motion-sickness tablets.", { cost: "฿2,596 pp incl. pickup + park fee" }),
     S("09:00", "Speedboat leaves", "Briefing, then Maya Bay (walk the boardwalk, no swimming), Pileh Lagoon, Viking Cave, Monkey Beach.", { map: "Maya Bay Phi Phi" }),
     S("12:30", "Lunch on Phi Phi Don", "Buffet included. Ask the operator for vegetarian plates when booking.", { img: "phiphidon" }),
     S("14:00", "Bamboo Island", "Powder-white sand and shallow turquoise water.", { map: "Bamboo Island Phi Phi", img: "bamboo" }),
@@ -794,12 +794,31 @@ const DAY2 = {
     ...d2Night("19:30", "22:00")
   ],
   sharedPrem: [
-    S("07:15", "Hotel pickup", "Included. Pack swimwear, reef-safe sunscreen, dry bag; park fees and snorkel gear are included.", { cost: "฿3,698 pp all in" }),
+    S("07:15", "Hotel pickup", "Included. Pack swimwear, reef-safe sunscreen, dry bag; park fees and snorkel gear are included.", { cost: "฿3,694 pp all in" }),
     S("08:45", "Premium speedboat leaves", "Briefing, then Maya Bay (boardwalk, no swimming), Pileh Lagoon, Viking Cave, Monkey Beach.", { map: "Maya Bay Phi Phi" }),
     S("12:30", "Seaview lunch at a beachfront resort", "Halal buffet with sea views. Ask for vegetarian plates when booking.", { img: "phiphidon" }),
     S("14:00", "Bamboo Island", "Powder-white sand and shallow turquoise water.", { map: "Bamboo Island Phi Phi", img: "bamboo" }),
     S("17:00", "Back at the marina, van to Patong", "At the stay around 18:00. Shower and nap.", {}),
     ...d2Night("19:30", "22:00")
+  ],
+  sunrise: [
+    S("05:00", "Hotel pickup (included)", "Early one: pack swimwear, sunscreen and a dry bag the night before.", { cost: "฿5,726 pp all in" }),
+    S("06:00", "Leave Phuket Boat Lagoon Marina", "Breakfast on board as the sun comes up.", { img: "speedboat" }),
+    S("07:15", "Maya Bay, among the first boats", "About an hour on the sand before the day-tour crowds (no swimming in the bay).", { map: "Maya Bay Phi Phi" }),
+    S("08:45", "Pileh Lagoon, Monkey Beach, snorkel stops", "Route per the operator on the day.", { map: "Pileh Lagoon", img: "pileh" }),
+    S("12:30", "Buffet lunch at Soho Pool Club", "Back at Boat Lagoon. Ask for vegetarian plates when booking.", { map: "Soho Pool Club Boat Lagoon Phuket", img: false }),
+    S("14:00", "Van back to the stay", "At the stay around 15:00. Long nap.", {}),
+    ...d2Night("19:30", "22:00")
+  ],
+  jbShared: [
+    S("07:00", "Hotel pickup (included)", "Bring ฿720 cash per person for the three park fees.", { cost: "฿5,133 pp incl. park fees" }),
+    S("08:30", "Panak Island and the hongs by canoe", "A paddler takes you through sea caves into hidden lagoons. All times approximate.", { map: "Panak Island Phang Nga", img: "hongcave" }),
+    S("10:30", "James Bond Island", "Khao Phing Kan and the needle rock of Ko Tapu.", { map: "James Bond Island", img: "jamesbond" }),
+    S("11:30", "Lunch at Koh Panyi stilt village", "", { map: "Koh Panyi", img: "panyi" }),
+    S("13:30", "Bamboo Island", "Powder-white sand and shallow turquoise water.", { map: "Bamboo Island Phi Phi", img: "bamboo" }),
+    S("14:30", "Phi Phi Don, Monkey Bay, Maya Bay and Pileh (quick passes)", "About 10 minutes each at Phi Phi Leh and Pileh.", { map: "Maya Bay Phi Phi" }),
+    S("16:30", "Khai Nok Island, then back", "At the stay around 18:30.", { map: "Khai Island Phuket" }),
+    ...d2Night("20:00", "22:30")
   ],
   privGYG: b => d2Private(b, S("13:30", "Khai Island (or Bamboo)", "White sand and clear water for snorkelling. Ask the crew to swap in Bamboo Island if you prefer.", { map: "Khai Island Phuket" })),
   privBamboo: b => d2Private(b, S("13:30", "Bamboo Island", "Powder-white sand, shallow turquoise water, much quieter than the main stops.", { map: "Bamboo Island Phi Phi", img: "bamboo" })),
@@ -829,8 +848,8 @@ const DAY2 = {
 };
 function day2For(b) {
   const slots = typeof DAY2[b.id] === "function" ? DAY2[b.id](b) : DAY2[b.id];
-  const sub = b.id === "phangnga" ? "Phi Phi + caves" : "Phi Phi";
-  const how = b.id === "shared" ? "by shared speedboat" : b.id === "phangnga" ? "+ Phang Nga Bay by private boat" : "by private speedboat";
+  const sub = ["phangnga", "jbShared"].includes(b.id) ? "Phi Phi + caves" : "Phi Phi";
+  const how = ({ shared: "by shared speedboat", sharedPrem: "by premium shared speedboat", sunrise: "at sunrise, small group", jbShared: "+ James Bond Island by speedboat", phangnga: "+ Phang Nga Bay by private boat" })[b.id] || "by private speedboat";
   return { ...day2, sub, title: `Friday 5 Feb · Phi Phi ${how} (Chinese New Year's Eve)`, slots };
 }
 const PLAN = { A: [day1, day2, day3A, day4A], B: [day1, day2, day3BC, day4B], C: [day1, day2, day3BC, day4C, day5C] };
@@ -843,23 +862,23 @@ const OPTS = {
 };
 
 /* ---------------- Phi Phi day: boat options ----------------
-   Captured live 29 Nov 2026 23:07–23:45 EST (data/phiphi_tours_marketplaces_20261129-2345.csv, data/phiphi_private_boats_20261129-2308.csv,
+   Captured live 29 Nov 2026 23:07–23:45 EST, then date-specific totals for 6 adults from pages Aakash saved on 30 Nov 2026 (_reference/GetYourGuide, Klook, Viator; data/phiphi_saved_pages_20261130.csv) (data/phiphi_tours_marketplaces_20261129-2345.csv, data/phiphi_private_boats_20261129-2308.csv,
    data/phiphi_operator_google_20261129-2345.csv). USD at ECB 27 Nov 2026: $1 = ฿33.93. Marketplace prices are "from" prices, not checked for Feb 5. */
 const PAT = "https://www.phuketalltours.com/phuket-private-boat-charter/privare-speedboat-charters-service.htm";
 const BOATS = [
-  { id: "shared", short: "Shared: Phi Phi + Bamboo", lab: "shared boat", tag: "Cheapest · most reviewed", kind: "Shared speedboat, 35–70 people", img: "mayabay",
-    gallery: ["mayabay", "bamboo", "phiphidon", "speedboat"], ppFixed: 1825, early: "No, peak hours", back: "~18:30",
+  { id: "shared", short: "Shared: Phi Phi + Bamboo", lab: "shared boat", tag: "Most reviewed", kind: "Shared speedboat, 35–70 people", img: "mayabay",
+    gallery: ["mayabay", "bamboo", "phiphidon", "speedboat"], ppFixed: 2596, early: "No, peak hours", back: "~18:30",
     trust: "GetYourGuide 4.6 · 22,696 reviews", trusted: true,
     name: "Shared speedboat: Phi Phi, Maya Bay + Bamboo Island (One Asia)",
     what: "The most-booked Phi Phi day trip on GetYourGuide. A big shared speedboat from Phuket: Maya Bay (the beach from the film The Beach), Pileh Lagoon, Viking Cave, Monkey Beach, a buffet lunch on Phi Phi Don, then Bamboo Island.",
     stops: ["Maya Bay: walk the boardwalk (no swimming in the bay)", "Pileh Lagoon: short swim stop", "Viking Cave: seen from the boat, no entry", "Monkey Beach", "International buffet lunch on Phi Phi Don (halal menu)", "Bamboo Island"],
-    incl: ["Hotel pickup and drop-off in Phuket (pick that option)", "Speedboat, guide, mask and snorkel", "Buffet lunch, water, juice, fruit", "Seasickness pills on request"],
-    ask: ["฿400 pp park fee, paid in cash on the day (counted here)", "Towel, tips", "Vegetarian plates at lunch (ask when booking)"],
-    good: "Huge review count, cheapest, free cancellation up to 24 h.", watch: "Big boat (35–70 people), fixed timetable, Maya Bay at its busiest, short stops.",
-    src: "Live: GetYourGuide, provider One Asia Corporation, from $42 pp (promo, was $56) = ฿1,425 + ฿400 park fee. Captured 29 Nov 2026 23:42 EST. Not checked for Feb 5.",
+    incl: ["Shared hotel pickup and drop-off (07:00–08:00)", "National park fee (in this option)", "Speedboat, guide, mask and snorkel", "Buffet lunch, water, juice, fruit"],
+    ask: ["Towel, tips", "Vegetarian plates at lunch (ask when booking)", "Klook sells similar tours from ₹2,138–2,874 pp, excluding pickup and park fee; Klook's Khai tour has a vegetarian buffet option"],
+    good: "Huge review count, free cancellation up to 24 h. Sea Angel (4.4, 2,272 reviews) is ฿200 cheaper with pickup and park fee: ฿2,396.", watch: "Big boat (35–70 people), fixed timetable, Maya Bay at its busiest, short stops.",
+    src: "Saved page, 30 Nov 2026: GetYourGuide, One Asia Corporation, \"Day Trip with Shared Transfer including National Park Fee\", $459.00 for 6 adults on Sat 6 Feb = $76.50 = ฿2,596 pp. The $42 promo did not apply.",
     book: [["GetYourGuide", "https://www.getyourguide.com/phuket-l32123/phuket-phi-phi-and-bamboo-island-trip-with-buffet-lunch-t431461/"]] },
-  { id: "sharedPrem", short: "Premium shared: V. Marine", lab: "premium shared boat", tag: "Best rated", kind: "Shared premium speedboat, smaller group", img: "bamboo",
-    gallery: ["bamboo", "mayabay", "pileh", "phiphidon"], ppFixed: 3698, early: "No", back: "~18:00",
+  { id: "sharedPrem", short: "Premium shared: V. Marine", lab: "premium shared boat", tag: "Recommended", kind: "Shared premium speedboat, max 28", img: "bamboo",
+    gallery: ["bamboo", "mayabay", "pileh", "phiphidon"], ppFixed: 3694, early: "No", back: "~18:00",
     trust: "GetYourGuide 4.8 · 2,032 · Viator 4.8 · 3,562 · Google 4.8 · 486", trusted: true,
     name: "Premium shared day trip: Phi Phi + Bamboo with seaview lunch (V. Marine)",
     what: "A more comfortable shared tour from one of Phuket's best-reviewed operators: a premium speedboat with an onboard restroom, lunch at a 4.5-star beachfront resort instead of a crowded buffet hall, new snorkel mouthpieces, and park fees and insurance included.",
@@ -867,10 +886,21 @@ const BOATS = [
     incl: ["Hotel pickup and drop-off from Phuket", "National park fees", "Resort buffet lunch, fruit, soft drinks", "Snorkel gear with new mouthpieces, fins, life jackets", "Accident insurance, restroom on board, anti-seasick pills"],
     ask: ["Alcohol, towel, tips", "Exact group size on Feb 5"],
     good: "Best reviews across 3 sites; everything included; free cancellation up to 24 h.", watch: "Still a shared boat and a fixed timetable.",
-    src: "Live: GetYourGuide, provider V. Marine Tour, from $109 pp incl. park fees = ฿3,698. Captured 29 Nov 2026 23:42 EST. Viator lists the same operator from $96 + ฿400 park fee (about the same). Not checked for Feb 5.",
+    src: "Saved page, 30 Nov 2026: GetYourGuide, V. Marine Tour, $653.16 for 6 adults on Sat 6 Feb = $108.86 = ฿3,694 pp, park fees and pickup included. Viator lists it from $84.69 + ฿400 park fee (≈ ฿3,274; date not picked).",
     book: [["GetYourGuide", "https://www.getyourguide.com/phuket-l32123/phi-phi-bamboo-islands-small-group-tour-from-phuket-t144960/"], ["Viator", "https://www.viator.com/tours/Phuket/Phi-Phi-Island-Adventure-Day-Trip-by-Speedboat-from-Phuket-with-Lunch/d349-27424P2"]] },
+  { id: "sunrise", short: "Sunrise small group: Simba", lab: "sunrise small group", tag: "Maya Bay first", kind: "Premium small group, max 18, 06:00 start", img: "mayabay",
+    gallery: ["mayabay", "pileh", "speedboat", "longtail"], ppFixed: 5726, early: "Yes, among the first boats", back: "~15:00",
+    trust: "Viator 4.9 · 1,616 · Google 4.9 · 1,271", trusted: true,
+    name: "Phi Phi sunrise small-group speedboat (Simba Sea Trips)",
+    what: "The early-bird premium tour: pickup around 05:00, breakfast on board as you leave Phuket Boat Lagoon Marina at 06:00, and you're among the first people on Maya Bay's sand before the day-tour crowds. Then Pileh Lagoon, Monkey Beach and snorkelling, with a buffet lunch back at the Soho Pool Club. You're home by mid-afternoon.",
+    stops: ["Phuket Boat Lagoon Marina, breakfast on board", "Maya Bay, among the first boats (about 1 hour)", "Pileh Lagoon", "Monkey Beach", "Snorkel stops", "Buffet lunch at Soho Pool Club, Boat Lagoon"],
+    incl: ["Free pickup and drop-off anywhere in Phuket (from ~05:00)", "National park fees", "Breakfast and lunch", "Water, soft drinks, coffee, tea, fruit, snacks, WiFi on board", "Snorkel gear"],
+    ask: ["Alcohol, tips", "Only 8 spots were left for Fri 5 Feb when saved: we need 6"],
+    good: "Maya Bay without the crowds, all inclusive, back by ~15:00 with time to nap before the CNY Eve night out.", watch: "05:00 pickup the morning after the first night.",
+    src: "Saved page, 30 Nov 2026: Viator, $168.77 per person for Fri 5 Feb 2027 (06:00 start, \"only 8 spots left\") = ฿5,726 pp. Klook lists Simba's sunrise tour from ₹15,295 pp.",
+    book: [["Viator", "https://www.viator.com/tours/Phuket/Phi-Phi-Sunrise-by-Simba-Sea-Trips/d349-85890P5"]] },
   { id: "privGYG", short: "Private: Phuket Private Boats", lab: "private boat", tag: "Best value private", kind: "Private speedboat, your 6 only (up to 8)", img: "pileh",
-    gallery: ["pileh", "mayabay", "ppview", "speedboat"], boat: 31962, fee: 400, early: "Yes, you set the time", back: "~17:00",
+    gallery: ["pileh", "mayabay", "ppview", "speedboat"], boat: 31946, fee: 400, early: "Yes, you set the time", back: "~17:00",
     trust: "GetYourGuide 4.7 · 25 reviews (not found on Google Maps)", trusted: true,
     name: "Private speedboat: Phi Phi, Maya Bay + Khai (Phuket Private Boats)",
     what: "Your own speedboat and crew, booked through GetYourGuide so you get free cancellation and platform support. You set the route and timing: Maya Bay early, a long Pileh Lagoon swim, the Phi Phi Viewpoint, and your own music.",
@@ -878,7 +908,7 @@ const BOATS = [
     incl: ["Private speedboat, captain and crew, up to 8 people", "Private pickup and drop-off from anywhere in Phuket", "Lunch, seasonal fruit, snorkel gear, life jackets, guide, insurance"],
     ask: ["฿400 pp park fee, paid on the spot (counted here)", "Alcohol, tips", "Swap Khai for Bamboo Island if you prefer"],
     good: "Private boat with transport and lunch included, plus free cancellation.", watch: "Only 25 reviews; the operator didn't show up on Google Maps.",
-    src: "Live: GetYourGuide, provider Phuket Private Boats, from $942 per group up to 8 = ฿31,962 ÷ 6 + ฿400 park fee. Captured 29 Nov 2026 23:43 EST. Not checked for Feb 5.",
+    src: "Saved page, 30 Nov 2026: GetYourGuide, Phuket Private Boats, $941.51 for 6 on Sat 6 Feb = ฿31,946 ÷ 6 + ฿400 park fee paid on the spot.",
     book: [["GetYourGuide", "https://www.getyourguide.com/phuket-l32123/private-vip-speed-boat-charter-to-maya-bay-khai-islands-t550903/"]] },
   { id: "premium", short: "Private premium: Boat and Beyond", lab: "premium private boat", tag: "Most comfortable", kind: "Private premium speedboat, 08:30–18:30", img: "speedboat",
     gallery: ["speedboat", "mayabay", "pileh", "longtail"], boat: 29900, fee: 400, extra: 500, early: "No (leaves 08:30)", back: "~19:30",
@@ -902,17 +932,17 @@ const BOATS = [
     good: "About ₹4k per person cheaper than the trusted private boats.", watch: "Unverified operator, direct booking, inclusions not stated.",
     src: "Live: Phuket All Tours, ฿23,000 per boat, captured 29 Nov 2026 23:08 EST. Not found on Google Maps (SerpApi, 23:45 EST).",
     book: [["Phuket All Tours", PAT]] },
-  { id: "phangnga", short: "Private: Phi Phi + Phang Nga caves", lab: "private + Phang Nga (unverified)", tag: "Caves · unverified", kind: "Private speedboat, your 6 only (max 8)", img: "jamesbond",
-    gallery: ["jamesbond", "hongcave", "panyi", "mayabay"], boat: 37000, fee: 700, early: "Yes, if you leave ~07:15", back: "~18:30",
-    trust: "No reviews found: not on Google Maps", trusted: false,
-    name: "Private speedboat: Phi Phi + Phang Nga Bay sea caves (Phuket All Tours)",
-    what: "Two famous bays in one long day. Phi Phi in the morning, then Phang Nga Bay: canoe through sea caves into hidden lagoons (hongs), James Bond Island (Khao Phing Kan) and Koh Panyi, a Muslim fishing village on stilts. A shared Phi Phi + James Bond + Bamboo tour also exists on Viator from $130 pp (4,068 operator reviews) if you want this route with a well-reviewed company.",
-    stops: ["Maya Bay, Pileh Lagoon, Monkey Beach, Loh Samah Bay", "Lunch on Phi Phi Don", "Panak Island and Tamlod Cave: canoe into the sea caves", "James Bond Island (Khao Phing Kan)", "Koh Panyi stilt village"],
-    incl: ["Private speedboat with captain and crew, max 8 people", "Price is for the whole boat"],
-    ask: ["Park fees: ฿400 Phi Phi + ~฿300 Phang Nga (counted; Phang Nga figure unverified)", "Sea-cave canoe with paddler: often paid on the spot, ~฿300–500 pp (approx, not counted)", "Lunch, fuel surcharge, time at each stop"],
-    good: "The only way to get real caves and Phi Phi in one day.", watch: "Unverified operator; very long day with lots of boat time before the Chinese New Year's Eve night out.",
-    src: "Live: Phuket All Tours, ฿37,000 per boat, captured 29 Nov 2026 23:08 EST. Not found on Google Maps (SerpApi, 23:45 EST).",
-    book: [["Phuket All Tours", PAT], ["Viator shared alternative", "https://www.viator.com/tours/Phuket/Phi-Phi-James-Bond-and-Bamboo-Islands-by-Catamaran-from-Phuket/d349-110534P1386"]] }
+  { id: "jbShared", short: "Caves + Phi Phi (shared)", lab: "Phi Phi + James Bond (shared)", tag: "Caves", kind: "Shared speedboat, max 30, 10 hours", img: "hongcave",
+    gallery: ["hongcave", "jamesbond", "panyi", "bamboo"], ppFixed: 5133, early: "No", back: "~18:30",
+    trust: "Operator 4,068 Tripadvisor reviews (this tour itself has none yet)", trusted: true,
+    name: "Phi Phi + James Bond + Bamboo by speedboat, with sea-cave canoeing",
+    what: "Phang Nga Bay and Phi Phi in one long day: canoe through the sea caves into the hongs (hidden lagoons), James Bond Island, lunch at Koh Panyi stilt village, then Bamboo Island, Phi Phi Don and quick passes of Maya Bay and Pileh Lagoon, finishing at Khai Nok.",
+    stops: ["Panak Island (20 min)", "Hongs of Phang Nga by canoe (1 h)", "James Bond Island (50 min)", "Koh Panyi stilt village, lunch", "Bamboo Island (50 min)", "Phi Phi Don (1 h)", "Monkey Bay, Phi Phi Leh, Pileh Lagoon (about 10 min each)", "Khai Nok Island (1 h)"],
+    incl: ["Hotel pickup and drop-off in Phuket", "Lunch, drinks and snacks on board", "Canoeing at Hong Lagoon", "Snorkel gear, life jackets, guide, insurance"],
+    ask: ["Park fees paid in cash: ฿400 Phi Phi + ฿300 James Bond + ฿20 Khai (all counted here)", "Towel, fins, tips", "Maya Bay and Pileh are only ~10 min each"],
+    good: "Real caves plus Phi Phi from an operator with thousands of reviews, cheaper than a private boat.", watch: "Very long day; Maya Bay and Pileh are brief; this specific tour is new on Viator.",
+    src: "Saved page, 30 Nov 2026: Viator, from $130.05 pp (date not picked) = ฿4,413 + ฿720 park fees = ฿5,133 pp.",
+    book: [["Viator", "https://www.viator.com/tours/Phuket/Phi-Phi-James-Bond-and-Bamboo-Islands-by-Catamaran-from-Phuket/d349-110534P1386"]] }
 ];
 const boatPP = b => b.ppFixed || Math.round(b.boat / 6) + b.fee + (b.extra || 0);
 const curBoat = () => BOATS.find(b => b.id === state.boat) || BOATS[0];
