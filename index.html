@@ -542,7 +542,7 @@ const EXPS = [
     what: "Phuket's best-known cabaret, in Patong: about 70 minutes of big, glitzy production numbers by kathoey (transgender) performers, with feathers, sequins, lip-sync and dance routines from Broadway and Bollywood to K-pop. Light, funny and family-friendly. After the show, performers pose outside for photos and expect a tip (about ฿100).",
     note: "From about ฿800 for regular seats. Shows run several times each evening (often about 18:00, 19:45 and 21:30; confirm). A good warm-up before Bangla.",
     book: BOOK("Simon Cabaret Phuket"), links: [["Map", gmap("Simon Cabaret Phuket")]] },
-  { id: "massage", add: true, img: "massage", name: "Thai massage, 1 hour", thb: 400,
+  { id: "massage", core: true, img: "massage", name: "Thai massage, 1 hour", thb: 400,
     what: "Traditional Thai massage is done fully clothed on a floor mat: pressure along the body's lines plus assisted yoga-like stretches. Foot massage and oil massage are gentler options. Great the day after the speedboat.",
     note: "About ฿300–400 at street-side shops in Patong. Pick a clean shop with a price board; tip ฿50–100. No booking needed.",
     book: [], links: [["Map: massage near Patong", gmap("Thai massage Patong")]] },
@@ -691,7 +691,8 @@ const day1 = { id: "d1", tab: "Thu 4", sub: "Arrive", title: "Thursday 4 Feb · 
     S("10:50", "Land at Phuket (HKT)", "DEL lands 10:50, HYD lands 11:30. Immigration 30–60 min (busy on CNY week). Keep the TDAC, return ticket and hotel booking handy.", { map: "Phuket International Airport" }),
     S("12:15", "SIM + a little cash, then the van", "Buy an eSIM or airport SIM. Change only ฿1,000–2,000 at the airport (rates 6–9% worse). Counter minibus for the group about ฿1,400.", { route: ["Phuket International Airport", "Patong Beach"], cost: "฿233 pp" }),
     S("13:30", "Late lunch near Banzaan Market", "Easy Thai classics around Soi Banzaan behind Jungceylon.", { food: "banzaan", map: "Banzaan Fresh Market Patong" }),
-    S("14:30", "Check in and rest", "Most check-ins open 14:00.", {}),
+    S("14:30", "Check in and freshen up", "Most check-ins open 14:00.", {}),
+    S("15:30", "Thai massage, 1 hour", "The best fix after the overnight flight. Street shops around Patong charge about ฿300–400 (approx); pick a clean one with a price board, tip ฿50–100. Foot massage if you want it gentler.", { map: "Thai massage Patong", img: "massage", cost: "฿400 pp" }),
     S("17:00", "Patong Beach, sunset ~18:30", "Swim, chairs, chill. Kalim Beach at the north end is quieter for photos. Skip the jet ski stands on the beach.", { map: "Patong Beach" }),
     S("19:30", "Dinner", "Seafood or Indian, both close to Bangla.", { food: "dinnerD1" }),
     S("21:30", "Bangla Road, first walk", "Bars and live music. Agree drink prices up front and ignore touts selling shows.", { map: "Bangla Road Patong", cost: "฿600–900 pp" }),
@@ -994,13 +995,13 @@ function budget(opt, from) {
   const stay = STAYS.find(s => s.id === state.stay) || STAYS[0];
   const stayPP = (stay.total + stay.rides) / 6;
   const bkkHotel = opt === "C" ? (BKK_STAYS.find(s => s.id === state.bkkStay) || BKK_STAYS[0]).total / 6 : 0;
-  const core = boatPP(curBoat()) + 1550 + (state.beach ? 1500 : 0);
+  const core = boatPP(curBoat()) + 1550 + 400 + (state.beach ? 1500 : 0);
   const addThb = EXPS.filter(e => e.add && state.adds.has(e.id)).reduce((a, e) => a + e.thb, 0);
   const daily = 233 + o.transferOut + 400 + 750 + o.foodDays * 800 + o.nightlife + (state.fee ? 450 : 0);
   const lines = [
     ["Flights", out + hop + ret],
     ["Stay share (incl. rides)", stayPP + bkkHotel],
-    ["Phi Phi (" + curBoat().lab + "), Muay Thai" + (state.beach ? ", beach club" : ""), core * FX],
+    ["Phi Phi (" + curBoat().lab + "), Muay Thai, massage" + (state.beach ? ", beach club" : ""), core * FX],
     ["Food, drinks, transfers, SIM", daily * FX],
     ...(o.bkk ? [["Bangkok food, rides, sights", o.bkk * FX]] : []),
     ...(addThb ? [["Add-on experiences", addThb * FX]] : [])
