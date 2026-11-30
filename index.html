@@ -164,6 +164,7 @@ details.alts[open] summary { margin-bottom: 8px; }
 /* Experiences */
 .boatbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .boatbar button { flex: 1 1 130px; min-width: 0; display: grid; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+.boatbar button:disabled { opacity: .45; cursor: not-allowed; }
 .boatbar button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
 .boatbar b { font-size: 13.5px; line-height: 1.25; }
 .boatbar small { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
@@ -322,7 +323,7 @@ footer.foot p { max-width: 90ch; }
 
 <div class="band">
   <div class="wrap">
-    <div class="eyebrow">HYD · DEL → HKT · Thu 4 to Sun 7 Feb 2027 · 6 travellers</div>
+    <div class="eyebrow" id="eyebrow">HYD · DEL → HKT · Thu 4 to Sun 7 Feb 2027 · 6 travellers</div>
     <h1>Phuket Boys Trip</h1>
     <p>Pick an option. Flights, stays, the day-by-day plan and the budget below all switch to match it. Prices are live snapshots from 29 Nov 2026 and nothing is booked.</p>
     <div class="facts">
@@ -338,9 +339,14 @@ footer.foot p { max-width: 90ch; }
   <div class="tickets" id="tickets" role="group" aria-label="Trip option"></div>
 
   <div class="controls">
+    <div><span class="ctl-label">Group</span><span class="seg" id="size-seg" role="group" aria-label="Group size">
+      <button type="button" data-size="6" aria-pressed="true">6 people</button>
+      <button type="button" data-size="8" aria-pressed="false">8 people</button>
+    </span></div>
     <div><span class="ctl-label">Flying from</span><span class="seg" id="from-seg" role="group" aria-label="Flying from">
       <button type="button" data-from="HYD" aria-pressed="true">Hyderabad (5)</button>
       <button type="button" data-from="DEL" aria-pressed="false">Delhi (1)</button>
+      <button type="button" data-from="PNQ" aria-pressed="false" hidden>Pune (2)</button>
     </span></div>
     <div><span class="ctl-label">Food</span><span class="seg" id="diet-seg" role="group" aria-label="Food filter">
       <button type="button" data-diet="all" aria-pressed="true">All</button>
@@ -357,7 +363,7 @@ footer.foot p { max-width: 90ch; }
       </section>
 
       <section class="card" id="stay-card">
-        <header><h2>Where to stay</h2><span class="sub">Phuket, Thu 4 to Sun 7 Feb (3 nights) · tap to select</span></header>
+        <header><h2>Where to stay</h2><span class="sub" id="stay-sub">Phuket, Thu 4 to Sun 7 Feb (3 nights) · tap to select</span></header>
         <div class="stays" id="stays"></div>
         <div id="bkk-stay"></div>
       </section>
@@ -401,7 +407,7 @@ footer.foot p { max-width: 90ch; }
 </div>
 
 <footer class="foot wrap">
-  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Phi Phi boat prices are live from GetYourGuide, Viator, Boat and Beyond and Phuket All Tours, captured 29 Nov 2026 23:07–23:45 EST (marketplace prices are "from" prices, USD at ECB $1 = ฿33.93); operator ratings from Google Maps via SerpApi. Klook blocked automated access; date-specific totals come from pages saved by hand on 30 Nov 2026 (GetYourGuide for Sat 6 Feb, Viator Simba for Fri 5 Feb). Other activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%.</p>
+  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Phi Phi boat prices are live from GetYourGuide, Viator, Boat and Beyond and Phuket All Tours, captured 29 Nov 2026 23:07–23:45 EST (marketplace prices are "from" prices, USD at ECB $1 = ฿33.93); operator ratings from Google Maps via SerpApi. Klook blocked automated access; date-specific totals come from pages saved by hand on 30 Nov 2026 (GetYourGuide for Sat 6 Feb, Viator Simba for Fri 5 Feb). Other activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%. Group of 8: Pune flights from ixigo and 8-person stays from Booking.com and Airbnb, captured 30 Nov 2026; the Lime Hotel 4-room price and the Bangkok 1-night price for 8 are scaled estimates.</p>
   <p>Photos are openly licensed images from Wikimedia Commons and Wikipedia; each one's author and licence show when you enlarge it. They illustrate the place or dish, not the exact restaurant or operator.</p>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="x" id="lb-x" aria-label="Close">×</button><div class="box" id="lb-box"></div></div>
@@ -433,6 +439,10 @@ const OUT = {
     F({ airline: "IndiGo", fn: "6E6031 + 6E1073", route: ["HYD", "DEL", "HKT"], dep: "Wed 3 Feb · 19:15", arr: "Thu 4 Feb · 10:50", lay: "overnight in Delhi; same last flight as the DEL friend", price: 16276, bag: "20 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-03", f: "HYD", t: "HKT", n: 5 }),
     F({ airline: "Nok Air", fn: "DD959 + DD524", route: ["HYD", "DMK", "HKT"], dep: "Thu 4 Feb · 00:45", arr: "Thu 4 Feb · 11:00", lay: "3h45 in Bangkok Don Mueang (shortest)", price: 19633, bag: "7 kg; checked bag extra", src: "Google Flights, 5 seats", date: "2027-02-04", f: "HYD", t: "HKT", n: 5 })
   ],
+  PNQ: [
+    F({ pick: true, airline: "IndiGo", fn: "6E5277 + 6E1073", route: ["PNQ", "DEL", "HKT"], dep: "Wed 3 Feb · 21:35", arr: "Thu 4 Feb · 10:50", lay: "overnight in Delhi; last flight is the same as the DEL friend's", price: 15310, bag: "IndiGo: usually 15–20 kg + 7 kg cabin; check the fare at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-03", f: "PNQ", t: "HKT", n: 2 }),
+    F({ airline: "Air India Express", fn: "IX2874 + IX932", route: ["PNQ", "BLR", "HKT"], dep: "Wed 3 Feb · 18:30", arr: "Thu 4 Feb · 11:05", lay: "via Bengaluru", price: 15574, bag: "check fare type at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-03", f: "PNQ", t: "HKT", n: 2 })
+  ],
   DEL: [
     F({ pick: true, airline: "IndiGo", fn: "6E1073", route: ["DEL", "HKT"], dep: "Thu 4 Feb · 05:00", arr: "Thu 4 Feb · 10:50", lay: "nonstop", price: 16038, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-04", f: "DEL", t: "HKT", n: 1 }),
     F({ airline: "Air India Express", fn: "IX1071 + IX932", route: ["DEL", "BLR", "HKT"], dep: "Wed 3 Feb · 21:10", arr: "Thu 4 Feb · 11:05", lay: "5h35 in Bengaluru", price: 15562, bag: "7 kg only", src: "ixigo", date: "2027-02-03", f: "DEL", t: "HKT", n: 1 }),
@@ -458,6 +468,10 @@ const RET = {
       F({ airline: "IndiGo", fn: "6E1218 + 6E6067 (round trip with 6E285 out)", route: ["HKT", "BLR", "HYD"], dep: "Sun 7 Feb · 12:35", arr: "Sun 7 Feb · 18:00", lay: "2h10 in Bengaluru · leaves midday", price: 13392, bag: "20 kg + 7 kg cabin", src: "Google Flights round trip ₹28,294 pp incl. outbound", date: "2027-02-07", f: "HKT", t: "HYD", n: 5 }),
       F({ airline: "Air India Express", fn: "IX975", route: ["HKT", "HYD"], dep: "Sun 7 Feb · 12:40", arr: "Sun 7 Feb · 15:20", lay: "nonstop · leaves midday", price: 14298, bag: "7 kg only", src: "ixigo", date: "2027-02-07", f: "HKT", t: "HYD", n: 1 })
     ],
+    PNQ: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1082 + 6E2132", route: ["HKT", "DEL", "PNQ"], dep: "Sun 7 Feb · 22:40", arr: "Mon 8 Feb · 11:30", lay: "via Delhi; first flight is the same as the DEL friend's", price: 16982, bag: "IndiGo: check the fare at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-07", f: "HKT", t: "PNQ", n: 2 }),
+      F({ airline: "IndiGo", fn: "6E1494 + 6E476", route: ["HKT", "DEL", "PNQ"], dep: "Sun 7 Feb · 12:35", arr: "Sun 7 Feb · 22:40", lay: "leaves midday: skips the Old Town afternoon", price: 15882, bag: "IndiGo: check the fare at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-07", f: "HKT", t: "PNQ", n: 2 })
+    ],
     DEL: [
       F({ pick: true, airline: "IndiGo", fn: "6E1082", route: ["HKT", "DEL"], dep: "Sun 7 Feb · 22:40", arr: "Mon 8 Feb · 02:00", lay: "nonstop", price: 16757, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "HKT", t: "DEL", n: 1 }),
       F({ airline: "Akasa Air", fn: "QP619 + QP1111", route: ["HKT", "BOM", "DEL"], dep: "Sun 7 Feb · 16:45", arr: "Mon 8 Feb · 09:25", lay: "1 stop", price: 17608, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "HKT", t: "DEL", n: 1 })
@@ -469,6 +483,10 @@ const RET = {
       F({ airline: "Air India", fn: "AI2338 + AI2625", route: ["BKK", "DEL", "HYD"], dep: "Sun 7 Feb · 20:40", arr: "Mon 8 Feb · 07:50", lay: "via Delhi · home Monday morning", price: 20788, bag: "25 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-07", f: "BKK", t: "HYD", n: 5 }),
       F({ airline: "Thai Airways", fn: "TG329", route: ["BKK", "HYD"], dep: "Sun 7 Feb · 21:50", arr: "Sun 7 Feb · 23:55", lay: "nonstop (confirm airport: BKK)", price: 23106, bag: "23 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-07", f: "BKK", t: "HYD", n: 5 })
     ],
+    PNQ: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1305 + 6E2343", route: ["DMK", "DEL", "PNQ"], dep: "Sun 7 Feb · 20:50", arr: "Mon 8 Feb · 04:25", lay: "via Delhi; first flight is the same as the DEL friend's", price: 21132, bag: "IndiGo: check the fare at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-07", f: "DMK", t: "PNQ", n: 2 }),
+      F({ airline: "Air India Express", fn: "IX291", route: ["BKK", "PNQ"], dep: "Sun 7 Feb · 13:50", arr: "Sun 7 Feb · 17:00", lay: "nonstop, but leaves too early for the Bangkok day", price: 16189, bag: "check fare type at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-07", f: "BKK", t: "PNQ", n: 2 })
+    ],
     DEL: [
       F({ pick: true, airline: "IndiGo", fn: "6E1305", route: ["DMK", "DEL"], dep: "Sun 7 Feb · 20:50", arr: "Mon 8 Feb · 00:05", lay: "nonstop from Don Mueang (same airport as the HYD flight)", price: 18322, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "DMK", t: "DEL", n: 1 }),
       F({ airline: "IndiGo", fn: "6E1124", route: ["BKK", "DEL"], dep: "Sun 7 Feb · 17:50", arr: "Sun 7 Feb · 21:00", lay: "nonstop from Suvarnabhumi", price: 18882, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "BKK", t: "DEL", n: 1 })
@@ -479,6 +497,10 @@ const RET = {
       F({ pick: true, airline: "Air India", fn: "AI2338 + AI2625", route: ["BKK", "DEL", "HYD"], dep: "Mon 8 Feb · 20:40", arr: "Tue 9 Feb · 07:50", lay: "via Delhi (confirm Bangkok airport at booking)", price: 18288, bag: "25 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-08", f: "BKK", t: "HYD", n: 5 }),
       F({ airline: "Thai Airways", fn: "TG329", route: ["BKK", "HYD"], dep: "Mon 8 Feb · 21:50", arr: "Mon 8 Feb · 23:55", lay: "nonstop · home Monday night", price: 19191, bag: "23 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-08", f: "BKK", t: "HYD", n: 5 }),
       F({ airline: "IndiGo", fn: "6E1386 + 6E293", route: ["DMK", "HYD"], dep: "Mon 8 Feb · 20:30", arr: "Tue 9 Feb · 08:35", lay: "1 stop", price: 20914, bag: "20 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-08", f: "DMK", t: "HYD", n: 5 })
+    ],
+    PNQ: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1386 + 6E916", route: ["DMK", "PNQ"], dep: "Mon 8 Feb · 20:30", arr: "Tue 9 Feb · 02:25", lay: "1 stop; first flight is the same as the HYD alternative", price: 19647, bag: "IndiGo: check the fare at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-08", f: "DMK", t: "PNQ", n: 2 }),
+      F({ airline: "Air India Express", fn: "IX291", route: ["BKK", "PNQ"], dep: "Mon 8 Feb · 13:50", arr: "Mon 8 Feb · 17:00", lay: "nonstop and cheapest, but cuts the temples day", price: 14358, bag: "check fare type at booking", src: "ixigo, 30 Nov 2026", date: "2027-02-08", f: "BKK", t: "PNQ", n: 2 })
     ],
     DEL: [
       F({ pick: true, airline: "IndiGo", fn: "6E1305", route: ["DMK", "DEL"], dep: "Mon 8 Feb · 20:50", arr: "Tue 9 Feb · 00:05", lay: "nonstop from Don Mueang", price: 17757, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-08", f: "DMK", t: "DEL", n: 1 }),
@@ -500,6 +522,20 @@ const STAYS = [
   { id: "central", name: "Central Patong Apartment", area: "Patong", kind: "Whole apartment", beds: "4 bedrooms · 1 bathroom", total: 32865, rides: 0, reach: "9 min walk to Bangla", rating: "New · 3 reviews", cxl: "Free cancellation before 3 Feb", where: "Airbnb, fees included", links: [["Airbnb", AB("1077559941868239741")]], q: "Patong Phuket", tag: "Walkable" },
   { id: "nunee", name: "Nunee House Patong", area: "Patong", kind: "Whole house · hot tub", beds: "3 bedrooms · 5 beds · 1 bathroom", total: 34180, rides: 2467, reach: "6 min drive · 21 min walk", rating: "New · no reviews yet", cxl: "Free cancellation before 3 Feb", where: "Airbnb, fees included", links: [["Airbnb", AB("1826063755376837810")]], q: "Patong Phuket", tag: "Hot tub" }
 ];
+const BK8 = slug => `https://www.booking.com/hotel/th/${slug}.en-gb.html?checkin=2027-02-04&checkout=2027-02-07&group_adults=8&no_rooms=4&group_children=0&selected_currency=INR`;
+const STAYS8 = [
+  { id: "adams8", name: "Adams house", area: "Patong", kind: "Guesthouse", beds: "4 double rooms (two share each bed)", total: 43772, rides: 0, reach: "~8–10 min walk to Bangla (640 m)", rating: "Booking 8.5/10 · 61 reviews", cxl: "Free cancellation", where: "Booking.com ₹40,530 + ~8% tax (30 Nov 2026)", links: [["Booking.com", BK8("adams-house")]], q: "Adams house Patong", tag: "Best value · walk", rec: true },
+  { id: "mawa8", name: "Mawa Anle Hostel", area: "Patong", kind: "Hostel · 8-bed dorm", beds: "8 single beds in an 8-bed mixed dorm (your group fills it; confirm it's private)", total: 44689, rides: 0, reach: "~6 min walk to Bangla (440 m)", rating: "Booking 8.7/10 · 40 · Google 4.3", cxl: "Free cancellation", where: "Booking.com ₹41,379 + ~8% tax", links: [["Booking.com", BK8("mawa-anle-hostel")]], q: "Mawa Anle Hostel Patong", tag: "Own bed each" },
+  { id: "andaman8", name: "Andaman House", area: "Patong", kind: "3-star hotel · adults-only indoor pool", beds: "4 twin rooms · 8 single beds", total: 52598, rides: 4934, reach: "6 min drive · 26 min walk", rating: "Booking 8.0/10 · 112 · Google 4.4", cxl: "Free cancellation", where: "Booking.com ₹48,702 + ~8% tax", links: [["Booking.com", BK8("andaman-house")]], q: "Andaman House Patong", tag: "Private twin rooms" },
+  { id: "kanpai8", name: "KANPAI Hotel", area: "Patong", kind: "Hotel", beds: "4 double rooms", total: 39185, rides: 2468, reach: "~15 min walk (1.1 km)", rating: "Booking 8.0/10 · 291 · Google 4.4", cxl: "Free cancellation", where: "Booking.com ₹36,282 + ~8% tax", links: [["Booking.com", BK8("kanpai")]], q: "Kanpai Hotel Patong", tag: "Cheap hotel" },
+  { id: "bambus8", name: "Bambus Hostel", area: "Patong", kind: "Hostel · mixed dorm", beds: "8 bunk beds in a mixed dorm (dorm size not shown; may share with others)", total: 32860, rides: 0, reach: "~7 min walk (570 m)", rating: "Booking 8.8/10 · 200 · Google 4.7", cxl: "Free cancellation", where: "Booking.com ₹30,426 + ~8% tax", links: [["Booking.com", BK8("bambus-restaurant-bar-hostel-amp-glamping")]], q: "Bambus Restaurant Bar Hostel Patong", tag: "Cheapest" },
+  { id: "lime8", name: "Lime Hotel (4 rooms)", area: "Patong", kind: "3-star hotel · pool", beds: "4 double rooms (approx)", total: 31068, rides: 2468, reach: "17–20 min walk · 2 min drive", rating: "4.2/5 · 45 Google reviews", cxl: "Check at booking", where: "Approx: 3-room price × 4/3, not checked live for 4 rooms", links: [["Booking.com", BK8("lime")]], q: "Lime Hotel Patong Phuket", tag: "Approx" },
+  { id: "noizaa8", name: "Noizaa house (Airbnb)", area: "Patong", kind: "Whole house", beds: "4 bedrooms · 4 beds", total: 74685, rides: 0, reach: "~5 min walk (420 m)", rating: "Airbnb 4.88 · 24 reviews", cxl: "Free cancellation", where: "Airbnb ₹74,685 incl. fees · over budget", links: [["Airbnb", "https://www.airbnb.co.in/rooms/1233878738621878451?adults=8&check_in=2027-02-04&check_out=2027-02-07"]], q: "Patong Bangla Road", tag: "Whole house" }
+];
+const groupN = () => state.size === 8 ? 8 : 6;
+const staysFor = () => state.size === 8 ? STAYS8 : STAYS;
+const curStay = () => staysFor().find(s => s.id === state.stay) || staysFor()[0];
+const bkkTotal = s => state.size === 8 ? Math.round(s.total * 4 / 3) : s.total;
 const BKK_STAYS = [
   { id: "pod", name: "Met A Space Pod @Phrom Phong", area: "Sukhumvit, Bangkok", beds: "3 double pods", total: Math.round(6157 * 1.08), rating: "8.5/10 · 1,224 reviews", reach: "BTS Phrom Phong", links: [["Booking.com", "https://www.booking.com/hotel/th/met-a-space-pod-phrom-phong.en-gb.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=6&no_rooms=3&group_children=0&selected_currency=INR"]] },
   { id: "hopinn", name: "HOP INN Bangkok Bangna", area: "Bang Na, Bangkok", beds: "3 double rooms", total: Math.round(7063 * 1.08), rating: "8.7/10 · 342 reviews", reach: "East of the centre", links: [["Booking.com", "https://www.booking.com/hotel/th/hop-inn-bangkok-bangna.en-gb.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=6&no_rooms=3&group_children=0&selected_currency=INR"]] }
@@ -536,7 +572,7 @@ const EXPS = [
     what: "Koh Hae (Coral Island) is 15 minutes by speedboat from Chalong Pier: shallow, clear water, snorkelling over coral, and a beach with loungers. Parasailing, banana boats and sea walking are sold on the island. An easier, shorter sea day than Phi Phi.",
     note: "Speedboat, snorkel gear, fruit and hotel transfer, about 4–5 hours. Island water sports cost extra.",
     book: BOOK("Coral Island half day Phuket"), links: [] },
-  { id: "luge", add: true, img: "zipline", name: "Hanuman Luge: gravity karts downhill (3 rides)", thb: 1407,
+  { id: "luge", add: true, img: "zipline", name: "Hanuman Luge: gravity karts downhill (3 rides)", thb: 1407, thbFn: () => 990 + Math.round(2500 / groupN()),
     what: "The mountain karts from the reels: no engine, you roll downhill on a gravity-powered kart through the rainforest, steering and braking yourself around big banked corners. Two jungle tracks (one long and scenic, beginner friendly; one faster). Each run takes a few minutes; you ride back up and go again. Google 4.8 · 1,535 reviews.",
     note: "Official prices (live, 30 Nov 2026, per person): 1 ride ฿790 · 2 rides ฿890 · 3 rides ฿990 · unlimited day pass ฿1,990. Night Luge 19:00–21:00: 2 rides + phone head mount ฿1,190 with free shared transfer at 19:00 or 20:00 (book 4 h ahead). Day visits: private van ฿2,500 round trip for up to 10, so ฿417 pp for 6 (counted here: 3 rides + van = ฿1,407). Combo with roller zipline + skywalk (Luge 2 rides + World D+, transfers included) ฿2,690. Rules: closed shoes, no flip-flops, no alcohol; free lockers. Free cancellation until 24 h before.",
     book: [["Hanuman Luge (official)", "https://hanumanluge.com/packages"], ["Night Luge", "https://hanumanluge.com/booking/night"], ["Luge + zipline combos", "https://hanumanworldphuket.com/packages/combined"]], links: [["Map", gmap("Hanuman Luge Phuket")]] },
@@ -938,7 +974,7 @@ const BOATS = [
     src: "Saved page, 30 Nov 2026: Viator, $1,073.69 per boat for Fri 5 Feb (free cancellation before Feb 4, 2027) = ฿36,430 ÷ 6 + ฿400 park fee.",
     book: [["Viator", "https://www.viator.com/tours/Phuket/Phi-Phi-Island-Private-Boat-Tour/d349-133093P1"]] },
   { id: "vmPrivate", short: "Private: V. Marine all-in", lab: "private boat (V. Marine)", tag: "Best-rated private", kind: "Private speedboat, max 6 per booking", img: "pileh",
-    gallery: ["pileh", "bamboo", "mayabay", "phiphidon"], ppFixed: 8039, early: "Yes, you set the time", back: "~17:30",
+    gallery: ["pileh", "bamboo", "mayabay", "phiphidon"], ppFixed: 8039, max: 6, early: "Yes, you set the time", back: "~17:30",
     trust: "Viator 69 · 100% recommend · operator Google 4.8 · 486", trusted: true,
     name: "Full-day private Phi Phi speedboat charter (V. Marine)",
     what: "V. Marine's private version of their best-rated tour: your own speedboat and crew for exactly 6, hotel pickup, a set menu or buffet lunch at a 4.5-star resort, park fees and new snorkel mouthpieces all included.",
@@ -949,7 +985,7 @@ const BOATS = [
     src: "Saved page, 30 Nov 2026: Viator, $1,421.50 for the selected date and group (page doesn't print the date; saved for Fri 5 Feb, 6 travellers) = ฿48,232 ÷ 6 = ฿8,039 pp, fees included.",
     book: [["Viator", "https://www.viator.com/tours/Phuket/Full-Day-Private-Phi-Phi-Islands-Speedboat-Charter/d349-27424P3"]] },
   { id: "premium", short: "Private premium: Boat and Beyond", lab: "premium private boat", tag: "Most comfortable", kind: "Private premium speedboat, 08:30–18:30", img: "speedboat",
-    gallery: ["speedboat", "mayabay", "pileh", "longtail"], boat: 29900, fee: 400, extra: 500, early: "No (leaves 08:30)", back: "~19:30",
+    gallery: ["speedboat", "mayabay", "pileh", "longtail"], boat: 29900, fee: 400, extraCars: 2, early: "No (leaves 08:30)", back: "~19:30",
     trust: "Google 4.9 · 282 reviews (Phuket office)", trusted: true,
     name: "Premium private speedboat with sunset (Boat and Beyond)",
     what: "A polished private charter from Yamu Pier: an onboard assistant, curated food sets and afternoon tea, welcome drinks, towels and a Bluetooth speaker, then sunset on the water before heading back.",
@@ -982,8 +1018,10 @@ const BOATS = [
     src: "Saved page, 30 Nov 2026: Viator, from $130.05 pp (date not picked) = ฿4,413 + ฿720 park fees = ฿5,133 pp.",
     book: [["Viator", "https://www.viator.com/tours/Phuket/Phi-Phi-James-Bond-and-Bamboo-Islands-by-Catamaran-from-Phuket/d349-110534P1386"]] }
 ];
-const boatPP = b => b.ppFixed || Math.round(b.boat / 6) + b.fee + (b.extra || 0);
-const curBoat = () => BOATS.find(b => b.id === state.boat) || BOATS[0];
+const boatPP = b => b.ppFixed || Math.round(b.boat / groupN()) + b.fee + (b.extraCars ? Math.round(b.extraCars * 1500 / groupN()) : (b.extra || 0));
+const boatOK = b => !(b.max && groupN() > b.max);
+const expThb = e => e.thbFn ? e.thbFn() : e.thb;
+const curBoat = () => { const b = BOATS.find(b => b.id === state.boat); return b && boatOK(b) ? b : BOATS[0]; };
 
 /* ---------------- State ---------------- */
 const store = { get(k, d) { try { const v = localStorage.getItem("pbt:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("pbt:" + k, JSON.stringify(v)); } catch (e) {} } };
@@ -991,9 +1029,9 @@ const fromHash = () => ({ "option-a": "A", "option-b": "B", "option-c": "C" })[l
 const state = {
   opt: fromHash() || store.get("opt", "A"), from: store.get("from", "HYD"), diet: store.get("diet", "all"),
   stay: store.get("stay", "lime"), bkkStay: store.get("bkkStay", "pod"), day: 0, fcat: store.get("fcat", "all"),
-  beach: store.get("beach", true), boat: store.get("boat", "shared"), fee: store.get("fee", true), adds: new Set(store.get("adds", []))
+  beach: store.get("beach", true), boat: store.get("boat", "shared"), size: store.get("size", 6), fee: store.get("fee", true), adds: new Set(store.get("adds", []))
 };
-const save = () => { store.set("opt", state.opt); store.set("from", state.from); store.set("diet", state.diet); store.set("stay", state.stay); store.set("bkkStay", state.bkkStay); store.set("beach", state.beach); store.set("boat", state.boat); store.set("fee", state.fee); store.set("adds", [...state.adds]); store.set("fcat", state.fcat); };
+const save = () => { store.set("opt", state.opt); store.set("from", state.from); store.set("diet", state.diet); store.set("stay", state.stay); store.set("bkkStay", state.bkkStay); store.set("beach", state.beach); store.set("boat", state.boat); store.set("size", state.size); store.set("fee", state.fee); store.set("adds", [...state.adds]); store.set("fcat", state.fcat); };
 
 /* ---------------- Budget ---------------- */
 function pick(list) { return list.find(x => x.pick) || list[0]; }
@@ -1002,12 +1040,12 @@ function budget(opt, from) {
   const out = pick(OUT[from]).price;
   const hop = opt === "A" ? 0 : pick(HOP[opt]).price;
   const ret = pick(RET[opt][from]).price;
-  const stay = STAYS.find(s => s.id === state.stay) || STAYS[0];
-  const stayPP = (stay.total + stay.rides) / 6;
-  const bkkHotel = opt === "C" ? (BKK_STAYS.find(s => s.id === state.bkkStay) || BKK_STAYS[0]).total / 6 : 0;
+  const stay = curStay(), N = groupN();
+  const stayPP = (stay.total + stay.rides) / N;
+  const bkkHotel = opt === "C" ? bkkTotal(BKK_STAYS.find(s => s.id === state.bkkStay) || BKK_STAYS[0]) / N : 0;
   const core = boatPP(curBoat()) + 1550 + 400 + (state.beach ? 1500 : 0);
-  const addThb = EXPS.filter(e => e.add && state.adds.has(e.id)).reduce((a, e) => a + e.thb, 0);
-  const daily = 233 + o.transferOut + 400 + 750 + o.foodDays * 800 + o.nightlife + (state.fee ? 450 : 0);
+  const addThb = EXPS.filter(e => e.add && state.adds.has(e.id)).reduce((a, e) => a + expThb(e), 0);
+  const daily = Math.round(1400 / N) + Math.round(o.transferOut * 6 / N) + 400 + 750 + o.foodDays * 800 + o.nightlife + (state.fee ? 450 : 0);
   const lines = [
     ["Flights", out + hop + ret],
     ["Stay share (incl. rides)", stayPP + bkkHotel],
@@ -1060,24 +1098,25 @@ function legBlock(title, list) {
 }
 function renderFlights() {
   const o = state.opt, f = state.from;
-  let h = legBlock(f === "HYD" ? "Out · 5 from Hyderabad" : "Out · 1 from Delhi", OUT[f]);
-  if (o !== "A") h += legBlock("Phuket → Bangkok · whole group (6)", HOP[o]);
+  let h = legBlock(({ HYD: "Out · 5 from Hyderabad", DEL: "Out · 1 from Delhi", PNQ: "Out · 2 from Pune" })[f], OUT[f]);
+  if (o !== "A") h += legBlock(`Phuket → Bangkok · whole group (${groupN()})`, HOP[o]);
   h += legBlock(o === "A" ? "Home from Phuket" : "Home from Bangkok", RET[o][f]);
   const b = pick(OUT[f]).price + (o === "A" ? 0 : pick(HOP[o]).price) + pick(RET[o][f]).price;
   h += `<p class="note" style="margin-top:12px">Picked flights total <b class="mono">${inr(b)}</b> per person. ${o === "A" ? "" : "Both return legs allow 7 kg cabin bags only on the cheapest fares; add bags at booking (Nok prepaid ~฿500+ per flight, must be bought 24 h ahead) or pack light."} ${f === "HYD" && o !== "A" ? "Tip: Google Flights sold IndiGo out + Nok DD958 back as one multi-city booking for ₹27,957 pp, about ₹1,270 less than booking separately." : ""}</p>`;
   document.getElementById("flights").innerHTML = h;
-  document.getElementById("flights-sub").textContent = `${OPTS[o].code} · from ${f === "HYD" ? "Hyderabad" : "Delhi"}`;
+  document.getElementById("flights-sub").textContent = `${OPTS[o].code} · from ${({ HYD: "Hyderabad", DEL: "Delhi", PNQ: "Pune" })[f]}`;
 }
 
 function renderStays() {
   const box = document.getElementById("stays"); box.innerHTML = "";
-  for (const s of STAYS) {
-    const pp = (s.total + s.rides) / 6;
+  const N = groupN();
+  for (const s of staysFor()) {
+    const pp = (s.total + s.rides) / N;
     const c = el(`<div class="stay" role="button" tabindex="0" aria-pressed="${state.stay === s.id}">
       <div class="top"><h3>${esc(s.name)}</h3><span class="pp">${inr(pp)} pp</span></div>
-      <div><span class="pill ${s.id === "lime" ? "pick" : ""}">${esc(s.tag)}</span> <span class="pill">${esc(s.area)}</span></div>
+      <div><span class="pill ${s.id === "lime" || s.rec ? "pick" : ""}">${esc(s.tag)}</span> <span class="pill">${esc(s.area)}</span></div>
       <div class="facts2"><span>${esc(s.kind)} · ${esc(s.beds)}</span><span>${esc(s.reach)}</span><span>${esc(s.rating)} · ${esc(s.cxl)}</span>
-      <span class="mono">Stay ${inr(s.total)} + rides ${inr(s.rides)} = ${inr(s.total + s.rides)} for 6</span><span>${esc(s.where)}</span></div>
+      <span class="mono">Stay ${inr(s.total)} + rides ${inr(s.rides)} = ${inr(s.total + s.rides)} for ${N}</span><span>${esc(s.where)}</span></div>
       <div class="links">${s.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}<a href="${gmap(s.q)}" target="_blank" rel="noopener">Map</a><a href="${groute(s.q, "Bangla Road Patong")}" target="_blank" rel="noopener">Route to Bangla</a></div>
     </div>`);
     const choose = (e) => { if (e.target.closest("a")) return; state.stay = s.id; save(); render(); };
@@ -1091,8 +1130,8 @@ function renderStays() {
     const list = bk.querySelector("#bkk-list");
     for (const s of BKK_STAYS) {
       const c = el(`<div class="stay" role="button" tabindex="0" aria-pressed="${state.bkkStay === s.id}">
-        <div class="top"><h3>${esc(s.name)}</h3><span class="pp">${inr(s.total / 6)} pp</span></div>
-        <div class="facts2"><span>${esc(s.area)} · ${esc(s.beds)}</span><span>${esc(s.reach)} · ${esc(s.rating)}</span><span class="mono">${inr(s.total)} for 6 incl. ~8% tax</span></div>
+        <div class="top"><h3>${esc(s.name)}</h3><span class="pp">${inr(bkkTotal(s) / N)} pp</span></div>
+        <div class="facts2"><span>${esc(s.area)} · ${esc(s.beds)}</span><span>${esc(s.reach)} · ${esc(s.rating)}</span><span class="mono">${inr(bkkTotal(s))} for ${N} incl. ~8% tax${N === 8 ? " (approx: 4 rooms)" : ""}</span></div>
         <div class="links">${s.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}<a href="${gmap(s.name)}" target="_blank" rel="noopener">Map</a></div>
       </div>`);
       const choose = (e) => { if (e.target.closest("a")) return; state.bkkStay = s.id; save(); render(); };
@@ -1183,12 +1222,12 @@ function renderPlan() {
 function renderBoats() {
   const b = curBoat(), base = boatPP(BOATS[0]);
   const diff = x => { const d = boatPP(x) - base; return d ? `${d > 0 ? "+" : "−"}${inr(Math.abs(d) * FX)}` : "baseline"; };
-  document.getElementById("boatbar").innerHTML = BOATS.map(x => `<button type="button" data-boat="${x.id}" aria-pressed="${x.id === b.id}">
-    <span class="tg ${x.tag === "Recommended" ? "rec" : ""}">${esc(x.tag)}</span><b>${esc(x.short)}</b><small>${thb(boatPP(x))} · ${inr(boatPP(x) * FX)} pp</small></button>`).join("");
+  document.getElementById("boatbar").innerHTML = BOATS.map(x => `<button type="button" data-boat="${x.id}" aria-pressed="${x.id === b.id}"${boatOK(x) ? "" : ` disabled title="Max ${x.max} per booking"`}>
+    <span class="tg ${x.tag === "Recommended" ? "rec" : ""}">${esc(x.tag)}</span><b>${esc(x.short)}</b><small>${boatOK(x) ? `${thb(boatPP(x))} · ${inr(boatPP(x) * FX)} pp` : `Max ${x.max} per booking`}</small></button>`).join("");
   const ph = (k, big) => PHOTOS[k] ? `<button type="button" class="ph" data-photo="${k}" data-title="${esc(b.name)}" data-text="${esc(b.what)}" aria-label="Enlarge photo">${`<img src="${imgSrc(k)}" alt="" loading="lazy">`}${big ? '<span class="cr">tap to enlarge</span>' : ""}</button>` : "";
   const li = a => a.map(s => `<li>${esc(s)}</li>`).join("");
   const a = ([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`;
-  const per = b.ppFixed ? "Per person, all in" : `${thb(b.boat)} per boat ÷ 6 = ${thb(Math.round(b.boat / 6))}, + ${thb(b.fee)} park fee${b.extra ? ` + ${thb(b.extra)} transfer` : ""}`;
+  const N = groupN(), per = b.ppFixed ? "Per person, all in" : `${thb(b.boat)} per boat ÷ ${N} = ${thb(Math.round(b.boat / N))}, + ${thb(b.fee)} park fee${b.extraCars ? ` + ${thb(Math.round(b.extraCars * 1500 / N))} transfer` : ""}`;
   document.getElementById("boat").innerHTML = `<div class="gal">${ph(b.img, true)}<div class="strip">${b.gallery.filter(k => k !== b.img).map(k => ph(k)).join("")}</div></div>
     <div class="info">
       <div><span class="lbl">${esc(b.kind)}</span><h3>${esc(b.name)}</h3><span class="trust ${b.trusted ? "ok" : "no"}">${b.trusted ? "★" : "⚠"} ${esc(b.trust)}</span></div>
@@ -1216,7 +1255,7 @@ function renderExps() {
       ${k ? `<button type="button" class="ph" data-photo="${k}" data-title="${esc(e.name)}" data-text="${esc(e.what)}" aria-label="Enlarge photo: ${esc(e.name)}"><img src="${imgSrc(k)}" alt="" loading="lazy"><span class="cr">tap to enlarge</span></button>` : ""}
       <div class="in">
         <label><input type="checkbox" id="x-${e.id}" ${checked ? "checked" : ""} ${e.core ? "disabled" : ""}>
-          <span style="display:grid;gap:4px"><h3>${esc(e.name)}</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${status}<span class="p">${e.thb ? `${thb(e.thb)} ≈ ${inr(e.thb * FX)} pp` : "Free"}</span></span></span></label>
+          <span style="display:grid;gap:4px"><h3>${esc(e.name)}</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${status}<span class="p">${expThb(e) ? `${thb(expThb(e))} ≈ ${inr(expThb(e) * FX)} pp` : "Free"}</span></span></span></label>
         <p class="what">${esc(e.what)}</p>
         <p>${esc(e.note)}</p>
         ${e.book.length ? `<div class="links"><b>Book</b>${e.book.map(a).join("")}</div>` : ""}
@@ -1257,20 +1296,20 @@ function renderFood() {
 
 function renderStub() {
   const b = budget(state.opt, state.from);
-  const other = budget(state.opt, state.from === "HYD" ? "DEL" : "HYD");
-  const hyd = state.from === "HYD" ? b.total : other.total, del = state.from === "DEL" ? b.total : other.total;
-  const group = hyd * 5 + del;
+  const eight = state.size === 8;
+  const hyd = budget(state.opt, "HYD").total, del = budget(state.opt, "DEL").total, pnq = eight ? budget(state.opt, "PNQ").total : 0;
+  const group = hyd * 5 + del + pnq * 2;
   const pct = Math.min(100, b.total / 90000 * 100), lo = 60000 / 90000 * 100, hi = 70000 / 90000 * 100;
   const col = b.total <= 70000 ? "var(--good)" : b.total <= 80000 ? "var(--warn)" : "var(--bad)";
   const verdict = b.total <= 60000 ? '<span class="pill good">Under ₹60k</span>' : b.total <= 70000 ? '<span class="pill good">Inside ₹60–70k</span>' : `<span class="pill ${b.total <= 80000 ? "warn" : "bad"}">${inr(b.total - 70000)} over ₹70k</span>`;
-  const stay = STAYS.find(s => s.id === state.stay) || STAYS[0];
+  const stay = curStay();
   document.getElementById("stub").innerHTML = `
     <div class="head"><small>${OPTS[state.opt].code} · per person from ${state.from}</small><span class="big">${inr(b.total)}</span><small>≈ ${thb(b.total / FX)} · stay: ${esc(stay.name)}</small></div>
     <div class="body">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="sub">Target ₹60–70k</span>${verdict}</div>
       <div class="meter" aria-hidden="true"><div class="fill" style="width:${pct}%;background:${col}"></div><div class="band60" style="left:${lo}%"></div><div class="band60" style="left:${hi}%"></div></div>
       <div class="lines">${b.lines.map(([l, v]) => `<div><span>${esc(l)}</span><span>${inr(v)}</span></div>`).join("")}<div class="tot"><span>Total per person</span><span>${inr(b.total)}</span></div></div>
-      <div class="lines"><div><span>Per person, HYD</span><span>${inr(hyd)}</span></div><div><span>Per person, DEL</span><span>${inr(del)}</span></div><div class="tot"><span>Group of 6 (5 + 1)</span><span>${inr(group)}</span></div></div>
+      <div class="lines"><div><span>Per person, HYD</span><span>${inr(hyd)}</span></div><div><span>Per person, DEL</span><span>${inr(del)}</span></div>${eight ? `<div><span>Per person, PNQ</span><span>${inr(pnq)}</span></div>` : ""}<div class="tot"><span>${eight ? "Group of 8 (5 + 1 + 2)" : "Group of 6 (5 + 1)"}</span><span>${inr(group)}</span></div></div>
       <div class="toggles">
         <label><input type="checkbox" id="t-beach" ${state.beach ? "checked" : ""}> Beach club sunset (฿1,500 pp)</label>
         <label><input type="checkbox" id="t-fee" ${state.fee ? "checked" : ""}> Proposed ฿450 tourist entry fee (not confirmed)</label>
@@ -1285,7 +1324,7 @@ function renderEss() {
   const blocks = [
     ["Entry (Indian passports)", ["Visa-exempt for 30 days since 15 Sep 2026; no visa on arrival.", "Fill the free TDAC at tdac.immigration.go.th within 3 days before landing (1 to 4 Feb). Paid look-alike sites exist.", "Carry passport valid 6+ months, return ticket, hotel booking; proof of funds can be asked (฿10,000 pp).", "A ฿450 tourist entry fee is proposed for 2027 air arrivals; not confirmed."]],
     ["Money", ["฿1 ≈ ₹2.74 today. Use a forex card (0.5–1.8% markup) over Indian debit/credit cards (~3.5%).", "Thai ATMs charge ฿220–250 per foreign withdrawal; take fewer, larger withdrawals.", "Always decline dynamic currency conversion; pay in baht.", "Booking.com shows Patong prices before 7% VAT + 1% city tax."]],
-    ["Getting around", ["Install Grab and Bolt before flying. After midnight, book the ride home early; supply thins.", "Group of 6: one van or two cars. Red tuk-tuk vans at Bangla fit 6; agree the price first.", "No scooters (licence and insurance). Patong Hill crashes are mostly motorbikes."]],
+    ["Getting around", ["Install Grab and Bolt before flying. After midnight, book the ride home early; supply thins.", "Group of 6: one van or two cars. Group of 8: always two cars, or one 10-seat van. Red tuk-tuk vans at Bangla fit 6; agree the price first.", "No scooters (licence and insurance). Patong Hill crashes are mostly motorbikes."]],
     ["Safety + scams", ["Skip jet ski rentals on Patong beach (damage-claim scam); use a guided tour company.", "Bangla 'show' bars can run surprise bills; agree prices up front.", "Vapes and e-cigarettes are illegal in Thailand.", "Tourist Police 1155 · Police 191 · Medical 1669."]],
     ["Dates to know", ["Fri 5 Feb: Chinese New Year's Eve. Sat 6 Feb: Chinese New Year, peak crowds; book boat, beach club and Muay Thai a week ahead.", "No alcohol-ban days on these dates (next is 21 Feb).", "Lard Yai Sunday market on Thalang Rd, Sundays 16:00–22:00."]],
     ["Packing", ["Options B and C: cheapest return fares allow 7 kg cabin bags only.", "Dry bag, reef-safe sunscreen, motion-sickness tablets for the speedboat.", "Covered shoulders and knees for Big Buddha and Bangkok temples (long trousers for the Grand Palace).", "Universal adapter: Thai sockets are A/B/C/O at 220V."]]
@@ -1294,12 +1333,19 @@ function renderEss() {
 }
 
 function renderSegs() {
+  const eight = state.size === 8;
+  if (!eight && state.from === "PNQ") state.from = "HYD";
+  document.querySelectorAll("#size-seg button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.size === groupN())));
+  document.querySelector('#from-seg [data-from="PNQ"]').hidden = !eight;
+  document.getElementById("eyebrow").textContent = `${eight ? "HYD · DEL · PNQ" : "HYD · DEL"} → HKT · Thu 4 to Sun 7 Feb 2027 · ${groupN()} travellers`;
+  document.getElementById("stay-sub").textContent = `Phuket, Thu 4 to Sun 7 Feb (3 nights) · for ${groupN()} · tap to select`;
   document.querySelectorAll("#from-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.from === state.from)));
   document.querySelectorAll("#diet-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.diet === state.diet)));
 }
 function render() { renderSegs(); renderTickets(); renderFlights(); renderStays(); renderPlan(); renderBoats(); renderFood(); renderExps(); renderStub(); }
 
 document.querySelectorAll("#from-seg button").forEach(b => b.addEventListener("click", () => { state.from = b.dataset.from; save(); render(); }));
+document.querySelectorAll("#size-seg button").forEach(b => b.addEventListener("click", () => { state.size = +b.dataset.size; if (!staysFor().some(x => x.id === state.stay)) state.stay = staysFor()[0].id; save(); render(); }));
 document.querySelectorAll("#diet-seg button").forEach(b => b.addEventListener("click", () => { state.diet = b.dataset.diet; save(); renderSegs(); renderPlan(); renderFood(); }));
 document.addEventListener("click", e => {
   const ph = e.target.closest("[data-photo]");
