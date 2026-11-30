@@ -162,6 +162,39 @@ details.alts[open] summary { margin-bottom: 8px; }
 .dayroute { margin-top: 10px; font-size: 13px; }
 
 /* Experiences */
+.boatbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.boatbar button { flex: 1 1 130px; min-width: 0; display: grid; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+.boatbar button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.boatbar b { font-size: 13.5px; line-height: 1.25; }
+.boatbar small { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.boatbar .tg { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--sea); }
+.boatbar .tg.rec { color: var(--warn); }
+.boat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; }
+.boat .gal { display: grid; gap: 6px; align-content: start; }
+.boat .gal > .ph { border-radius: 12px; }
+.boat .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.boat .strip .ph { aspect-ratio: 4 / 3; border-radius: 8px; }
+.boat .info { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.boat h3 { font-size: 19px; margin-top: 2px; }
+.boat .lbl { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.boat .price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.boat .price .big { font-family: var(--mono); font-size: 22px; font-weight: 600; }
+.boat .price .big span { font-size: 14px; color: var(--muted); font-weight: 400; }
+.boat .price small { flex-basis: 100%; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+.boat p { margin: 0; font-size: 13px; }
+.boat .what { font-size: 13.5px; }
+.boat .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.boat ul { margin: 4px 0 8px; padding-left: 18px; font-size: 13px; display: grid; gap: 3px; }
+.boat .links { font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+.boat .links b { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.boat .src { font-size: 12px; color: var(--muted); }
+.boatcmp { overflow-x: auto; margin-top: 16px; }
+.boatcmp table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px; }
+.boatcmp th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.boatcmp td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.boatcmp td.mono { font-family: var(--mono); white-space: nowrap; }
+.boatcmp tr.on td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+@media (max-width: 760px) { .boat, .boat .cols { grid-template-columns: minmax(0, 1fr); } }
 .exps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .exp { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; background: var(--surface-2); }
 .exp label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
@@ -326,6 +359,13 @@ footer.foot p { max-width: 90ch; }
         <div id="day"></div>
       </section>
 
+      <section class="card" id="boat-card">
+        <header><h2>Phi Phi day: pick your boat</h2><span class="sub">Day 2 · Fri 5 Feb · switching updates the Day 2 plan and the budget</span></header>
+        <div class="boatbar" id="boatbar" role="group" aria-label="Boat"></div>
+        <div class="boat" id="boat"></div>
+        <div class="boatcmp" id="boatcmp"></div>
+      </section>
+
       <section class="card" id="food-card">
         <header><h2>What to eat</h2><span class="sub" id="food-sub"></span></header>
         <div class="legend" style="margin-bottom:10px"><span><span class="dot veg"></span> vegetarian</span><span><span class="dot nonveg"></span> has meat, fish or seafood</span><span><span class="dot veg"></span><span class="dot nonveg"></span> veg version easy to ask for</span><span class="pill must">Must try</span><span>Spice <span class="spice">●●●</span></span><span>Tap a photo to enlarge</span></div>
@@ -352,7 +392,7 @@ footer.foot p { max-width: 90ch; }
 </div>
 
 <footer class="foot wrap">
-  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%.</p>
+  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Private Phi Phi boat prices are live per-boat quotes from Phuket All Tours and Boat and Beyond, captured 29 Nov 2026 at 23:08 EST, split across 6 people. Other activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%.</p>
   <p>Photos are openly licensed images from Wikimedia Commons and Wikipedia; each one's author and licence show when you enlarge it. They illustrate the place or dish, not the exact restaurant or operator.</p>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="x" id="lb-x" aria-label="Close">×</button><div class="box" id="lb-box"></div></div>
@@ -360,7 +400,7 @@ footer.foot p { max-width: 90ch; }
 <script>
 const FX = 2.7409;
 /* Photo credits, generated from data/photo_credits.json by tools/collectors/photos.py */
-const PHOTOS = /*PHOTOS*/{"patong": {"a": "Arnaud-Victor Monteux", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Patong_Beach_Phuket_November_2012.jpg"}, "bangla": {"a": "Karelj", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Bangla_Road_Patong_Thajsko_2018_5.jpg"}, "mayabay": {"a": "User:Mikecleggphoto from www.travelanddestinations.com", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Maya_Bay,_Thailand_by_Mike_Clegg_Photography.jpg"}, "phiphidon": {"a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Isla_Ko_Phi_Phi_Don,_Tailandia,_2013-08-19,_DD_02.JPG"}, "bigbuddha": {"a": "Subhrajyoti07", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg"}, "karonview": {"a": "ADwarf", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Karon_View_Point_02.jpg"}, "chalong": {"a": "JULIANISME", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Phuket_Chalong_Pier_03.jpg"}, "kamala": {"a": "Gossipguy", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tha%C3%AFlande_2010_248.jpg"}, "stadium": {"a": "Deerpeter", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bangla_Boxing_Stadium.jpg"}, "oldtown": {"a": "Christophe95", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Thalang_Road,_Old_Phuket_Town.jpg"}, "romanee": {"a": "Slleong", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Thalang_Road_3.jpg"}, "chatuchak": {"a": "Azreey", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Jatujak_Market_02.JPG"}, "traimit": {"a": "Preecha.MJ", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:0005387_-_Wat_Traimitr_Withayaram_003.jpg"}, "watpho": {"a": "Mastertongapollo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg"}, "yaowarat": {"a": "Christophe95", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Yaowarat_Road_at_night.jpg"}, "grandpalace": {"a": "Preecha.MJ", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:0005574_-_Wat_Phra_Kaew_006.jpg"}, "watarun": {"a": "Mastertongapollo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg"}, "khaosan": {"a": "Marcin Konsek", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg"}, "sukhumvit": {"a": "Mark Fischer", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Sukhumvit_Soi_11_tuktuks.jpg"}, "rooftop": {"a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bangkok_skyline_from_The_Speakeasy.jpg"}, "coral": {"a": "Endrjuch", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Koh_hae,_Thailand.jpg"}, "zipline": {"a": "Sgt. Jamean Berry", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:U.S._Marines,_Sailors_explore_Thailand_during_port_visit_150610-M-GC438-007.jpg"}, "cabaret": {"a": "shankar s.", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Photography_during_the_Simon_Cabaret_show_is_not_allowed_but_the_performers_line_up_afterwards.jpg"}, "massage": {"a": "Bhattharasinthorn Kosawan & Chot-Anan Kittiraweechot", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Thaimassage.jpg"}, "muaythai": {"a": "Gerrit Phil Baumann", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Muay_Thai_Fight_Us_Vs_Burma_(80668065).jpeg"}, "padthai": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"}, "krapao": {"a": "Iudexvivorum", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg"}, "khaomangai": {"a": "No machine-readable author provided. Terence assumed (based on copyright claims).", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Hainanese_Chicken_Rice.jpg"}, "tomyum": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"}, "greencurry": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg"}, "massaman": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Kaeng_matsaman_kai.JPG"}, "somtam": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:2013_Tam_Lao.jpg"}, "mooping": {"a": "Phoebus 28", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mu_ping.jpg"}, "gaiyang": {"a": "Heinrich Damm (User:Hdamm, Hdamm at de.wikipedia.org)", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Gaiyangtaladdonwai06.jpg"}, "satay": {"a": "Athikhun.suw", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pork_satay_2022.jpg"}, "khaopad": {"a": "en:User:Jazzcello", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Thaifriedrice.jpg"}, "padseeew": {"a": "stu_spivack", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pad_see_ew.jpg"}, "crabcurry": {"a": "Chainwit.", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%9B%E0%B8%B9%E0%B9%83%E0%B8%9A%E0%B8%8A%E0%B8%B0%E0%B8%9E%E0%B8%A5%E0%B8%B9.jpg"}, "dimsum": {"a": "Chunpeang1tan", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Phuket-Dimsum.jpg"}, "roti": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Roti_kluai_khai_chiang_mai_04.jpg"}, "boatnoodles": {"a": "Flickr user Alpha", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Boat_noodles.jpg"}, "duck": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Khao_na_pet.JPG"}, "goongpao": {"a": "PattayaPatrol", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:DZ6_0480_Juicy_prawns_sizzling_on_a_charcoal_grill_their_shells_turning_golden_as_they_cook.jpg"}, "mango": {"a": "Dennis Wong from Hong Kong, Hong Kong", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"}, "coconuticecream": {"a": "Index Librorum Permissorum", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Coconut_Ice_Cream_2018-08-03_(1).jpg"}, "khanomkrok": {"a": "Boonlert", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Khanom_Krok.jpg"}, "springroll": {"a": "Pattaya Patrol from Pattaya", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:DFC_2191_vietnamese_spring_rolls_on_a_cooling_rack_(54849339806).jpg"}, "chayen": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Cha_yen.JPG"}, "coconut": {"a": "Fumikas Sagisavas", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Freshippo_coconut_water_(product_of_Thailand).jpg"}, "jay": {"a": "Madebypeoplelikeyou", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Ah-han-jay.png"}, "insects": {"a": "Dudva", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Insect_vendor_in_Bangkok,_Thailand.JPG"}, "larb": {"a": "Jpatokal", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG"}}/*END*/;
+const PHOTOS = /*PHOTOS*/{"patong": {"a": "Arnaud-Victor Monteux", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Patong_Beach_Phuket_November_2012.jpg"}, "bangla": {"a": "Karelj", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Bangla_Road_Patong_Thajsko_2018_5.jpg"}, "mayabay": {"a": "User:Mikecleggphoto from www.travelanddestinations.com", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Maya_Bay,_Thailand_by_Mike_Clegg_Photography.jpg"}, "phiphidon": {"a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Isla_Ko_Phi_Phi_Don,_Tailandia,_2013-08-19,_DD_02.JPG"}, "bigbuddha": {"a": "Subhrajyoti07", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg"}, "karonview": {"a": "ADwarf", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Karon_View_Point_02.jpg"}, "chalong": {"a": "JULIANISME", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Phuket_Chalong_Pier_03.jpg"}, "kamala": {"a": "Gossipguy", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tha%C3%AFlande_2010_248.jpg"}, "stadium": {"a": "Deerpeter", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bangla_Boxing_Stadium.jpg"}, "oldtown": {"a": "Christophe95", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Thalang_Road,_Old_Phuket_Town.jpg"}, "romanee": {"a": "Slleong", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Thalang_Road_3.jpg"}, "chatuchak": {"a": "Azreey", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Jatujak_Market_02.JPG"}, "traimit": {"a": "Preecha.MJ", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:0005387_-_Wat_Traimitr_Withayaram_003.jpg"}, "watpho": {"a": "Mastertongapollo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg"}, "yaowarat": {"a": "Christophe95", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Yaowarat_Road_at_night.jpg"}, "grandpalace": {"a": "Preecha.MJ", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:0005574_-_Wat_Phra_Kaew_006.jpg"}, "watarun": {"a": "Mastertongapollo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg"}, "khaosan": {"a": "Marcin Konsek", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg"}, "sukhumvit": {"a": "Mark Fischer", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Sukhumvit_Soi_11_tuktuks.jpg"}, "rooftop": {"a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bangkok_skyline_from_The_Speakeasy.jpg"}, "coral": {"a": "Endrjuch", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Koh_hae,_Thailand.jpg"}, "zipline": {"a": "Sgt. Jamean Berry", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:U.S._Marines,_Sailors_explore_Thailand_during_port_visit_150610-M-GC438-007.jpg"}, "cabaret": {"a": "shankar s.", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Photography_during_the_Simon_Cabaret_show_is_not_allowed_but_the_performers_line_up_afterwards.jpg"}, "massage": {"a": "Bhattharasinthorn Kosawan & Chot-Anan Kittiraweechot", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Thaimassage.jpg"}, "muaythai": {"a": "Gerrit Phil Baumann", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Muay_Thai_Fight_Us_Vs_Burma_(80668065).jpeg"}, "padthai": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"}, "krapao": {"a": "Iudexvivorum", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg"}, "khaomangai": {"a": "No machine-readable author provided. Terence assumed (based on copyright claims).", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Hainanese_Chicken_Rice.jpg"}, "tomyum": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"}, "greencurry": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg"}, "massaman": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Kaeng_matsaman_kai.JPG"}, "somtam": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:2013_Tam_Lao.jpg"}, "mooping": {"a": "Phoebus 28", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mu_ping.jpg"}, "gaiyang": {"a": "Heinrich Damm (User:Hdamm, Hdamm at de.wikipedia.org)", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Gaiyangtaladdonwai06.jpg"}, "satay": {"a": "Athikhun.suw", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pork_satay_2022.jpg"}, "khaopad": {"a": "en:User:Jazzcello", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Thaifriedrice.jpg"}, "padseeew": {"a": "stu_spivack", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pad_see_ew.jpg"}, "crabcurry": {"a": "Chainwit.", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%9B%E0%B8%B9%E0%B9%83%E0%B8%9A%E0%B8%8A%E0%B8%B0%E0%B8%9E%E0%B8%A5%E0%B8%B9.jpg"}, "dimsum": {"a": "Chunpeang1tan", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Phuket-Dimsum.jpg"}, "roti": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Roti_kluai_khai_chiang_mai_04.jpg"}, "boatnoodles": {"a": "Flickr user Alpha", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Boat_noodles.jpg"}, "duck": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Khao_na_pet.JPG"}, "goongpao": {"a": "PattayaPatrol", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:DZ6_0480_Juicy_prawns_sizzling_on_a_charcoal_grill_their_shells_turning_golden_as_they_cook.jpg"}, "mango": {"a": "Dennis Wong from Hong Kong, Hong Kong", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"}, "coconuticecream": {"a": "Index Librorum Permissorum", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Coconut_Ice_Cream_2018-08-03_(1).jpg"}, "khanomkrok": {"a": "Boonlert", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Khanom_Krok.jpg"}, "springroll": {"a": "Pattaya Patrol from Pattaya", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:DFC_2191_vietnamese_spring_rolls_on_a_cooling_rack_(54849339806).jpg"}, "chayen": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Cha_yen.JPG"}, "coconut": {"a": "Fumikas Sagisavas", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Freshippo_coconut_water_(product_of_Thailand).jpg"}, "jay": {"a": "Madebypeoplelikeyou", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Ah-han-jay.png"}, "insects": {"a": "Dudva", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Insect_vendor_in_Bangkok,_Thailand.JPG"}, "larb": {"a": "Jpatokal", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG"}, "bamboo": {"a": "MarkBA", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ko_Mai_Phai_3.jpg"}, "pileh": {"a": "Puripant", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:A_Long-tail_Boat_in_Pileh_Lagoon,_Phi_Phi_Le.jpg"}, "ppview": {"a": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Koh_Phi_Phi_viewpoint_panorama_(4463472771).jpg"}, "jamesbond": {"a": "Vyacheslav Argenberg", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ko_Tapu_(James_Bond)_Island_in_Phang_Nga_Bay,_Thailand.jpg"}, "hongcave": {"a": "Tony Ng", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Phang-nga_Bay,_leading_to_James_Bond_Island_-_panoramio.jpg"}, "panyi": {"a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Isla_Panyee,_Phuket,_Tailandia,_2013-08-20,_DD_10.JPG"}, "speedboat": {"a": "Michael_Spencer from Perth, WA, Australia", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Phi_Phi_Island_Tour_(4297156282).jpg"}, "longtail": {"a": "Don Ramey Logan", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Phi_Phi_Island_Long_Boats_by_Don_Ramey_Logan.jpg"}}/*END*/;
 const enc = encodeURIComponent;
 const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + enc(q);
 const groute = (a, b, way) => "https://www.google.com/maps/dir/?api=1&origin=" + enc(a) + "&destination=" + enc(b) + (way && way.length ? "&waypoints=" + enc(way.join("|")) : "") + "&travelmode=driving";
@@ -727,6 +767,61 @@ const day5C = { id: "d5", tab: "Mon 8", sub: "Temples + fly", title: "Monday 8 F
     S("17:15", "Collect bags, head to Suvarnabhumi (BKK)", "Allow 60–75 min in evening traffic.", { route: ["Phrom Phong Bangkok", "Suvarnabhumi Airport"] }),
     S("20:40", "Fly home", "HYD: Air India AI2338 at 20:40 → Tue 07:50 (or Thai TG329 nonstop 21:50 → 23:55). DEL: IndiGo 6E1305 from Don Mueang at 20:50 → Tue 00:05, so the DEL friend heads to DMK instead.", {})
   ] };
+const d2Night = (dinner, night) => [
+  S(dinner, "Dinner near Jungceylon", "CNY Eve: red lanterns everywhere.", { food: "dinnerD2" }),
+  S(night, "Big night: Bangla to Illuzion", "Entry often free, ~฿800 package on busy nights; bottles from ~฿2,400. Clubs run till about 04:00.", { map: "Illuzion Phuket", cost: "฿1,000–1,500 pp" })
+];
+const d2Private = (b, last) => [
+  S("07:00", "Car to the pier", "Ask the operator if pickup is included; otherwise book a Grab van from Patong. Pack swimwear, towel, reef-safe sunscreen, dry bag, motion-sickness tablets.", { cost: thb(boatPP(b)) + " pp" }),
+  S("07:45", "Your boat leaves: straight to Maya Bay", "Aim to land before most day-tour boats (approx). Boardwalk walk; no swimming in the bay.", { map: "Maya Bay Phi Phi" }),
+  S("09:15", "Pileh Lagoon swim", "Emerald water between sheer cliffs. Stay as long as you like.", { map: "Pileh Lagoon", img: "pileh" }),
+  S("10:00", "Viking Cave, Monkey Beach, snorkel", "Viking Cave from the boat only. Don't feed the monkeys. Ask the captain about baby blacktip reef shark spots (unverified).", { map: "Viking Cave Phi Phi", img: false }),
+  S("11:30", "Lunch on Phi Phi Don + Viewpoint hike", "Ton Sai village for lunch (ask if it's included). Viewpoint is about 30 minutes up, small entry fee (approx ฿30–50).", { map: "Phi Phi Viewpoint", img: "ppview" }),
+  last,
+  S("16:00", "Back at the pier", "At the stay around 17:00. Shower and nap.", {}),
+  ...d2Night("19:30", "22:00")
+];
+const DAY2 = {
+  shared: [
+    S("07:15", "Hotel pickup to the pier", "Shared van, usually included for Patong. Pack swimwear, towel, reef-safe sunscreen, dry bag, cash for the park fee if not included, motion-sickness tablets.", { cost: "฿2,600 pp incl. park fee" }),
+    S("09:00", "Speedboat leaves", "Briefing, then Maya Bay (walk the boardwalk, no swimming), Pileh Lagoon, Viking Cave, Monkey Beach.", { map: "Maya Bay Phi Phi" }),
+    S("12:30", "Lunch on Phi Phi Don", "Buffet included. Ask the operator for vegetarian plates when booking.", { img: "phiphidon" }),
+    S("14:00", "Khai Island", "White sand and snorkelling (some tours go to Bamboo Island instead).", { map: "Khai Island Phuket" }),
+    S("17:30", "Back at the pier, van to Patong", "At the stay around 18:30. Shower and nap.", {}),
+    ...d2Night("19:30", "22:00")
+  ],
+  privKhai: b => d2Private(b, S("13:30", "Khai Islands", "White sand and clear water for snorkelling.", { map: "Khai Island Phuket" })),
+  privBamboo: b => d2Private(b, S("13:30", "Bamboo Island", "Powder-white sand, shallow turquoise water, much quieter than the main stops.", { map: "Bamboo Island Phi Phi", img: "bamboo" })),
+  premium: b => [
+    S("07:45", "Hotel car to Yamu Pier", "Operator's car ฿1,500 round trip per car (not included). Pack swimwear and a dry bag; towels are on board.", { cost: thb(boatPP(b)) + " pp" }),
+    S("08:30", "Boat leaves Yamu Pier", "Welcome drink and briefing.", { map: "Yamu Pier Phuket", img: "speedboat" }),
+    S("09:45", "Maya Bay", "Boardwalk walk; no swimming in the bay.", { map: "Maya Bay Phi Phi" }),
+    S("11:00", "Pileh Lagoon, Monkey Beach, Viking Cave", "Swim in the lagoon; Viking Cave from the boat only.", { map: "Pileh Lagoon", img: "pileh" }),
+    S("12:30", "Lunch from the boat's food sets", "Ask for vegetarian sets when booking.", { img: "phiphidon" }),
+    S("14:30", "Khai Nai Island", "Beach and snorkelling, then afternoon tea on board.", { map: "Khai Island Phuket" }),
+    S("18:00", "Sunset on the water", "Sunset is around 18:30 in early February (approx).", { img: "longtail" }),
+    S("18:30", "Back at Yamu Pier", "At the stay around 19:30.", {}),
+    ...d2Night("20:30", "22:30")
+  ],
+  phangnga: b => [
+    S("06:45", "Car to the pier", "Ask the operator if pickup is included. Bring cash for the sea-cave canoes.", { cost: thb(boatPP(b)) + " pp" }),
+    S("07:15", "Boat leaves: Maya Bay first", "Aim to land before most day-tour boats (approx).", { map: "Maya Bay Phi Phi" }),
+    S("09:30", "Pileh Lagoon, Monkey Beach, Loh Samah Bay", "Swim stop in the lagoon.", { map: "Pileh Lagoon", img: "pileh" }),
+    S("11:00", "Lunch on Phi Phi Don", "Ask if lunch is included.", { img: "phiphidon" }),
+    S("12:15", "Cross to Phang Nga Bay", "Over an hour on the boat (approx). Good nap time.", { img: false }),
+    S("13:30", "Sea caves by canoe: Panak Island and Tamlod Cave", "A paddler takes you through low caves into hongs, hidden lagoons inside the islands. Often paid on the spot, ~฿300–500 pp (approx).", { map: "Panak Island Phang Nga", img: "hongcave" }),
+    S("14:45", "James Bond Island", "Khao Phing Kan and the needle rock of Ko Tapu.", { map: "James Bond Island", img: "jamesbond" }),
+    S("15:45", "Koh Panyi stilt village", "Quick stop at the Muslim fishing village built over the water.", { map: "Koh Panyi", img: "panyi" }),
+    S("17:30", "Back at the pier", "At the stay around 18:30. All times approximate: agree the route with the operator.", {}),
+    ...d2Night("20:00", "22:30")
+  ]
+};
+function day2For(b) {
+  const slots = typeof DAY2[b.id] === "function" ? DAY2[b.id](b) : DAY2[b.id];
+  const sub = b.id === "phangnga" ? "Phi Phi + caves" : "Phi Phi";
+  const how = b.id === "shared" ? "by shared speedboat" : b.id === "phangnga" ? "+ Phang Nga Bay by private boat" : "by private speedboat";
+  return { ...day2, sub, title: `Friday 5 Feb · Phi Phi ${how} (Chinese New Year's Eve)`, slots };
+}
 const PLAN = { A: [day1, day2, day3A, day4A], B: [day1, day2, day3BC, day4B], C: [day1, day2, day3BC, day4C, day5C] };
 
 /* ---------------- Options ---------------- */
@@ -736,15 +831,74 @@ const OPTS = {
   C: { code: "Option C", name: "Phuket + Bangkok night", leave: "+1 day (Mon 8 Feb)", home: "Tue morning", nights: "3 nights Phuket + 1 night Bangkok", foodDays: 3, bkk: 4400, transferOut: 233, nightlife: 2500 }
 };
 
+/* ---------------- Phi Phi day: boat options ----------------
+   Private prices are per boat, captured live 29 Nov 2026 23:07–23:08 EST (data/phiphi_private_boats_20261129-2308.csv),
+   split across 6 people, plus the ฿400 Phi Phi park fee (and ~฿300 Phang Nga fee where relevant). */
+const PAT = "https://www.phuketalltours.com/phuket-private-boat-charter/privare-speedboat-charters-service.htm";
+const BOATS = [
+  { id: "shared", short: "Shared speedboat", tag: "Current plan", kind: "Shared with about 35–45 people", img: "mayabay",
+    gallery: ["mayabay", "pileh", "phiphidon", "speedboat"], ppFixed: 2600, early: "No, peak hours", back: "~18:30",
+    name: "Phi Phi, Maya Bay + Khai Island by shared speedboat",
+    what: "The classic day tour: a big shared speedboat from Phuket, about an hour each way. Maya Bay (the beach from the film The Beach), Pileh Lagoon, Viking Cave and Monkey Beach, snorkelling, a buffet lunch on Phi Phi Don, then the white sand of Khai Island.",
+    stops: ["Maya Bay: walk the boardwalk (no swimming in the bay)", "Pileh Lagoon: short swim stop, often about 20 minutes", "Viking Cave: seen from the boat, no entry", "Monkey Beach", "Buffet lunch on Phi Phi Don", "Khai Island (some tours go to Bamboo Island instead)"],
+    incl: ["Hotel van pickup (usually free from Patong)", "Speedboat, guide, life jackets, snorkel gear", "Buffet lunch, water, fruit", "฿400 national park fee (in this price; some operators collect it in cash)"],
+    ask: ["Drinks, towels, beach chairs on Khai", "Vegetarian lunch plates (ask when booking)"],
+    good: "Cheapest and easiest. Nothing to organise.", watch: "Crowded boat, fixed timetable, Maya Bay at its busiest, short stops.",
+    src: "Approx: typical listing price from operators on Klook, GetYourGuide and Viator (research baseline, 29 Nov 2026). Not price-checked for Feb 5.",
+    book: BOOK("Phi Phi Maya Bay Khai Island speedboat Phuket") },
+  { id: "privKhai", short: "Private: Phi Phi + Khai", tag: "Cheapest private", kind: "Private speedboat, your 6 only (max 8)", img: "pileh",
+    gallery: ["pileh", "mayabay", "ppview", "speedboat"], boat: 22000, fee: 400, early: "Yes, if you leave ~07:30", back: "~17:00",
+    name: "Private speedboat: Phi Phi + Khai Island",
+    what: "Your own speedboat and crew for the day, same islands as the shared tour but on your clock: get to Maya Bay early, stay longer at Pileh Lagoon, add the Phi Phi Viewpoint hike, and play your own music.",
+    stops: ["Maya Bay, early before most tour boats (approx)", "Pileh Lagoon: swim as long as you like", "Viking Cave (outside only) and Monkey Beach", "Snorkel stop: ask about baby blacktip reef sharks (unverified)", "Loh Samah Bay", "Lunch on Phi Phi Don + Viewpoint hike (~30 min up)", "Khai Islands (Khai Nok, Khai Nai)"],
+    incl: ["Private speedboat with captain and crew, max 8 people", "Price is for the whole boat", "Operator page lists hotel pick up in the itinerary (confirm)"],
+    ask: ["฿400 pp park fee (counted extra here)", "Lunch, drinks, snorkel gear", "Fuel surcharge, Feb 5 availability, which pier"],
+    good: "Small premium over the shared tour for a far better day.", watch: "Inclusions not stated on the page: get them in writing.",
+    src: "Live: Phuket All Tours (TAT licence 34/03207), ฿22,000 per boat, captured 29 Nov 2026 23:08 EST.",
+    book: [["Phuket All Tours", PAT]] },
+  { id: "privBamboo", short: "Private: Phi Phi + Bamboo", tag: "Recommended", kind: "Private speedboat, your 6 only (max 8)", img: "bamboo",
+    gallery: ["bamboo", "pileh", "ppview", "mayabay"], boat: 23000, fee: 400, early: "Yes, if you leave ~07:30", back: "~17:00",
+    name: "Private speedboat: Phi Phi + Bamboo Island",
+    what: "The same private day, but finishing at Bamboo Island (Ko Mai Phai) instead of Khai: a quieter island with powder-white sand and shallow turquoise water, inside the Phi Phi national park. Best value for the group.",
+    stops: ["Maya Bay, early before most tour boats (approx)", "Pileh Lagoon: swim as long as you like", "Viking Cave (outside only) and Monkey Beach", "Snorkel stop: ask about baby blacktip reef sharks (unverified)", "Loh Samah Bay", "Lunch on Phi Phi Don + Viewpoint hike (~30 min up)", "Bamboo Island beach time"],
+    incl: ["Private speedboat with captain and crew, max 8 people", "Price is for the whole boat", "Operator page lists hotel pick up in the itinerary (confirm)"],
+    ask: ["฿400 pp park fee (counted extra here; it usually covers Bamboo too, confirm)", "Lunch, drinks, snorkel gear", "Fuel surcharge, Feb 5 availability, which pier"],
+    good: "Early Maya Bay, long Pileh swim, Viewpoint and Bamboo Island for about ₹4.5k more than the shared boat.", watch: "Inclusions not stated on the page: get them in writing.",
+    src: "Live: Phuket All Tours (TAT licence 34/03207), ฿23,000 per boat, captured 29 Nov 2026 23:08 EST.",
+    book: [["Phuket All Tours", PAT]] },
+  { id: "premium", short: "Premium: sunset boat", tag: "Most comfortable", kind: "Private premium speedboat, 08:30–18:30", img: "speedboat",
+    gallery: ["speedboat", "mayabay", "pileh", "longtail"], boat: 29900, fee: 400, extra: 500, early: "No (leaves 08:30)", back: "~19:30",
+    name: "Premium private speedboat with sunset (Boat and Beyond)",
+    what: "A more polished private charter from Yamu Pier: an onboard assistant, curated food sets and afternoon tea, welcome drinks, towels and a Bluetooth speaker, then sunset on the water before heading back.",
+    stops: ["Maya Bay", "Pileh Lagoon", "Monkey Beach", "Viking Cave (outside only)", "Khai Nai Island", "Sunset on the boat"],
+    incl: ["Private speedboat for your group", "Onboard assistant, food sets, afternoon tea, welcome drink", "Towels, beach mats, Bluetooth speaker, power bank", "Accident insurance up to ฿1,000,000"],
+    ask: ["฿400 pp park fee (not included)", "Hotel car ฿1,500 round trip per car (not included; 2 cars assumed = ฿500 pp)", "Their luxury longtail version is ฿21,900 but slow for Phi Phi"],
+    good: "Food and comforts sorted, plus a sunset. Site claims 4.9 from 1,300 reviews.", watch: "Back at the stay ~19:30 on Chinese New Year's Eve, so a later night out.",
+    src: "Live: boatandbeyond.com, ฿29,900 per boat, captured 29 Nov 2026 23:08 EST.",
+    book: [["Boat and Beyond", "https://boatandbeyond.com/phuket/phi-phi-island-tour"]] },
+  { id: "phangnga", short: "Private: Phi Phi + Phang Nga caves", tag: "Caves", kind: "Private speedboat, your 6 only (max 8)", img: "jamesbond",
+    gallery: ["jamesbond", "hongcave", "panyi", "mayabay"], boat: 37000, fee: 700, early: "Yes, if you leave ~07:15", back: "~18:30",
+    name: "Private speedboat: Phi Phi + Phang Nga Bay (sea caves)",
+    what: "Two famous bays in one long day. Phi Phi in the morning, then across to Phang Nga Bay, where you canoe through sea caves into hidden lagoons (hongs) inside the limestone islands, see James Bond Island (Khao Phing Kan) and stop at Koh Panyi, a Muslim fishing village built on stilts.",
+    stops: ["Maya Bay, Pileh Lagoon, Monkey Beach, Loh Samah Bay", "Lunch on Phi Phi Don", "Panak Island and Tamlod Cave: canoe into the sea caves and hongs", "James Bond Island (Khao Phing Kan)", "Koh Panyi stilt village"],
+    incl: ["Private speedboat with captain and crew, max 8 people", "Price is for the whole boat"],
+    ask: ["Park fees: ฿400 Phi Phi + ~฿300 Phang Nga (both counted here; Phang Nga figure unverified)", "Sea-cave canoe with paddler: often paid on the spot, ~฿300–500 pp (approx, not counted)", "Lunch, fuel surcharge, how long at each stop"],
+    good: "The only way to get real caves and Phi Phi in one day.", watch: "Very long day with lots of boat time; less time at each stop and less energy for the Chinese New Year's Eve night out.",
+    src: "Live: Phuket All Tours (TAT licence 34/03207), ฿37,000 per boat, captured 29 Nov 2026 23:08 EST.",
+    book: [["Phuket All Tours", PAT]] }
+];
+const boatPP = b => b.ppFixed || Math.round(b.boat / 6) + b.fee + (b.extra || 0);
+const curBoat = () => BOATS.find(b => b.id === state.boat) || BOATS[0];
+
 /* ---------------- State ---------------- */
 const store = { get(k, d) { try { const v = localStorage.getItem("pbt:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("pbt:" + k, JSON.stringify(v)); } catch (e) {} } };
 const fromHash = () => ({ "option-a": "A", "option-b": "B", "option-c": "C" })[location.hash.slice(1)];
 const state = {
   opt: fromHash() || store.get("opt", "B"), from: store.get("from", "HYD"), diet: store.get("diet", "all"),
   stay: store.get("stay", "lime"), bkkStay: store.get("bkkStay", "pod"), day: 0, fcat: store.get("fcat", "all"),
-  beach: store.get("beach", true), fee: store.get("fee", true), adds: new Set(store.get("adds", []))
+  beach: store.get("beach", true), boat: store.get("boat", "shared"), fee: store.get("fee", true), adds: new Set(store.get("adds", []))
 };
-const save = () => { store.set("opt", state.opt); store.set("from", state.from); store.set("diet", state.diet); store.set("stay", state.stay); store.set("bkkStay", state.bkkStay); store.set("beach", state.beach); store.set("fee", state.fee); store.set("adds", [...state.adds]); store.set("fcat", state.fcat); };
+const save = () => { store.set("opt", state.opt); store.set("from", state.from); store.set("diet", state.diet); store.set("stay", state.stay); store.set("bkkStay", state.bkkStay); store.set("beach", state.beach); store.set("boat", state.boat); store.set("fee", state.fee); store.set("adds", [...state.adds]); store.set("fcat", state.fcat); };
 
 /* ---------------- Budget ---------------- */
 function pick(list) { return list.find(x => x.pick) || list[0]; }
@@ -756,13 +910,13 @@ function budget(opt, from) {
   const stay = STAYS.find(s => s.id === state.stay) || STAYS[0];
   const stayPP = (stay.total + stay.rides) / 6;
   const bkkHotel = opt === "C" ? (BKK_STAYS.find(s => s.id === state.bkkStay) || BKK_STAYS[0]).total / 6 : 0;
-  const core = 2600 + 1550 + (state.beach ? 1500 : 0);
+  const core = boatPP(curBoat()) + 1550 + (state.beach ? 1500 : 0);
   const addThb = EXPS.filter(e => e.add && state.adds.has(e.id)).reduce((a, e) => a + e.thb, 0);
   const daily = 233 + o.transferOut + 400 + 750 + o.foodDays * 800 + o.nightlife + (state.fee ? 450 : 0);
   const lines = [
     ["Flights", out + hop + ret],
     ["Stay share (incl. rides)", stayPP + bkkHotel],
-    ["Phi Phi, Muay Thai" + (state.beach ? ", beach club" : ""), core * FX],
+    ["Phi Phi (" + (curBoat().id === "shared" ? "shared boat" : curBoat().id === "phangnga" ? "private + Phang Nga" : curBoat().id === "premium" ? "premium boat" : "private boat") + "), Muay Thai" + (state.beach ? ", beach club" : ""), core * FX],
     ["Food, drinks, transfers, SIM", daily * FX],
     ...(o.bkk ? [["Bangkok food, rides, sights", o.bkk * FX]] : []),
     ...(addThb ? [["Add-on experiences", addThb * FX]] : [])
@@ -908,7 +1062,7 @@ function openDish(id) {
   openLB(`<h3>${dietDots(x.diet)} ${esc(x.name)}</h3><div class="sub">${esc(x.th)}</div><div class="dcard" style="border:0;background:none"><div class="kv" style="gap:6px">${dishDetail(x)}</div></div>`, PHOTOS[x.id] ? x.id : null);
 }
 function renderPlan() {
-  const days = PLAN[state.opt];
+  const days = PLAN[state.opt].map(d => d.id === "d2" ? day2For(curBoat()) : d);
   if (state.day >= days.length) state.day = 0;
   const tabs = document.getElementById("days"); tabs.innerHTML = "";
   days.forEach((d, i) => {
@@ -931,9 +1085,34 @@ function renderPlan() {
   document.getElementById("plan-sub").textContent = `${OPTS[state.opt].code} · ${days.length} days · food: ${state.diet === "all" ? "veg + non-veg" : state.diet === "veg" ? "vegetarian" : "non-veg"}`;
 }
 
+function renderBoats() {
+  const b = curBoat(), base = boatPP(BOATS[0]);
+  const diff = x => { const d = boatPP(x) - base; return d ? `${d > 0 ? "+" : "−"}${inr(Math.abs(d) * FX)}` : "current"; };
+  document.getElementById("boatbar").innerHTML = BOATS.map(x => `<button type="button" data-boat="${x.id}" aria-pressed="${x.id === b.id}">
+    <span class="tg ${x.tag === "Recommended" ? "rec" : ""}">${esc(x.tag)}</span><b>${esc(x.short)}</b><small>${thb(boatPP(x))} · ${inr(boatPP(x) * FX)} pp</small></button>`).join("");
+  const ph = (k, big) => PHOTOS[k] ? `<button type="button" class="ph" data-photo="${k}" data-title="${esc(b.name)}" data-text="${esc(b.what)}" aria-label="Enlarge photo">${`<img src="${imgSrc(k)}" alt="" loading="lazy">`}${big ? '<span class="cr">tap to enlarge</span>' : ""}</button>` : "";
+  const li = a => a.map(s => `<li>${esc(s)}</li>`).join("");
+  const a = ([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`;
+  const per = b.ppFixed ? "Per person, all in" : `${thb(b.boat)} per boat ÷ 6 = ${thb(Math.round(b.boat / 6))}, + ${thb(b.fee)} park fee${b.extra ? ` + ${thb(b.extra)} transfer` : ""}`;
+  document.getElementById("boat").innerHTML = `<div class="gal">${ph(b.img, true)}<div class="strip">${b.gallery.filter(k => k !== b.img).map(k => ph(k)).join("")}</div></div>
+    <div class="info">
+      <div><span class="lbl">${esc(b.kind)}</span><h3>${esc(b.name)}</h3></div>
+      <div class="price"><span class="big">${thb(boatPP(b))} <span>≈ ${inr(boatPP(b) * FX)} pp</span></span><span class="pill ${b.id === "shared" ? "good" : "warn"}">${b.id === "shared" ? "In the plan now" : diff(b) + " pp vs current"}</span><small>${esc(per)}</small></div>
+      <p class="what">${esc(b.what)}</p>
+      <div class="cols"><div><span class="lbl">Stops</span><ul>${li(b.stops)}</ul></div><div><span class="lbl">Included</span><ul>${li(b.incl)}</ul><span class="lbl">Not included / ask first</span><ul>${li(b.ask)}</ul></div></div>
+      <p><b>Good:</b> ${esc(b.good)}<br><b>Watch out:</b> ${esc(b.watch)}</p>
+      <div class="links"><b>Book</b>${b.book.map(a).join("")}</div>
+      <p class="src">${esc(b.src)}</p>
+    </div>`;
+  document.getElementById("boatcmp").innerHTML = `<table><thead><tr><th>Boat</th><th>Per person</th><th>vs current</th><th>Who's on board</th><th>Maya Bay early?</th><th>Back at the stay</th></tr></thead><tbody>${BOATS.map(x => `<tr${x.id === b.id ? ' class="on"' : ""}><td>${esc(x.short)}</td><td class="mono">${thb(boatPP(x))} · ${inr(boatPP(x) * FX)}</td><td class="mono">${diff(x)}</td><td>${esc(x.kind)}</td><td>${esc(x.early)}</td><td class="mono">${esc(x.back)}</td></tr>`).join("")}</tbody></table>`;
+}
+
 function renderExps() {
   const box = document.getElementById("exps"); box.innerHTML = "";
-  for (const e of EXPS) {
+  for (const e0 of EXPS) {
+    const bt = curBoat();
+    const e = e0.id === "phiphi" ? { ...e0, name: bt.name, img: bt.img, thb: boatPP(bt), what: bt.what, book: bt.book,
+      note: `${bt.kind}. Back at the stay ${bt.back}. Change the boat in "Phi Phi day: pick your boat" above.` } : e0;
     const checked = e.core ? true : e.toggle === "beach" ? state.beach : state.adds.has(e.id);
     const status = e.core ? '<span class="pill good">In the plan</span>' : e.toggle ? '<span class="pill">In the plan · optional</span>' : '<span class="pill">Add-on</span>';
     const k = PHOTOS[e.img] ? e.img : null;
@@ -1022,7 +1201,7 @@ function renderSegs() {
   document.querySelectorAll("#from-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.from === state.from)));
   document.querySelectorAll("#diet-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.diet === state.diet)));
 }
-function render() { renderSegs(); renderTickets(); renderFlights(); renderStays(); renderPlan(); renderFood(); renderExps(); renderStub(); }
+function render() { renderSegs(); renderTickets(); renderFlights(); renderStays(); renderPlan(); renderBoats(); renderFood(); renderExps(); renderStub(); }
 
 document.querySelectorAll("#from-seg button").forEach(b => b.addEventListener("click", () => { state.from = b.dataset.from; save(); render(); }));
 document.querySelectorAll("#diet-seg button").forEach(b => b.addEventListener("click", () => { state.diet = b.dataset.diet; save(); renderSegs(); renderPlan(); renderFood(); }));
@@ -1031,6 +1210,8 @@ document.addEventListener("click", e => {
   if (ph) { openLB(`<h3>${esc(ph.dataset.title || "")}</h3>${ph.dataset.text ? `<p>${esc(ph.dataset.text)}</p>` : ""}`, ph.dataset.photo); return; }
   const di = e.target.closest("[data-dish]");
   if (di) { openDish(di.dataset.dish); return; }
+  const bo = e.target.closest("[data-boat]");
+  if (bo) { state.boat = bo.dataset.boat; save(); renderBoats(); renderPlan(); renderExps(); renderTickets(); renderStub(); return; }
   const fc = e.target.closest("[data-fcat]");
   if (fc) { state.fcat = fc.dataset.fcat; save(); renderFood(); return; }
   if (e.target.id === "lb" || e.target.closest("#lb-x")) closeLB();
