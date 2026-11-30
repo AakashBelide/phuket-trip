@@ -983,7 +983,7 @@ const curBoat = () => BOATS.find(b => b.id === state.boat) || BOATS[0];
 const store = { get(k, d) { try { const v = localStorage.getItem("pbt:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("pbt:" + k, JSON.stringify(v)); } catch (e) {} } };
 const fromHash = () => ({ "option-a": "A", "option-b": "B", "option-c": "C" })[location.hash.slice(1)];
 const state = {
-  opt: fromHash() || store.get("opt", "B"), from: store.get("from", "HYD"), diet: store.get("diet", "all"),
+  opt: fromHash() || store.get("opt", "A"), from: store.get("from", "HYD"), diet: store.get("diet", "all"),
   stay: store.get("stay", "lime"), bkkStay: store.get("bkkStay", "pod"), day: 0, fcat: store.get("fcat", "all"),
   beach: store.get("beach", true), boat: store.get("boat", "shared"), fee: store.get("fee", true), adds: new Set(store.get("adds", []))
 };
