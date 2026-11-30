@@ -310,6 +310,12 @@ footer.foot p { max-width: 90ch; }
 @media (prefers-reduced-motion: no-preference) {
   .ticket, .stay, .days button { transition: border-color .15s, box-shadow .15s, background .15s; }
 }
+/* Phone fixes: dish cards must shrink to the column, long labels wrap, 1 column on small phones (must come after the 760px block). */
+.dcard { grid-template-columns: minmax(0, 1fr); }
+.dcard .in, .dcard h3 { min-width: 0; }
+.dcard h3 { flex-wrap: wrap; overflow-wrap: anywhere; }
+.dcard .pill { white-space: normal; text-align: left; }
+@media (max-width: 480px) { .dgrid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
