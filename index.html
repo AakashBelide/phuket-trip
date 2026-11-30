@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Phuket Boys Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a boarding-pass header with three option "tickets"; below, a two-column board (plan on the left, a sticky budget stub on the right) that collapses to one column on phones. */
+:root {
+  --bg: #eef3f1;
+  --surface: #ffffff;
+  --surface-2: #f6f9f8;
+  --ink: #0f343c;
+  --muted: #5b7074;
+  --line: #d6e1de;
+  --sea: #0b6f79;
+  --sea-ink: #ffffff;
+  --accent: #e8a90c;
+  --accent-ink: #1d1600;
+  --good: #23824f;
+  --warn: #b86e00;
+  --bad: #b8322a;
+  --veg: #23824f;
+  --nonveg: #b8322a;
+  --shadow: 0 1px 2px rgba(15, 52, 60, .06), 0 6px 18px rgba(15, 52, 60, .06);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1a1f; --surface: #10252c; --surface-2: #0d2026; --ink: #e3eeee; --muted: #9ab0b3; --line: #22414a;
+    --sea: #4fc0ca; --sea-ink: #04191c; --accent: #f2b733; --accent-ink: #1d1600;
+    --good: #57c48a; --warn: #f0a43a; --bad: #f07a6e; --veg: #57c48a; --nonveg: #f07a6e;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1a1f; --surface: #10252c; --surface-2: #0d2026; --ink: #e3eeee; --muted: #9ab0b3; --line: #22414a;
+  --sea: #4fc0ca; --sea-ink: #04191c; --accent: #f2b733; --accent-ink: #1d1600;
+  --good: #57c48a; --warn: #f0a43a; --bad: #f07a6e; --veg: #57c48a; --nonveg: #f07a6e;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.25); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+a { color: var(--sea); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Header band */
+.band { background: var(--sea); color: var(--sea-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: 22px; }
+.band .wrap { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.band h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; letter-spacing: -.01em; }
+.band p { margin: 0; max-width: 68ch; opacity: .92; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+.facts span { display: inline-flex; gap: 6px; align-items: baseline; }
+.facts b { font-family: var(--mono); font-weight: 600; }
+
+/* Option tickets */
+.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.ticket { position: relative; text-align: left; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 14px 16px 14px; cursor: pointer; display: grid; gap: 8px; box-shadow: var(--shadow); font: inherit; }
+.ticket:hover { border-color: var(--sea); }
+.ticket[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow); }
+.ticket .code { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.ticket h3 { font-size: 20px; }
+.ticket .perf { border-top: 2px dashed var(--line); margin: 2px -16px 0; }
+.ticket .row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+.ticket .row b { color: var(--ink); font-family: var(--mono); font-weight: 600; }
+.ticket .price { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--ink); }
+.ticket .sel { position: absolute; top: 12px; right: 12px; font-size: 11px; font-family: var(--mono); padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.ticket[aria-pressed="false"] .sel { display: none; }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 18px 0 6px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ctl-label { font-size: 12px; color: var(--muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-right: 6px; }
+
+/* Board */
+.board { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; padding-block: 10px 40px; }
+.main { display: grid; gap: 22px; min-width: 0; }
+section.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+section.card > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin-bottom: 12px; }
+section.card h2 { font-size: 24px; }
+.sub { color: var(--muted); font-size: 13px; }
+.note { font-size: 13px; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-family: var(--mono); padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.pill.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.pill.pick { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Boarding-pass flight strips */
+.leg-title { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 14px 0 8px; display: flex; gap: 8px; align-items: center; }
+.leg-title:first-of-type { margin-top: 0; }
+.pass { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.pass + .pass { margin-top: 8px; }
+.pass .l { padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.pass .r { padding: 12px 14px; border-left: 2px dashed var(--line); display: grid; align-content: center; justify-items: end; gap: 6px; min-width: 128px; }
+.route { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-weight: 600; font-size: 20px; letter-spacing: .02em; }
+.route i { font-style: normal; color: var(--muted); font-size: 13px; font-weight: 400; }
+.pass .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.pass .meta b { color: var(--ink); font-weight: 600; }
+.pass .price { font-family: var(--mono); font-size: 20px; font-weight: 600; }
+.pass .links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+details.alts { margin-top: 8px; }
+details.alts summary { cursor: pointer; font-size: 13px; color: var(--sea); }
+details.alts[open] summary { margin-bottom: 8px; }
+
+/* Stays */
+.stays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stay { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 6px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+.stay[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); background: var(--surface); }
+.stay .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.stay h3 { font-size: 17px; }
+.stay .pp { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+.stay .facts2 { font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.stay .links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+
+/* Itinerary */
+.days { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.days button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 12px; cursor: pointer; font: inherit; font-size: 13px; text-align: left; display: grid; }
+.days button small { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.days button small.dn { color: var(--sea); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+.days button[aria-pressed="true"] small.dn { color: var(--accent); opacity: 1; }
+.days button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.days button[aria-pressed="true"] small { color: var(--bg); opacity: .8; }
+.dayhead { display: grid; gap: 4px; margin-bottom: 10px; }
+.dayhead h3 { font-size: 22px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.slot { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.slot:first-child { border-top: 0; }
+.slot .t { font-family: var(--mono); font-weight: 600; font-size: 14px; padding-top: 1px; }
+.slot .b { display: grid; gap: 6px; min-width: 0; }
+.slot h4 { margin: 0; font-size: 16px; font-family: var(--body); font-weight: 700; }
+.slot p { margin: 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+.slot .acts { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; align-items: center; }
+.food { display: grid; gap: 6px; margin-top: 2px; }
+.dish { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 13px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.dot { width: 10px; height: 10px; border-radius: 2px; border: 2px solid currentColor; display: inline-grid; place-items: center; transform: translateY(1px); }
+.dot::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.dot.veg { color: var(--veg); } .dot.nonveg { color: var(--nonveg); }
+.dish .cost { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.dayroute { margin-top: 10px; font-size: 13px; }
+
+/* Experiences */
+.exps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.exp { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; background: var(--surface-2); }
+.exp label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.exp input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--sea); }
+.exp h3 { font-size: 16px; font-family: var(--body); font-weight: 700; }
+.exp .p { font-family: var(--mono); font-size: 13px; }
+.exp p { margin: 0; font-size: 13px; color: var(--muted); }
+.exp .links { font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+.exp { padding: 0; overflow: hidden; align-content: start; }
+.exp .in { padding: 12px 14px 14px; display: grid; gap: 8px; }
+.exp .what { color: var(--ink); font-size: 13.5px; }
+.exp .links b { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+/* Photos */
+.ph { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border: 0; padding: 0; margin: 0; cursor: zoom-in; background: var(--line); overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph .cr { position: absolute; right: 6px; bottom: 6px; font-size: 10px; font-family: var(--mono); background: rgba(0,0,0,.55); color: #fff; padding: 1px 6px; border-radius: 99px; }
+.slot.has-img { grid-template-columns: 74px minmax(0, 1fr) 112px; }
+.thumb { width: 112px; height: 80px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); padding: 0; cursor: zoom-in; background: var(--line); align-self: start; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .thumb img, .ph img, .dcard .ph img { transition: transform .25s; }
+  .thumb:hover img, .ph:hover img { transform: scale(1.06); }
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 2px 10px 2px 3px; font: inherit; font-size: 12px; cursor: zoom-in; }
+.chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.chip.noimg { padding-left: 10px; }
+
+/* Food guide */
+.fbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fbar button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.fbar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dcard { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; display: grid; align-content: start; min-width: 0; }
+.dcard.hl { box-shadow: 0 0 0 3px var(--accent); }
+.dcard .ph { aspect-ratio: 4 / 3; }
+.dcard .in { padding: 10px 12px 12px; display: grid; gap: 6px; }
+.dcard h3 { font-size: 16px; font-family: var(--body); font-weight: 700; display: flex; gap: 6px; align-items: baseline; }
+.dcard .th { font-size: 12px; color: var(--muted); }
+.dcard p { margin: 0; font-size: 13px; color: var(--muted); }
+.dcard .kv { font-size: 12.5px; display: grid; gap: 3px; }
+.dcard .kv span b { font-weight: 600; color: var(--ink); }
+.dcard .kv span { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.pill.meat { color: var(--nonveg); border-color: color-mix(in srgb, var(--nonveg) 45%, transparent); }
+.pill.vegp { color: var(--veg); border-color: color-mix(in srgb, var(--veg) 45%, transparent); }
+.pill.must { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.spice { font-family: var(--mono); font-size: 11px; color: var(--bad); letter-spacing: 1px; }
+.spice i { font-style: normal; color: var(--line); }
+.phrase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.phrase h3 { font-size: 15px; font-family: var(--body); font-weight: 700; margin-bottom: 4px; }
+.phrase ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
+.phrase b { color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
+
+/* Lightbox */
+.lb[hidden] { display: none !important; }
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(4, 16, 19, .82); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lb .box { background: var(--surface); color: var(--ink); border-radius: 16px; overflow: hidden; width: min(860px, 100%); max-height: 100%; display: grid; grid-template-rows: minmax(0, auto) auto; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.lb img { width: 100%; max-height: 62vh; object-fit: contain; background: #000; display: block; }
+.lb .cap { padding: 12px 16px 14px; display: grid; gap: 6px; overflow: auto; }
+.lb .cap h3 { font-size: 19px; }
+.lb .cap p { margin: 0; font-size: 14px; color: var(--muted); }
+.lb .credit { font-size: 11px; color: var(--muted); }
+.lb .x { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); border: 0; border-radius: 99px; width: 40px; height: 40px; font-size: 22px; line-height: 1; background: var(--surface); color: var(--ink); cursor: pointer; }
+
+/* Budget stub */
+.stub { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.stub .head { background: var(--ink); color: var(--bg); padding: 14px 16px; display: grid; gap: 2px; }
+.stub .head .big { font-family: var(--mono); font-size: 30px; font-weight: 600; }
+.stub .head small { opacity: .8; font-size: 12px; }
+.stub .body { padding: 12px 16px 16px; display: grid; gap: 10px; }
+.meter { height: 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--good); }
+.meter .band60 { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--ink); opacity: .5; }
+.lines { display: grid; gap: 4px; font-size: 13px; }
+.lines div { display: flex; justify-content: space-between; gap: 10px; }
+.lines div span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.lines .tot { border-top: 1px solid var(--line); padding-top: 6px; font-weight: 700; }
+.toggles { display: grid; gap: 6px; font-size: 13px; }
+.toggles label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.toggles input { accent-color: var(--sea); width: 16px; height: 16px; }
+
+/* Essentials */
+.ess { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+.ess div { min-width: 0; }
+.ess h3 { font-size: 15px; font-family: var(--body); font-weight: 700; margin-bottom: 4px; }
+.ess ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
+footer.foot { padding-block: 0 40px; font-size: 12px; color: var(--muted); }
+footer.foot p { max-width: 90ch; }
+
+@media (max-width: 1000px) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .stub { position: static; }
+  .aside { order: -1; }
+}
+@media (max-width: 1180px) and (min-width: 761px) { .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .dgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .tickets { grid-template-columns: minmax(0, 1fr); }
+  .stays, .exps, .ess, .phrase { grid-template-columns: minmax(0, 1fr); }
+  .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slot.has-img { grid-template-columns: 58px minmax(0, 1fr); }
+  .slot.has-img .thumb { grid-column: 2; width: 100%; height: auto; aspect-ratio: 16 / 9; order: -1; }
+  .pass { grid-template-columns: minmax(0, 1fr); }
+  .pass .r { border-left: 0; border-top: 2px dashed var(--line); justify-items: start; min-width: 0; }
+  .slot { grid-template-columns: 58px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket, .stay, .days button { transition: border-color .15s, box-shadow .15s, background .15s; }
+}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="wrap">
+    <div class="eyebrow">HYD · DEL → HKT · Thu 4 to Sun 7 Feb 2027 · 6 travellers</div>
+    <h1>Phuket Boys Trip</h1>
+    <p>Pick an option. Flights, stays, the day-by-day plan and the budget below all switch to match it. Prices are live snapshots from 29 Nov 2026 and nothing is booked.</p>
+    <div class="facts">
+      <span>Group <b>5 from HYD + 1 from DEL</b></span>
+      <span>FX <b>฿1 = ₹2.7409</b> (ECB, 27 Nov 2026)</span>
+      <span>Stay budget <b>≤ ₹40,000</b> for the group incl. rides</span>
+      <span>Trip target <b>₹60–70k</b> per person</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tickets" id="tickets" role="group" aria-label="Trip option"></div>
+
+  <div class="controls">
+    <div><span class="ctl-label">Flying from</span><span class="seg" id="from-seg" role="group" aria-label="Flying from">
+      <button type="button" data-from="HYD" aria-pressed="true">Hyderabad (5)</button>
+      <button type="button" data-from="DEL" aria-pressed="false">Delhi (1)</button>
+    </span></div>
+    <div><span class="ctl-label">Food</span><span class="seg" id="diet-seg" role="group" aria-label="Food filter">
+      <button type="button" data-diet="all" aria-pressed="true">All</button>
+      <button type="button" data-diet="veg" aria-pressed="false">Veg</button>
+      <button type="button" data-diet="nonveg" aria-pressed="false">Non-veg</button>
+    </span></div>
+  </div>
+
+  <div class="board">
+    <div class="main">
+      <section class="card" id="flights-card">
+        <header><h2>Flights</h2><span class="sub" id="flights-sub"></span></header>
+        <div id="flights"></div>
+      </section>
+
+      <section class="card" id="stay-card">
+        <header><h2>Where to stay</h2><span class="sub">Phuket, Thu 4 to Sun 7 Feb (3 nights) · tap to select</span></header>
+        <div class="stays" id="stays"></div>
+        <div id="bkk-stay"></div>
+      </section>
+
+      <section class="card" id="plan-card">
+        <header><h2>Day by day</h2><span class="sub" id="plan-sub"></span></header>
+        <div class="days" id="days" role="group" aria-label="Day"></div>
+        <div id="day"></div>
+      </section>
+
+      <section class="card" id="food-card">
+        <header><h2>What to eat</h2><span class="sub" id="food-sub"></span></header>
+        <div class="legend" style="margin-bottom:10px"><span><span class="dot veg"></span> vegetarian</span><span><span class="dot nonveg"></span> has meat, fish or seafood</span><span><span class="dot veg"></span><span class="dot nonveg"></span> veg version easy to ask for</span><span class="pill must">Must try</span><span>Spice <span class="spice">●●●</span></span><span>Tap a photo to enlarge</span></div>
+        <div class="fbar" id="fbar" role="group" aria-label="Dish type"></div>
+        <div class="dgrid" id="dgrid"></div>
+        <div class="phrase" id="phrase"></div>
+      </section>
+
+      <section class="card" id="exp-card">
+        <header><h2>Experiences</h2><span class="sub">Included ones are already in the plan. Tick add-ons to see the budget change.</span></header>
+        <div class="exps" id="exps"></div>
+      </section>
+
+      <section class="card">
+        <header><h2>Before you fly</h2><span class="sub">Same for every option</span></header>
+        <div class="ess" id="ess"></div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <div class="stub" id="stub"></div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot wrap">
+  <p>Sources: flights from Google Flights (via SerpApi, 5-adult searches), ixigo and Kayak, captured 29 Nov 2026 between 15:00 and 18:30 EST. Stays from Booking.com, Agoda, Airbnb and Google Hotels the same evening. Activity and food prices are approximate, from operator listings and guides; confirm before paying. Ride costs are estimates; Grab shows exact fares only in its app. Booking.com prices in Patong exclude 7% VAT + 1% city tax, so this plan adds 8%.</p>
+  <p>Photos are openly licensed images from Wikimedia Commons and Wikipedia; each one's author and licence show when you enlarge it. They illustrate the place or dish, not the exact restaurant or operator.</p>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="x" id="lb-x" aria-label="Close">×</button><div class="box" id="lb-box"></div></div>
+
+<script>
+const FX = 2.7409;
+/* Photo credits, generated from data/photo_credits.json by tools/collectors/photos.py */
+const PHOTOS = /*PHOTOS*/{"patong": {"a": "Arnaud-Victor Monteux", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Patong_Beach_Phuket_November_2012.jpg"}, "bangla": {"a": "Karelj", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Bangla_Road_Patong_Thajsko_2018_5.jpg"}, "mayabay": {"a": "User:Mikecleggphoto from www.travelanddestinations.com", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Maya_Bay,_Thailand_by_Mike_Clegg_Photography.jpg"}, "phiphidon": {"a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Isla_Ko_Phi_Phi_Don,_Tailandia,_2013-08-19,_DD_02.JPG"}, "bigbuddha": {"a": "Subhrajyoti07", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg"}, "karonview": {"a": "ADwarf", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Karon_View_Point_02.jpg"}, "chalong": {"a": "JULIANISME", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Phuket_Chalong_Pier_03.jpg"}, "kamala": {"a": "Gossipguy", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tha%C3%AFlande_2010_248.jpg"}, "stadium": {"a": "Deerpeter", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bangla_Boxing_Stadium.jpg"}, "oldtown": {"a": "Christophe95", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Thalang_Road,_Old_Phuket_Town.jpg"}, "romanee": {"a": "Slleong", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Thalang_Road_3.jpg"}, "chatuchak": {"a": "Azreey", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Jatujak_Market_02.JPG"}, "traimit": {"a": "Preecha.MJ", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:0005387_-_Wat_Traimitr_Withayaram_003.jpg"}, "watpho": {"a": "Mastertongapollo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg"}, "yaowarat": {"a": "Christophe95", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Yaowarat_Road_at_night.jpg"}, "grandpalace": {"a": "Preecha.MJ", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:0005574_-_Wat_Phra_Kaew_006.jpg"}, "watarun": {"a": "Mastertongapollo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg"}, "khaosan": {"a": "Marcin Konsek", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg"}, "sukhumvit": {"a": "Mark Fischer", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Sukhumvit_Soi_11_tuktuks.jpg"}, "rooftop": {"a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bangkok_skyline_from_The_Speakeasy.jpg"}, "coral": {"a": "Endrjuch", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Koh_hae,_Thailand.jpg"}, "zipline": {"a": "Sgt. Jamean Berry", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:U.S._Marines,_Sailors_explore_Thailand_during_port_visit_150610-M-GC438-007.jpg"}, "cabaret": {"a": "shankar s.", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Photography_during_the_Simon_Cabaret_show_is_not_allowed_but_the_performers_line_up_afterwards.jpg"}, "massage": {"a": "Bhattharasinthorn Kosawan & Chot-Anan Kittiraweechot", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Thaimassage.jpg"}, "muaythai": {"a": "Gerrit Phil Baumann", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Muay_Thai_Fight_Us_Vs_Burma_(80668065).jpeg"}, "padthai": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"}, "krapao": {"a": "Iudexvivorum", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg"}, "khaomangai": {"a": "No machine-readable author provided. Terence assumed (based on copyright claims).", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Hainanese_Chicken_Rice.jpg"}, "tomyum": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"}, "greencurry": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg"}, "massaman": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Kaeng_matsaman_kai.JPG"}, "somtam": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:2013_Tam_Lao.jpg"}, "mooping": {"a": "Phoebus 28", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mu_ping.jpg"}, "gaiyang": {"a": "Heinrich Damm (User:Hdamm, Hdamm at de.wikipedia.org)", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Gaiyangtaladdonwai06.jpg"}, "satay": {"a": "Athikhun.suw", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pork_satay_2022.jpg"}, "khaopad": {"a": "en:User:Jazzcello", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Thaifriedrice.jpg"}, "padseeew": {"a": "stu_spivack", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pad_see_ew.jpg"}, "crabcurry": {"a": "Chainwit.", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%9B%E0%B8%B9%E0%B9%83%E0%B8%9A%E0%B8%8A%E0%B8%B0%E0%B8%9E%E0%B8%A5%E0%B8%B9.jpg"}, "dimsum": {"a": "Chunpeang1tan", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Phuket-Dimsum.jpg"}, "roti": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Roti_kluai_khai_chiang_mai_04.jpg"}, "boatnoodles": {"a": "Flickr user Alpha", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Boat_noodles.jpg"}, "duck": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Khao_na_pet.JPG"}, "goongpao": {"a": "PattayaPatrol", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:DZ6_0480_Juicy_prawns_sizzling_on_a_charcoal_grill_their_shells_turning_golden_as_they_cook.jpg"}, "mango": {"a": "Dennis Wong from Hong Kong, Hong Kong", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"}, "coconuticecream": {"a": "Index Librorum Permissorum", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Coconut_Ice_Cream_2018-08-03_(1).jpg"}, "khanomkrok": {"a": "Boonlert", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Khanom_Krok.jpg"}, "springroll": {"a": "Pattaya Patrol from Pattaya", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:DFC_2191_vietnamese_spring_rolls_on_a_cooling_rack_(54849339806).jpg"}, "chayen": {"a": "Takeaway", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Cha_yen.JPG"}, "coconut": {"a": "Fumikas Sagisavas", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Freshippo_coconut_water_(product_of_Thailand).jpg"}, "jay": {"a": "Madebypeoplelikeyou", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Ah-han-jay.png"}, "insects": {"a": "Dudva", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Insect_vendor_in_Bangkok,_Thailand.JPG"}, "larb": {"a": "Jpatokal", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG"}}/*END*/;
+const enc = encodeURIComponent;
+const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + enc(q);
+const groute = (a, b, way) => "https://www.google.com/maps/dir/?api=1&origin=" + enc(a) + "&destination=" + enc(b) + (way && way.length ? "&waypoints=" + enc(way.join("|")) : "") + "&travelmode=driving";
+const gflights = (f, t, d, n) => "https://www.google.com/travel/flights?q=" + enc(`Flights to ${t} from ${f} on ${d} one way ${n} adults`) + "&curr=INR&hl=en&gl=IN";
+const ixigo = (f, t, d, n) => { const [y, m, dd] = d.split("-"); return `https://www.ixigo.com/search/result/flight?from=${f}&to=${t}&date=${dd}${m}${y}&adults=${n}&children=0&infants=0&class=e&source=Search%20Form`; };
+const SITE = {
+  IndiGo: "https://www.goindigo.in/", "Air India Express": "https://www.airindiaexpress.com/", "Air India": "https://www.airindia.com/",
+  "Nok Air": "https://www.nokair.com/", "Thai Lion Air": "https://www.lionairthai.com/", "Thai Airways": "https://www.thaiairways.com/",
+  "Thai AirAsia": "https://www.airasia.com/", "Akasa Air": "https://www.akasaair.com/"
+};
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const thb = n => "฿" + Math.round(n).toLocaleString("en-IN");
+
+/* ---------------- Flights ---------------- */
+const F = (o) => o;
+const OUT = {
+  HYD: [
+    F({ pick: true, airline: "IndiGo", fn: "6E285 + 6E1217", route: ["HYD", "BLR", "HKT"], dep: "Wed 3 Feb · 21:35", arr: "Thu 4 Feb · 11:30", lay: "7h25 in Bengaluru (overnight, one ticket)", price: 14902, bag: "20 kg + 7 kg cabin", src: "Google Flights, 5 seats", date: "2027-02-03", f: "HYD", t: "HKT", n: 5 }),
+    F({ airline: "IndiGo", fn: "6E6505 + 6E1217", route: ["HYD", "BLR", "HKT"], dep: "Wed 3 Feb · 20:30", arr: "Thu 4 Feb · 11:30", lay: "8h30 in Bengaluru", price: 15095, bag: "20 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-03", f: "HYD", t: "HKT", n: 5 }),
+    F({ airline: "Air India Express", fn: "IX1471 + IX932", route: ["HYD", "BLR", "HKT"], dep: "Wed 3 Feb · 21:55", arr: "Thu 4 Feb · 11:05", lay: "6h30 in Bengaluru", price: 16270, bag: "check fare type at booking", src: "Google Flights, 5 seats", date: "2027-02-03", f: "HYD", t: "HKT", n: 5 }),
+    F({ airline: "IndiGo", fn: "6E6031 + 6E1073", route: ["HYD", "DEL", "HKT"], dep: "Wed 3 Feb · 19:15", arr: "Thu 4 Feb · 10:50", lay: "overnight in Delhi; same last flight as the DEL friend", price: 16276, bag: "20 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-03", f: "HYD", t: "HKT", n: 5 }),
+    F({ airline: "Nok Air", fn: "DD959 + DD524", route: ["HYD", "DMK", "HKT"], dep: "Thu 4 Feb · 00:45", arr: "Thu 4 Feb · 11:00", lay: "3h45 in Bangkok Don Mueang (shortest)", price: 19633, bag: "7 kg; checked bag extra", src: "Google Flights, 5 seats", date: "2027-02-04", f: "HYD", t: "HKT", n: 5 })
+  ],
+  DEL: [
+    F({ pick: true, airline: "IndiGo", fn: "6E1073", route: ["DEL", "HKT"], dep: "Thu 4 Feb · 05:00", arr: "Thu 4 Feb · 10:50", lay: "nonstop", price: 16038, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-04", f: "DEL", t: "HKT", n: 1 }),
+    F({ airline: "Air India Express", fn: "IX1071 + IX932", route: ["DEL", "BLR", "HKT"], dep: "Wed 3 Feb · 21:10", arr: "Thu 4 Feb · 11:05", lay: "5h35 in Bengaluru", price: 15562, bag: "7 kg only", src: "ixigo", date: "2027-02-03", f: "DEL", t: "HKT", n: 1 }),
+    F({ airline: "Air India", fn: "AI2412 + AI6677", route: ["DEL", "BLR", "HKT"], dep: "Wed 3 Feb · 21:30", arr: "Thu 4 Feb · 11:05", lay: "Bengaluru", price: 18182, bag: "25 kg + 7 kg cabin", src: "Kayak India", date: "2027-02-03", f: "DEL", t: "HKT", n: 1 })
+  ]
+};
+const HOP = {
+  B: [
+    F({ pick: true, airline: "Thai Lion Air", fn: "SL753", route: ["HKT", "DMK"], dep: "Sun 7 Feb · 09:45", arr: "Sun 7 Feb · 11:15", lay: "nonstop", price: 6793, bag: "7 kg only", src: "ixigo, 6 adults", date: "2027-02-07", f: "HKT", t: "DMK", n: 6 }),
+    F({ airline: "Nok Air", fn: "DD539", route: ["HKT", "DMK"], dep: "Sun 7 Feb · 06:45", arr: "Sun 7 Feb · 08:15", lay: "nonstop · leave Patong ~04:45", price: 5591, bag: "7 kg only", src: "ixigo, 6 adults", date: "2027-02-07", f: "HKT", t: "DMK", n: 6 }),
+    F({ airline: "Thai AirAsia", fn: "FD3038", route: ["HKT", "DMK"], dep: "Sun 7 Feb · 08:35", arr: "Sun 7 Feb · 10:00", lay: "nonstop", price: 6896, bag: "7 kg only", src: "ixigo, 6 adults", date: "2027-02-07", f: "HKT", t: "DMK", n: 6 })
+  ]
+};
+HOP.C = [
+  HOP.B[0],
+  F({ airline: "Nok Air", fn: "DD531", route: ["HKT", "DMK"], dep: "Sun 7 Feb · 15:45", arr: "Sun 7 Feb · 17:15", lay: "nonstop · keeps Sunday morning in Phuket (but Chatuchak closes ~18:00)", price: 6652, bag: "7 kg only", src: "ixigo, 6 adults", date: "2027-02-07", f: "HKT", t: "DMK", n: 6 }),
+  F({ airline: "Thai AirAsia", fn: "FD3092", route: ["HKT", "DMK"], dep: "Sun 7 Feb · 13:20", arr: "Sun 7 Feb · 14:50", lay: "nonstop", price: 6896, bag: "7 kg only", src: "ixigo, 6 adults", date: "2027-02-07", f: "HKT", t: "DMK", n: 6 })
+];
+const RET = {
+  A: {
+    HYD: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1312 + 6E6362", route: ["HKT", "BOM", "HYD"], dep: "Sun 7 Feb · 20:55", arr: "Mon 8 Feb · 07:00", lay: "5h10 in Mumbai", price: 15851, bag: "20 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-07", f: "HKT", t: "HYD", n: 5 }),
+      F({ airline: "IndiGo", fn: "6E1218 + 6E6067 (round trip with 6E285 out)", route: ["HKT", "BLR", "HYD"], dep: "Sun 7 Feb · 12:35", arr: "Sun 7 Feb · 18:00", lay: "2h10 in Bengaluru · leaves midday", price: 13392, bag: "20 kg + 7 kg cabin", src: "Google Flights round trip ₹28,294 pp incl. outbound", date: "2027-02-07", f: "HKT", t: "HYD", n: 5 }),
+      F({ airline: "Air India Express", fn: "IX975", route: ["HKT", "HYD"], dep: "Sun 7 Feb · 12:40", arr: "Sun 7 Feb · 15:20", lay: "nonstop · leaves midday", price: 14298, bag: "7 kg only", src: "ixigo", date: "2027-02-07", f: "HKT", t: "HYD", n: 1 })
+    ],
+    DEL: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1082", route: ["HKT", "DEL"], dep: "Sun 7 Feb · 22:40", arr: "Mon 8 Feb · 02:00", lay: "nonstop", price: 16757, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "HKT", t: "DEL", n: 1 }),
+      F({ airline: "Akasa Air", fn: "QP619 + QP1111", route: ["HKT", "BOM", "DEL"], dep: "Sun 7 Feb · 16:45", arr: "Mon 8 Feb · 09:25", lay: "1 stop", price: 17608, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "HKT", t: "DEL", n: 1 })
+    ]
+  },
+  B: {
+    HYD: [
+      F({ pick: true, airline: "Nok Air", fn: "DD958", route: ["DMK", "HYD"], dep: "Sun 7 Feb · 21:35", arr: "Sun 7 Feb · 23:45", lay: "nonstop from Don Mueang", price: 14323, bag: "7 kg only", src: "ixigo, 5 adults", date: "2027-02-07", f: "DMK", t: "HYD", n: 5 }),
+      F({ airline: "Air India", fn: "AI2338 + AI2625", route: ["BKK", "DEL", "HYD"], dep: "Sun 7 Feb · 20:40", arr: "Mon 8 Feb · 07:50", lay: "via Delhi · home Monday morning", price: 20788, bag: "25 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-07", f: "BKK", t: "HYD", n: 5 }),
+      F({ airline: "Thai Airways", fn: "TG329", route: ["BKK", "HYD"], dep: "Sun 7 Feb · 21:50", arr: "Sun 7 Feb · 23:55", lay: "nonstop (confirm airport: BKK)", price: 23106, bag: "23 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-07", f: "BKK", t: "HYD", n: 5 })
+    ],
+    DEL: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1305", route: ["DMK", "DEL"], dep: "Sun 7 Feb · 20:50", arr: "Mon 8 Feb · 00:05", lay: "nonstop from Don Mueang (same airport as the HYD flight)", price: 18322, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "DMK", t: "DEL", n: 1 }),
+      F({ airline: "IndiGo", fn: "6E1124", route: ["BKK", "DEL"], dep: "Sun 7 Feb · 17:50", arr: "Sun 7 Feb · 21:00", lay: "nonstop from Suvarnabhumi", price: 18882, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-07", f: "BKK", t: "DEL", n: 1 })
+    ]
+  },
+  C: {
+    HYD: [
+      F({ pick: true, airline: "Air India", fn: "AI2338 + AI2625", route: ["BKK", "DEL", "HYD"], dep: "Mon 8 Feb · 20:40", arr: "Tue 9 Feb · 07:50", lay: "via Delhi (confirm Bangkok airport at booking)", price: 18288, bag: "25 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-08", f: "BKK", t: "HYD", n: 5 }),
+      F({ airline: "Thai Airways", fn: "TG329", route: ["BKK", "HYD"], dep: "Mon 8 Feb · 21:50", arr: "Mon 8 Feb · 23:55", lay: "nonstop · home Monday night", price: 19191, bag: "23 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-08", f: "BKK", t: "HYD", n: 5 }),
+      F({ airline: "IndiGo", fn: "6E1386 + 6E293", route: ["DMK", "HYD"], dep: "Mon 8 Feb · 20:30", arr: "Tue 9 Feb · 08:35", lay: "1 stop", price: 20914, bag: "20 kg + 7 kg cabin", src: "ixigo, 5 adults", date: "2027-02-08", f: "DMK", t: "HYD", n: 5 })
+    ],
+    DEL: [
+      F({ pick: true, airline: "IndiGo", fn: "6E1305", route: ["DMK", "DEL"], dep: "Mon 8 Feb · 20:50", arr: "Tue 9 Feb · 00:05", lay: "nonstop from Don Mueang", price: 17757, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-08", f: "DMK", t: "DEL", n: 1 }),
+      F({ airline: "IndiGo", fn: "6E1124", route: ["BKK", "DEL"], dep: "Mon 8 Feb · 17:50", arr: "Mon 8 Feb · 21:00", lay: "nonstop (confirm Bangkok airport)", price: 17232, bag: "20 kg + 7 kg cabin", src: "ixigo", date: "2027-02-08", f: "BKK", t: "DEL", n: 1 })
+    ]
+  }
+};
+
+/* ---------------- Stays ---------------- */
+const BK = (slug, rooms) => `https://www.booking.com/hotel/th/${slug}.en-gb.html?checkin=2027-02-04&checkout=2027-02-07&group_adults=6&no_rooms=${rooms || 3}&group_children=0&selected_currency=INR`;
+const AB = id => `https://www.airbnb.co.in/rooms/${id}?adults=6&check_in=2027-02-04&check_out=2027-02-07`;
+const GH = q => "https://www.google.com/travel/search?q=" + enc(q);
+const STAYS = [
+  { id: "lime", name: "Lime Hotel", area: "Patong", kind: "3-star hotel · pool", beds: "3 double rooms (two share each bed)", total: 23301, rides: 1234, reach: "17–20 min walk to Bangla · 2 min drive", rating: "4.2/5 · 45 Google reviews", cxl: "Free cancellation on Agoda", where: "Cheapest on Agoda ₹23,301 · Booking.com ₹24,741", links: [["Booking.com", BK("lime")], ["Compare all sites", GH("Lime Hotel Patong Phuket")]], q: "Lime Hotel Patong Phuket", tag: "Best value" },
+  { id: "karon", name: "Villa map (whole villa)", area: "Karon", kind: "Whole villa · kitchen · no pool", beds: "4 bedrooms · 4 beds · 4 bathrooms", total: 25111, rides: 8220, reach: "13 min drive to Bangla (~฿1,000 a night for the group)", rating: "5.0 · only 3 reviews · host replies to 51%", cxl: "Free cancellation before 3 Feb", where: "Airbnb, fees included", links: [["Airbnb", AB("44465893")]], q: "Patak Road Karon Phuket", tag: "Own place" },
+  { id: "hip", name: "Hip Hostel, family room", area: "Patong", kind: "Private room for 6 · hostel", beds: "3 bunk beds · own bathroom", total: 25065, rides: 0, reach: "3–5 min walk to Bangla", rating: "8.3/10 · 334 reviews", cxl: "Free cancellation", where: "Booking.com, +8% tax added", links: [["Booking.com", BK("hip-hostel", 1)]], q: "Hip Hostel Patong", tag: "Leanest" },
+  { id: "andaman", name: "Andaman House", area: "Patong", kind: "3-star hotel · adults-only indoor pool", beds: "3 rooms (twin rooms cost more)", total: 28983, rides: 2467, reach: "6 min drive · 26 min walk", rating: "4.4/5 · 112 Google reviews", cxl: "Check terms at booking", where: "Cheapest on Agoda ₹28,983 · Booking.com ₹30,843", links: [["Booking.com", BK("andaman-house")], ["Compare all sites", GH("Andaman House SHA Plus Patong")]], q: "Andaman House Patong", tag: "Pool" },
+  { id: "alfresco", name: "Alfresco Phuket Hotel", area: "Patong", kind: "3-star hotel · outdoor pool", beds: "3 double rooms", total: 29190, rides: 1234, reach: "13–18 min walk · 4 min drive", rating: "4.0/5 · 349 Google reviews", cxl: "Non-refundable at this price", where: "Booking.com ₹29,190", links: [["Booking.com", BK("alfresco-phuket")], ["Compare all sites", GH("Alfresco Phuket Hotel")]], q: "Alfresco Phuket Hotel Patong", tag: "Pool" },
+  { id: "central", name: "Central Patong Apartment", area: "Patong", kind: "Whole apartment", beds: "4 bedrooms · 1 bathroom", total: 32865, rides: 0, reach: "9 min walk to Bangla", rating: "New · 3 reviews", cxl: "Free cancellation before 3 Feb", where: "Airbnb, fees included", links: [["Airbnb", AB("1077559941868239741")]], q: "Patong Phuket", tag: "Walkable" },
+  { id: "nunee", name: "Nunee House Patong", area: "Patong", kind: "Whole house · hot tub", beds: "3 bedrooms · 5 beds · 1 bathroom", total: 34180, rides: 2467, reach: "6 min drive · 21 min walk", rating: "New · no reviews yet", cxl: "Free cancellation before 3 Feb", where: "Airbnb, fees included", links: [["Airbnb", AB("1826063755376837810")]], q: "Patong Phuket", tag: "Hot tub" }
+];
+const BKK_STAYS = [
+  { id: "pod", name: "Met A Space Pod @Phrom Phong", area: "Sukhumvit, Bangkok", beds: "3 double pods", total: Math.round(6157 * 1.08), rating: "8.5/10 · 1,224 reviews", reach: "BTS Phrom Phong", links: [["Booking.com", "https://www.booking.com/hotel/th/met-a-space-pod-phrom-phong.en-gb.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=6&no_rooms=3&group_children=0&selected_currency=INR"]] },
+  { id: "hopinn", name: "HOP INN Bangkok Bangna", area: "Bang Na, Bangkok", beds: "3 double rooms", total: Math.round(7063 * 1.08), rating: "8.7/10 · 342 reviews", reach: "East of the centre", links: [["Booking.com", "https://www.booking.com/hotel/th/hop-inn-bangkok-bangna.en-gb.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=6&no_rooms=3&group_children=0&selected_currency=INR"]] }
+];
+
+/* ---------------- Experiences ---------------- */
+const KL = q => "https://www.klook.com/en-IN/search/result/?query=" + enc(q);
+const GYG = q => "https://www.getyourguide.com/s/?q=" + enc(q);
+const VI = q => "https://www.viator.com/searchResults/all?text=" + enc(q);
+const BOOK = (q, klook) => [["Klook", klook || KL(q)], ["GetYourGuide", GYG(q)], ["Viator", VI(q)]];
+const EXPS = [
+  { id: "phiphi", core: true, img: "mayabay", name: "Phi Phi, Maya Bay + Khai Island by speedboat", thb: 2600,
+    what: "A full-day island hop by shared speedboat (about 35–45 people) from Phuket to the Phi Phi islands, about an hour each way. You see Maya Bay (the beach from the film The Beach), the green water of Pileh Lagoon, Viking Cave and Monkey Beach, snorkel, eat lunch on Phi Phi Don, then finish on the white sand of Khai or Bamboo Island.",
+    note: "Hotel pickup 07:00–08:00, buffet lunch, back by 17:30. The ฿400 national park fee is included in this price (some operators collect it in cash at the pier). No swimming in Maya Bay itself. Pick a tour with 4.5+ stars and 1,000+ reviews.",
+    book: BOOK("Phi Phi Maya Bay Khai Island speedboat Phuket"), links: [] },
+  { id: "muay", core: true, img: "muaythai", name: "Muay Thai night, Bangla Boxing Stadium", thb: 1550,
+    what: "Thailand's national sport: kickboxing that also allows elbows, knees and clinching. A night is 8–10 bouts, from young local fighters up to a main event, with live pi-chawa music, pre-fight Wai Kru dances and a loud crowd. The stadium is a 2-minute walk from Bangla Road.",
+    note: "Stadium seat ฿1,500–1,600, ringside ฿1,900–2,000, free T-shirt. Doors 20:00, first bout 21:00. Book the 6 seats together a week ahead (CNY weekend).",
+    book: [["Official site", "https://banglaboxingstadium.com/"], ...BOOK("Bangla Boxing Stadium Phuket", "https://www.klook.com/en-US/activity/80745-bangla-boxing-stadium-phuket/")], links: [] },
+  { id: "views", core: true, img: "bigbuddha", name: "Big Buddha + Karon Viewpoint", thb: 0,
+    what: "A 45 m seated Buddha in white Burmese marble on Nakkerd Hill, Phuket's best-known landmark, with 360° views over Chalong Bay, Kata and Karon. Karon Viewpoint, 15 minutes away, is a roadside lookout where three bays (Kata Noi, Kata, Karon) line up in one photo.",
+    note: "Free (donations welcome). Big Buddha about 09:00–18:00. Cover shoulders and knees; sarongs are lent free at the gate. No booking needed.",
+    book: [], links: [["Big Buddha map", gmap("Big Buddha Phuket")], ["Karon Viewpoint map", gmap("Karon Viewpoint")]] },
+  { id: "beach", toggle: "beach", img: "kamala", name: "Sunset beach club, Café del Mar Kamala", thb: 1500,
+    what: "A Mediterranean-style beach club on Kamala Beach, 20 minutes north of Patong: an infinity pool, day beds and sofas on the sand, DJs and cocktails, with the sun setting straight over the Andaman Sea. You don't pay entry; you book a sofa or bed with a minimum spend and eat and drink it off.",
+    note: "Official list: sofa for 4 ฿8,000, bed for 4 ฿10,000, so about ฿1,500 pp for 6 across two spots. Smart-casual after sunset. Free swap: sunset at Promthep Cape.",
+    book: [["Café del Mar (official)", "https://phuket.cafedelmar.com/"]], links: [["Map", gmap("Cafe del Mar Phuket")]] },
+  { id: "jetski", add: true, img: "jetski", name: "Guided jet ski island tour (half day)", thb: 3600,
+    what: "You ride your own jet ski (2 people per ski) in a convoy behind a guide boat, crossing open sea to small islands off Phuket's east coast, with swim and photo stops. Quite different from renting a ski off the beach: licensed operators include a briefing, life jackets and insurance.",
+    note: "About $210 per jet ski for 2 riders, guide, insurance and hotel transfer. Book a tour company with reviews; skip the rental stands on Patong beach (damage-claim scam).",
+    book: BOOK("jet ski island tour Phuket", "https://www.klook.com/activity/65756-7-islands-jet-ski-tour-phuket/"), links: [] },
+  { id: "coral", add: true, img: "coral", name: "Coral Island half day (snorkel + beach)", thb: 1400,
+    what: "Koh Hae (Coral Island) is 15 minutes by speedboat from Chalong Pier: shallow, clear water, snorkelling over coral, and a beach with loungers. Parasailing, banana boats and sea walking are sold on the island. An easier, shorter sea day than Phi Phi.",
+    note: "Speedboat, snorkel gear, fruit and hotel transfer, about 4–5 hours. Island water sports cost extra.",
+    book: BOOK("Coral Island half day Phuket"), links: [] },
+  { id: "zip", add: true, img: "zipline", name: "Hanuman World zipline (10 platforms)", thb: 1275,
+    what: "A treetop zipline course in rainforest in Kathu, between Patong and Phuket Town. Guides clip you in the whole way across ziplines, sky bridges, a spiral staircase and an abseil drop. No experience needed; about 1–2 hours.",
+    note: "From ฿1,275 for 10 platforms. The 28-platform + quad bike combo is about ฿3,300. Swap it in for Big Buddha on Saturday morning.",
+    book: BOOK("Hanuman World zipline Phuket"), links: [["Map", gmap("Hanuman World Phuket")]] },
+  { id: "atv", add: true, img: "atv", name: "ATV ride, 1 hour (approx)", thb: 1500,
+    what: "Off-road quad bikes on muddy jungle and hill tracks, led by an instructor, with sea views from the top. Often sold with a zipline or a sanctuary visit as a half-day combo.",
+    note: "Prices vary by operator; check the bikes and the helmet before riding. Photos of any scratches before you start avoid damage disputes.",
+    book: BOOK("Phuket ATV tour"), links: [] },
+  { id: "cabaret", add: true, img: "cabaret", name: "Simon Cabaret show", thb: 800,
+    what: "Phuket's best-known cabaret, in Patong: about 70 minutes of big, glitzy production numbers by kathoey (transgender) performers, with feathers, sequins, lip-sync and dance routines from Broadway and Bollywood to K-pop. Light, funny and family-friendly. After the show, performers pose outside for photos and expect a tip (about ฿100).",
+    note: "From about ฿800 for regular seats. Shows run several times each evening (often about 18:00, 19:45 and 21:30; confirm). A good warm-up before Bangla.",
+    book: BOOK("Simon Cabaret Phuket"), links: [["Map", gmap("Simon Cabaret Phuket")]] },
+  { id: "massage", add: true, img: "massage", name: "Thai massage, 1 hour", thb: 400,
+    what: "Traditional Thai massage is done fully clothed on a floor mat: pressure along the body's lines plus assisted yoga-like stretches. Foot massage and oil massage are gentler options. Great the day after the speedboat.",
+    note: "About ฿300–400 at street-side shops in Patong. Pick a clean shop with a price board; tip ฿50–100. No booking needed.",
+    book: [], links: [["Map: massage near Patong", gmap("Thai massage Patong")]] },
+  { id: "ringside", add: true, img: "muaythai", name: "Upgrade Muay Thai to ringside", thb: 450,
+    what: "Ringside seats are on the floor right at the ropes: you hear every kick and the corners shouting. Stadium seats are tiered behind, with a better overall view.",
+    note: "Ringside ฿1,900–2,000 instead of ฿1,500–1,600. Limited seats each night.",
+    book: [["Official site", "https://banglaboxingstadium.com/"]], links: [] }
+];
+
+/* ---------------- Food spots (reused across days) ---------------- */
+const D = (name, diet, what, cost, q, dishes = []) => ({ name, diet, what, cost, q, dishes });
+const FOOD = {
+  banzaan: [D("Banzaan Fresh Market stalls", "both", "Pad kra pao, khao man gai; veg pad thai, fruit, mango sticky rice", "฿60–200", "Banzaan Fresh Market Patong", ["krapao", "khaomangai", "padthai", "mango"])],
+  dinnerD1: [D("Song Pee Nong 2 or Patong Seafood", "nonveg", "Grilled prawns, tom yum goong, crab curry (agree weight price first)", "฿500–900", "Patong Seafood Restaurant", ["tomyum", "goongpao", "crabcurry"]), D("Shree Ganesha", "veg", "Pure vegetarian and Jain Indian", "฿300–500", "Shree Ganesha Restaurant Patong")],
+  dinnerD2: [D("Madras Cafe", "both", "South Indian; veg, vegan and non-veg", "฿250–450", "Madras Cafe Patong"), D("Tantra Patong", "veg", "Indian with a long vegetarian menu", "฿350–600", "Tantra Patong"), D("Thai street food near Jungceylon", "nonveg", "Moo ping, satay, som tam, grilled squid", "฿100–250", "Jungceylon Patong", ["mooping", "satay", "somtam", "roti"])],
+  oldtown: [D("Mee Ton Poe", "nonveg", "Phuket Hokkien noodles (Thu–Mon 10:00–18:30)", "฿60–120", "Mee Ton Poe Phuket", ["meehokkien", "ohtao"]), D("The Vegan Table", "veg", "Vegan Thai and wraps, 106 Ratsada Rd", "฿150–300", "The Vegan Table Phuket", ["jay"]), D("Lhong Khao", "both", "Has a full vegetarian menu", "฿150–300", "Lhong Khao Phuket", ["dimsum"])],
+  peranakan: [D("One Chun or Raya", "nonveg", "Crab curry with rice noodles, moo hong", "฿300–600", "One Chun Phuket", ["crabcurry", "moohong"]), D("Jiya Chai / Her San", "veg", "Thai jay (Buddhist vegetarian) rice plates", "฿60–150", "Her San vegetarian Phuket", ["jay"])],
+  chalong: [D("Kan Eang@Pier", "nonveg", "Seafood by the water in Chalong", "฿600–1,200", "Kan Eang@Pier Chalong", ["tomyum", "goongpao"]), D("Amritsr (Patong)", "veg", "Vegetarian-friendly Indian; eat back in Patong", "฿300–500", "Amritsr Patong")],
+  brunch: [D("Hotel café or 7-Eleven toasties", "both", "Quick start after a big night", "฿80–200", "Patong Beach", ["toastie", "roti", "chayen"])],
+  bkkChatuchak: [D("Chatuchak food stalls", "both", "Coconut ice cream, mango sticky rice (veg); grilled pork and seafood (non-veg)", "฿100–250", "Chatuchak Weekend Market", ["coconuticecream", "mango", "mooping", "chayen"])],
+  bkkChinatown: [D("Yaowarat Road street food", "nonveg", "Seafood, roast duck, stir-fries", "฿200–400", "Yaowarat Road Bangkok", ["duck", "goongpao", "boatnoodles"]),D("Chinatown jay stall, 188 Charoen Krung Soi 14", "veg", "Vegetarian plates ฿50–80, open 08:00–17:30", "฿50–80", "Charoen Krung Soi 14 Bangkok", ["jay"])],
+  bkkVeg: [D("May Kaidee (Khao San)", "veg", "Vegetarian Thai, massaman", "฿150–250", "May Kaidee Bangkok", ["massaman", "greencurry"]), D("Govinda, Sukhumvit Soi 22", "veg", "Indian vegetarian", "฿250–450", "Govinda Restaurant Sukhumvit 22"), D("Sukhumvit Soi 38 / street stalls", "nonveg", "Grilled meats, noodles", "฿100–250", "Sukhumvit Soi 38 Bangkok", ["padseeew", "mooping", "khanomkrok"])]
+};
+
+/* ---------------- Dish guide ----------------
+   diet: "veg" (vegetarian as served), "nonveg" (has meat, fish or seafood), "both" (meat by default, veg version easy to ask for).
+   meat: what animal is in it. flags: things vegetarians or pork/beef avoiders should know. spice 0–3. Prices approx. */
+const DISH = (o) => o;
+const DISHES = [
+  DISH({ id: "padthai", cat: "main", must: true, diet: "both", name: "Pad Thai", th: "ผัดไทย · phat thai", meat: "Prawns or chicken (you choose)", flags: ["egg", "peanuts", "fish sauce"], spice: 1, price: "฿60–150",
+    what: "Stir-fried rice noodles with tamarind, bean sprouts, egg and crushed peanuts. Sweet-sour and mild; add chilli flakes yourself.",
+    veg: "Ask for \"pad thai jay\" (no egg, no fish sauce) or \"pad thai tao hu\" (tofu).", where: "Banzaan Market, any street wok" }),
+  DISH({ id: "krapao", cat: "main", must: true, diet: "both", name: "Pad Kra Pao", th: "ผัดกะเพรา · phat kaphrao", meat: "Minced PORK by default; say \"gai\" for chicken", flags: ["pork", "egg", "fish sauce"], spice: 3, price: "฿60–100",
+    what: "Holy-basil stir-fry with chilli and garlic over rice, topped with a crispy fried egg (khai dao). Thailand's everyday lunch.",
+    veg: "Tofu or mushroom version: \"kra pao tao hu jay\".", where: "Banzaan Market, food courts" }),
+  DISH({ id: "khaomangai", cat: "main", must: false, diet: "nonveg", name: "Khao Man Gai", th: "ข้าวมันไก่ · chicken rice", meat: "Chicken", flags: [], spice: 0, price: "฿50–80",
+    what: "Poached chicken on rice cooked in chicken stock, with a ginger-soy-chilli sauce and a cup of clear soup. Gentle; good hangover food.",
+    veg: "No veg version.", where: "Banzaan Market" }),
+  DISH({ id: "tomyum", cat: "main", must: true, diet: "both", name: "Tom Yum Goong", th: "ต้มยำกุ้ง", meat: "Prawns (goong)", flags: ["seafood", "fish sauce"], spice: 3, price: "฿120–250",
+    what: "Hot and sour soup with lemongrass, galangal, lime leaf and chilli. \"Nam khon\" is the creamy version, \"nam sai\" the clear one. Eat with rice.",
+    veg: "\"Tom yum het\" (mushroom); ask for no fish sauce.", where: "Patong seafood places, Chalong" }),
+  DISH({ id: "greencurry", cat: "main", must: false, diet: "both", name: "Green Curry", th: "แกงเขียวหวาน · gaeng keow wan", meat: "Chicken usually; sometimes BEEF or fish balls", flags: ["beef", "shrimp paste", "fish sauce"], spice: 2, price: "฿100–200",
+    what: "Coconut curry with green chilli paste, Thai aubergine and sweet basil, eaten with rice. The spiciest of the common curries.",
+    veg: "Tofu and veg versions on most tourist menus; the paste often has shrimp, so ask for \"jay\".", where: "Anywhere; veg at May Kaidee" }),
+  DISH({ id: "massaman", cat: "main", must: true, diet: "both", name: "Massaman Curry", th: "แกงมัสมั่น", meat: "Chicken or BEEF (check)", flags: ["beef", "peanuts"], spice: 1, price: "฿120–220",
+    what: "The mildest Thai curry: rich and slightly sweet, with potato, onion, peanuts and warm spices from Persian and Muslim cooking. A safe first curry.",
+    veg: "Veg massaman with potato and tofu, e.g. May Kaidee in Bangkok.", where: "Most restaurants" }),
+  DISH({ id: "somtam", cat: "main", must: true, diet: "both", name: "Som Tam", th: "ส้มตำ · papaya salad", meat: "Dried shrimp; \"som tam poo\" adds salted crab", flags: ["seafood", "fish sauce", "peanuts"], spice: 3, price: "฿50–100",
+    what: "Shredded green papaya pounded in a mortar with lime, chilli, tomato, long beans and peanuts. Crunchy, sour and fiery. Say \"pet nit noi\" for less spice.",
+    veg: "\"Som tam jay, mai sai goong haeng, mai sai nam pla\" (vegan, no dried shrimp, no fish sauce).", where: "Street stalls, with gai yang" }),
+  DISH({ id: "gaiyang", cat: "main", must: false, diet: "nonveg", name: "Gai Yang + sticky rice", th: "ไก่ย่าง", meat: "Chicken", flags: [], spice: 1, price: "฿80–180",
+    what: "Isaan-style marinated chicken grilled over charcoal, eaten by hand with sticky rice and a tangy chilli dip (jaew). Classic with som tam.",
+    veg: "No veg version.", where: "Street grills, night markets" }),
+  DISH({ id: "khaopad", cat: "main", must: false, diet: "both", name: "Khao Pad (fried rice)", th: "ข้าวผัด", meat: "Any: chicken, pork, prawn, crab", flags: ["egg"], spice: 0, price: "฿60–120",
+    what: "Fried rice with egg and onion, served with lime and cucumber. The safest order anywhere. Pineapple fried rice in a pineapple is the fun one.",
+    veg: "\"Khao pad jay\" or \"khao pad pak\" (vegetable); add \"mai sai khai\" for no egg.", where: "Everywhere" }),
+  DISH({ id: "padseeew", cat: "main", must: false, diet: "both", name: "Pad See Ew", th: "ผัดซีอิ๊ว", meat: "PORK or chicken", flags: ["pork", "egg"], spice: 0, price: "฿60–120",
+    what: "Wide rice noodles charred in dark soy sauce with Chinese broccoli and egg. Smoky, savoury, not spicy.",
+    veg: "Tofu version is easy: \"pad see ew tao hu\".", where: "Street woks" }),
+  DISH({ id: "larb", cat: "main", must: false, diet: "nonveg", name: "Larb", th: "ลาบ", meat: "Minced PORK or chicken (sometimes duck)", flags: ["pork", "fish sauce"], spice: 3, price: "฿80–150",
+    what: "Warm minced-meat salad with lime, chilli, mint, shallots and toasted rice powder. Bright and spicy; eat with sticky rice.",
+    veg: "Mushroom larb (\"larb het\") at vegetarian places.", where: "Isaan stalls" }),
+
+  DISH({ id: "meehokkien", cat: "phuket", must: true, diet: "nonveg", name: "Mee Hokkien", th: "หมี่ฮกเกี้ยน · Mee Ton Poe", meat: "PORK, prawns and squid", flags: ["pork", "seafood", "egg"], spice: 0, price: "฿60–120",
+    what: "Phuket's signature noodle: thick yellow egg noodles stir-fried with pork, seafood and greens in a rich gravy, topped with an egg. Mee Ton Poe by the clock tower is the famous shop.",
+    veg: "Not veg. Jay stalls in Phuket Town make a vegetarian version.", where: "Mee Ton Poe, Old Town" }),
+  DISH({ id: "moohong", cat: "phuket", must: true, diet: "nonveg", name: "Moo Hong", th: "หมูฮ้อง", meat: "PORK belly", flags: ["pork"], spice: 0, price: "฿150–300",
+    what: "Peranakan pork belly braised for hours in soy, garlic and lots of black pepper. Sweet, peppery and falls apart. Only in Phuket.",
+    veg: "No veg version.", where: "One Chun, Raya" }),
+  DISH({ id: "crabcurry", cat: "phuket", must: true, diet: "nonveg", name: "Crab curry + rice noodles", th: "แกงปูใบชะพลู + ขนมจีน", meat: "Blue crab", flags: ["seafood", "shrimp paste"], spice: 2, price: "฿300–600",
+    what: "Southern yellow curry with chunks of crab and wild betel leaves, ladled over soft fresh rice noodles (khanom jeen). One Chun's signature.",
+    veg: "No veg version.", where: "One Chun, Raya, Patong seafood" }),
+  DISH({ id: "ohtao", cat: "phuket", must: false, diet: "nonveg", name: "O-Tao", th: "โอต้าว", meat: "Baby oysters + PORK crackling", flags: ["seafood", "pork", "egg"], spice: 0, price: "฿50–80",
+    what: "Phuket street omelette of taro, baby oysters and egg, topped with crispy pork rind and bean sprouts. For the adventurous.",
+    veg: "No veg version.", where: "Old Town stalls" }),
+  DISH({ id: "dimsum", cat: "phuket", must: false, diet: "both", name: "Phuket dim sum breakfast", th: "ติ่มซำ", meat: "PORK and shrimp dumplings; some veg", flags: ["pork", "seafood"], spice: 0, price: "฿15–40 a basket",
+    what: "Old Town mornings: steamer baskets of siu mai, har gow, buns and fried bits with hot tea, ordered by the basket. Good for the Old Town start in Options B and C.",
+    veg: "Veg buns, taro cake and greens at most shops; ask \"mee jay mai?\" (any vegetarian?).", where: "Old Town, before 11:00" }),
+  DISH({ id: "roti", cat: "snack", must: true, diet: "veg", name: "Roti", th: "โรตี", meat: "None (egg optional)", flags: ["egg"], spice: 0, price: "฿40–80",
+    what: "Southern Muslim flatbread fried on a griddle. Sweet at night (banana, egg, condensed milk) or savoury for breakfast with massaman or chicken curry.",
+    veg: "Banana roti is vegetarian; say \"mai sai khai\" for no egg.", where: "Night carts in Patong, Old Town" }),
+
+  DISH({ id: "boatnoodles", cat: "bangkok", must: false, diet: "nonveg", name: "Boat noodles", th: "ก๋วยเตี๋ยวเรือ", meat: "PORK or BEEF; broth thickened with blood", flags: ["pork", "beef"], spice: 2, price: "฿20–40 a bowl",
+    what: "Tiny, intense bowls of dark noodle soup, stacked up by the dozen. Once sold from boats on Bangkok's canals.",
+    veg: "No veg version.", where: "Bangkok" }),
+  DISH({ id: "duck", cat: "bangkok", must: false, diet: "nonveg", name: "Roast duck rice", th: "ข้าวหน้าเป็ด · khao na ped", meat: "Duck", flags: [], spice: 0, price: "฿80–150",
+    what: "Cantonese-style roast duck sliced over rice with a sweet soy gravy. A Yaowarat (Chinatown) staple.",
+    veg: "No veg version.", where: "Yaowarat" }),
+  DISH({ id: "goongpao", cat: "main", must: false, diet: "nonveg", name: "Grilled prawns", th: "กุ้งเผา · goong pao", meat: "Giant river prawns", flags: ["seafood"], spice: 1, price: "฿600–1,500 per kg",
+    what: "Big prawns grilled over charcoal with a sour-spicy seafood dip. Sold by weight, so ask the price per kilo before they cook.",
+    veg: "No veg version.", where: "Yaowarat, Patong and Chalong seafood" }),
+  DISH({ id: "mooping", cat: "snack", must: true, diet: "nonveg", name: "Moo Ping", th: "หมูปิ้ง", meat: "PORK", flags: ["pork"], spice: 0, price: "฿10–15 a stick",
+    what: "Sweet, garlicky grilled pork skewers with a small bag of sticky rice. Breakfast, beer snack and late-night food all in one.",
+    veg: "Not veg. Chicken skewers (gai ping) are usually on the same cart.", where: "Street carts" }),
+  DISH({ id: "satay", cat: "snack", must: false, diet: "nonveg", name: "Satay", th: "สะเต๊ะ", meat: "Chicken or PORK", flags: ["pork", "peanuts"], spice: 0, price: "฿80–120 a plate",
+    what: "Turmeric-marinated skewers with peanut sauce and a sweet cucumber relish.",
+    veg: "Tofu satay at some vegetarian places.", where: "Street carts, markets" }),
+  DISH({ id: "springroll", cat: "snack", must: false, diet: "both", name: "Fried spring rolls", th: "ปอเปี๊ยะทอด · por pia tod", meat: "Usually glass noodles and veg; some add PORK", flags: ["pork"], spice: 0, price: "฿40–80",
+    what: "Crispy rolls of glass noodles, cabbage and carrot with sweet chilli sauce. Often vegetarian, but ask.",
+    veg: "Ask \"jay mai?\" (is it vegetarian?).", where: "Markets, starters everywhere" }),
+  DISH({ id: "toastie", cat: "snack", must: true, diet: "both", name: "7-Eleven toastie", th: "แซนด์วิชอบ", meat: "Ham and cheese (PORK) is the classic", flags: ["pork"], spice: 0, price: "฿30–45",
+    what: "A Thai institution: pick a sealed sandwich and staff toast it on the spot. The 2 a.m. snack after Bangla.",
+    veg: "Pick cheese, corn-cheese or other veg ones; read the label.", where: "Any 7-Eleven" }),
+  DISH({ id: "insects", cat: "bangkok", must: false, diet: "nonveg", name: "Fried insects (dare snack)", th: "แมลงทอด", meat: "Crickets, silkworms, grasshoppers, scorpion", flags: [], spice: 0, price: "฿20–100",
+    what: "Crunchy and salty, mostly a photo dare. Some carts charge for photos, so ask first.",
+    veg: "No.", where: "Khao San Road" }),
+
+  DISH({ id: "mango", cat: "sweet", must: true, diet: "veg", name: "Mango sticky rice", th: "ข้าวเหนียวมะม่วง", meat: "None", flags: [], spice: 0, price: "฿60–120",
+    what: "Ripe mango with sweet coconut sticky rice and crunchy mung beans. February is mango season, so it's at its best.",
+    veg: "Vegetarian as served.", where: "Markets everywhere" }),
+  DISH({ id: "coconuticecream", cat: "sweet", must: true, diet: "veg", name: "Coconut ice cream", th: "ไอติมกะทิ", meat: "None", flags: [], spice: 0, price: "฿50–80",
+    what: "Coconut ice cream served in a young coconut shell, topped with peanuts, sticky rice or sweet corn. Chatuchak's must-try.",
+    veg: "Vegetarian as served.", where: "Chatuchak, markets" }),
+  DISH({ id: "khanomkrok", cat: "sweet", must: false, diet: "veg", name: "Khanom Krok", th: "ขนมครก", meat: "None", flags: [], spice: 0, price: "฿30–50 a tray",
+    what: "Small coconut-rice pancakes cooked in a dimpled pan: crisp outside, custardy inside, topped with spring onion or corn.",
+    veg: "Vegetarian as served.", where: "Morning and night markets" }),
+  DISH({ id: "chayen", cat: "sweet", must: true, diet: "veg", name: "Thai iced tea", th: "ชาเย็น · cha yen", meat: "None (condensed milk)", flags: [], spice: 0, price: "฿30–60",
+    what: "Bright orange spiced black tea with sweet condensed milk over crushed ice. Also try \"cha manao\" (iced lime tea).", veg: "Vegetarian.", where: "Every street" }),
+  DISH({ id: "coconut", cat: "sweet", must: false, diet: "veg", name: "Fresh coconut + fruit shakes", th: "มะพร้าวอ่อน", meat: "None", flags: [], spice: 0, price: "฿40–80",
+    what: "Chilled young coconut: drink it, then scoop the soft flesh. Mango, watermelon and passion-fruit shakes are everywhere too. Good hangover fix.",
+    veg: "Vegetarian.", where: "Beaches, markets" }),
+
+  DISH({ id: "jay", cat: "veg", must: true, diet: "veg", name: "Jay rice plates", th: "อาหารเจ · vegetarian buffet", meat: "None (vegan: no meat, fish, egg, dairy, garlic or onion)", flags: [], spice: 1, price: "฿50–100",
+    what: "Buddhist vegan food from buffet trays: curries, mock meat, tofu, greens and stir-fries on rice. Look for yellow flags with red letters เจ. The safest choice for strict vegetarians, with no hidden fish sauce.",
+    veg: "Fully vegetarian (vegan).", where: "Her San / Jiya Chai in Phuket Town; The Vegan Table; Charoen Krung Soi 14 in Bangkok" })
+];
+const DCATS = [["all", "All"], ["must", "Must try"], ["main", "Thai classics"], ["phuket", "Phuket specials"], ["snack", "Street snacks"], ["sweet", "Sweets + drinks"], ["veg", "Pure veg"], ["bangkok", "Bangkok"]];
+const PHRASES = [
+  ["Ordering vegetarian", [
+    "<b>\"Gin jay\"</b> (กินเจ): I eat vegan. No meat, fish, egg, dairy or fish sauce. Most understood.",
+    "<b>\"Mang-sa-wi-rat\"</b>: vegetarian (egg and dairy usually OK).",
+    "<b>\"Mai sai nam pla\"</b>: no fish sauce · <b>\"mai sai kapi\"</b>: no shrimp paste · <b>\"mai sai khai\"</b>: no egg.",
+    "Many \"vegetable\" dishes still use fish sauce or oyster sauce. Strict vegetarians: stick to jay or Indian places, or say \"jay\" every time."]],
+  ["Reading the meat", [
+    "<b>Moo</b> = pork · <b>gai</b> = chicken · <b>nuea</b> = beef · <b>ped</b> = duck.",
+    "<b>Goong</b> = prawn · <b>pla</b> = fish · <b>poo</b> = crab · <b>pla muek</b> = squid · <b>talay</b> = mixed seafood.",
+    "Pork is the default meat in many street dishes (kra pao, moo ping, Phuket noodles). If you avoid pork or beef, say <b>\"mai gin moo\"</b> / <b>\"mai gin nuea\"</b>.",
+    "Spice: <b>\"mai pet\"</b> = not spicy · <b>\"pet nit noi\"</b> = a little spicy. Thai \"medium\" is hot for most visitors."]]
+];
+
+/* ---------------- Itinerary ---------------- */
+const S = (t, title, p, o = {}) => ({ t, title, p, ...o });
+const day1 = { id: "d1", tab: "Thu 4", sub: "Arrive", title: "Thursday 4 Feb · Land, check in, Bangla", line: "Medium night: the Phi Phi pickup is early on Friday.",
+  slots: [
+    S("Wed", "Leave home", "HYD group: IndiGo 6E285 at 21:35 on Wed 3 Feb, overnight wait in Bengaluru. DEL: IndiGo 6E1073 at 05:00 on Thu.", { cost: "" }),
+    S("10:50", "Land at Phuket (HKT)", "DEL lands 10:50, HYD lands 11:30. Immigration 30–60 min (busy on CNY week). Keep the TDAC, return ticket and hotel booking handy.", { map: "Phuket International Airport" }),
+    S("12:15", "SIM + a little cash, then the van", "Buy an eSIM or airport SIM. Change only ฿1,000–2,000 at the airport (rates 6–9% worse). Counter minibus for the group about ฿1,400.", { route: ["Phuket International Airport", "Patong Beach"], cost: "฿233 pp" }),
+    S("13:30", "Late lunch near Banzaan Market", "Easy Thai classics around Soi Banzaan behind Jungceylon.", { food: "banzaan", map: "Banzaan Fresh Market Patong" }),
+    S("14:30", "Check in and rest", "Most check-ins open 14:00.", {}),
+    S("17:00", "Patong Beach, sunset ~18:30", "Swim, chairs, chill. Kalim Beach at the north end is quieter for photos. Skip the jet ski stands on the beach.", { map: "Patong Beach" }),
+    S("19:30", "Dinner", "Seafood or Indian, both close to Bangla.", { food: "dinnerD1" }),
+    S("21:30", "Bangla Road, first walk", "Bars and live music. Agree drink prices up front and ignore touts selling shows.", { map: "Bangla Road Patong", cost: "฿600–900 pp" }),
+    S("00:30", "Back to the stay", "Grab water, snacks and sunscreen at 7-Eleven for tomorrow.", {})
+  ] };
+const day2 = { id: "d2", tab: "Fri 5", sub: "Phi Phi", title: "Friday 5 Feb · Phi Phi by speedboat (Chinese New Year's Eve)", line: "Full day on the water, then the big night out.",
+  slots: [
+    S("07:15", "Hotel pickup to the pier", "Shared van, usually included for Patong. Pack swimwear, towel, reef-safe sunscreen, dry bag, cash for the park fee if not included, motion-sickness tablets.", { cost: "฿2,600 pp incl. park fee" }),
+    S("09:00", "Speedboat leaves", "Briefing, then Maya Bay (walk the boardwalk, no swimming), Pileh Lagoon, Viking Cave, Monkey Beach.", { map: "Maya Bay Phi Phi" }),
+    S("12:30", "Lunch on Phi Phi Don", "Buffet included. Ask the operator for vegetarian plates when booking.", { img: "phiphidon" }),
+    S("14:00", "Khai Island", "White sand and snorkelling (some tours go to Bamboo Island instead).", { map: "Khai Island Phuket" }),
+    S("17:30", "Back at the pier, van to Patong", "At the stay around 18:30. Shower and nap.", {}),
+    S("19:30", "Dinner near Jungceylon", "CNY Eve: red lanterns everywhere.", { food: "dinnerD2" }),
+    S("22:00", "Big night: Bangla to Illuzion", "Entry often free, ~฿800 package on busy nights; bottles from ~฿2,400. Clubs run till about 04:00.", { map: "Illuzion Phuket", cost: "฿1,000–1,500 pp" })
+  ] };
+const day3A = { id: "d3", tab: "Sat 6", sub: "Views + fight", title: "Saturday 6 Feb · Big Buddha, beach club, Muay Thai (Chinese New Year)", line: "Slow start, views, sunset, fight night.",
+  slots: [
+    S("10:30", "Brunch in Patong", "Sleep in after Friday.", { food: "brunch" }),
+    S("11:30", "Big Buddha", "45 m marble Buddha with views over Kata, Karon and Chalong. Dress code applies.", { map: "Big Buddha Phuket", cost: "free" }),
+    S("12:45", "Karon Viewpoint", "Kata Noi, Kata and Karon beaches in one shot.", { map: "Karon Viewpoint" }),
+    S("13:30", "Lunch by the sea", "Chalong seafood, or eat Indian back in Patong later.", { food: "chalong" }),
+    S("15:00", "Café del Mar, Kamala", "Pool, DJs, sunset around 18:30. Smart-casual after sunset.", { map: "Cafe del Mar Phuket", cost: "฿1,500 pp min spend" }),
+    S("19:30", "Back to Patong, quick dinner", "", { food: "dinnerD2" }),
+    S("21:00", "Muay Thai at Bangla Boxing Stadium", "Saturday card adds MMA and kickboxing. Book seats together a week ahead.", { map: "Bangla Boxing Stadium Patong", cost: "฿1,550 pp" }),
+    S("00:00", "Last night on Bangla", "", { map: "Bangla Road Patong" })
+  ],
+  dayroute: ["Patong Beach", "Cafe del Mar Phuket", ["Big Buddha Phuket", "Karon Viewpoint", "Kan Eang@Pier Chalong"]] };
+const day3BC = { ...day3A, title: "Saturday 6 Feb · Old Town on CNY, Big Buddha, beach club, Muay Thai", line: "Old Town moves to Saturday because Sunday is a travel day.",
+  slots: [
+    S("09:30", "Phuket Old Town on Chinese New Year", "Lanterns, shrines, maybe lion dances. Walk Thalang Road and Soi Romanee.", { map: "Thalang Road Phuket Town", food: "oldtown" }),
+    S("11:45", "Big Buddha", "Dress code: shoulders and knees covered.", { map: "Big Buddha Phuket", cost: "free" }),
+    S("13:00", "Karon Viewpoint", "", { map: "Karon Viewpoint" }),
+    S("13:45", "Lunch", "", { food: "chalong" }),
+    S("15:30", "Café del Mar, Kamala", "Sunset around 18:30.", { map: "Cafe del Mar Phuket", cost: "฿1,500 pp min spend" }),
+    S("19:30", "Back to Patong, dinner", "", { food: "dinnerD2" }),
+    S("21:00", "Muay Thai at Bangla Boxing Stadium", "", { map: "Bangla Boxing Stadium Patong", cost: "฿1,550 pp" }),
+    S("23:30", "Pack tonight", "Early start tomorrow. 7 kg cabin bags only on the way home unless you add bags.", {})
+  ],
+  dayroute: ["Thalang Road Phuket Town", "Cafe del Mar Phuket", ["Big Buddha Phuket", "Karon Viewpoint"]] };
+const day4A = { id: "d4", tab: "Sun 7", sub: "Old Town + fly", title: "Sunday 7 Feb · Old Town, Sunday market, fly home", line: "Keep bags in a hired van for the afternoon.",
+  slots: [
+    S("10:00", "Breakfast, pack, check out by 11:00", "Hire one van for the afternoon (Patong → Old Town → airport), about ฿1,800–2,500 for the group (approx), bags stay inside.", { cost: "฿367 pp" }),
+    S("12:00", "Lunch in Old Town", "", { food: "oldtown", map: "Mee Ton Poe Phuket" }),
+    S("13:30", "Old Town walk", "Thalang Road, Soi Romanee, Dibuk and Krabi Roads. Free Dragon Line bus loops the area.", { map: "Soi Romanee Phuket" }),
+    S("15:00", "Peranakan coffee and snacks", "", { food: "peranakan" }),
+    S("16:00", "Lard Yai Sunday Walking Street", "Thalang Road, Sundays 16:00–22:00, about 300 stalls.", { map: "Lard Yai Phuket Walking Street" }),
+    S("17:30", "Van to the airport (~45 min)", "HYD: IndiGo 6E1312 at 20:55 → Mon 07:00. DEL: IndiGo 6E1082 at 22:40 → Mon 02:00.", { route: ["Thalang Road Phuket Town", "Phuket International Airport"] })
+  ] };
+const day4B = { id: "d4", tab: "Sun 7", sub: "Bangkok day", title: "Sunday 7 Feb · Fly to Bangkok, Chatuchak + Chinatown, fly home", line: "About 7 hours in Bangkok. Carry your 7 kg bags all day.",
+  slots: [
+    S("07:30", "Check out, van to Phuket airport", "Counter or pre-booked van, about ฿1,400 for the group.", { route: ["Patong Beach", "Phuket International Airport"], cost: "฿233 pp" }),
+    S("09:45", "Thai Lion Air SL753 to Don Mueang", "Lands 11:15. Domestic flight, no immigration.", {}),
+    S("12:00", "Chatuchak Weekend Market", "Open about 09:00–18:00 on weekends, 15,000 stalls. Lunch here.", { route: ["Don Mueang International Airport", "Chatuchak Weekend Market"], food: "bkkChatuchak", cost: "฿150 pp Grab" }),
+    S("14:30", "MRT or Grab to Chinatown", "Wat Traimit (Golden Buddha) and Yaowarat Road.", { map: "Wat Traimit Bangkok", food: "bkkChinatown" }),
+    S("16:00", "Wat Pho, the Reclining Buddha", "฿300, open to about 18:30 (hours vary by source). Cover shoulders and knees.", { map: "Wat Pho Bangkok", cost: "฿300" }),
+    S("17:15", "Early Yaowarat dinner", "Neon street food comes alive around sunset.", { food: "bkkChinatown", map: "Yaowarat Road Bangkok" }),
+    S("18:15", "Grab to Don Mueang (~45–60 min)", "Aim to be at DMK by 19:15 for international check-in.", { route: ["Yaowarat Road Bangkok", "Don Mueang International Airport"], cost: "฿100–150 pp" }),
+    S("20:50", "Fly home", "DEL: IndiGo 6E1305 at 20:50 → 00:05. HYD: Nok Air DD958 at 21:35 → 23:45.", {})
+  ] };
+const day4C = { id: "d4", tab: "Sun 7", sub: "To Bangkok", title: "Sunday 7 Feb · Fly to Bangkok, evening out", line: "A slower morning in Phuket, then Bangkok by night.",
+  slots: [
+    S("07:30", "Check out, van to Phuket airport", "", { route: ["Patong Beach", "Phuket International Airport"], cost: "฿233 pp" }),
+    S("09:45", "Fly to Bangkok", "Thai Lion Air SL753 to Don Mueang, lands 11:15.", {}),
+    S("12:00", "Chatuchak Weekend Market + lunch", "", { route: ["Don Mueang International Airport", "Chatuchak Weekend Market"], food: "bkkChatuchak" }),
+    S("15:30", "Check in on Sukhumvit", "Drop bags, shower.", { map: "Phrom Phong Bangkok" }),
+    S("18:30", "Rooftop sunset drink", "Rooftop bars on Sukhumvit and the river; drinks run about ฿400–1,000 (approx).", { map: "rooftop bar Sukhumvit Bangkok" }),
+    S("20:00", "Dinner on Sukhumvit", "", { food: "bkkVeg" }),
+    S("22:00", "Night out: Sukhumvit Soi 11 or Khao San Road", "Agree prices first; use Grab between areas.", { map: "Sukhumvit Soi 11 Bangkok", cost: "฿1,500 pp" })
+  ] };
+const day5C = { id: "d5", tab: "Mon 8", sub: "Temples + fly", title: "Monday 8 Feb · Grand Palace, Wat Pho, Wat Arun, Chinatown, fly home", line: "Go early: the palace gets busy and closes ticket sales at 15:30.",
+  slots: [
+    S("08:30", "Grand Palace + Wat Phra Kaew", "฿500, open 08:30–16:30, last tickets 15:30. Long trousers and covered shoulders required.", { map: "Grand Palace Bangkok", cost: "฿500" }),
+    S("10:45", "Wat Pho", "฿300. The Reclining Buddha; a Thai massage school on site.", { map: "Wat Pho Bangkok", cost: "฿300" }),
+    S("12:00", "Ferry across to Wat Arun", "Cross-river ferry from Tha Tien pier. Temple ฿200, open 08:00–18:00.", { map: "Wat Arun Bangkok", cost: "฿200" }),
+    S("13:15", "Lunch", "", { food: "bkkVeg" }),
+    S("14:30", "Chinatown and Yaowarat", "The jay stall closes at 17:30.", { map: "Yaowarat Road Bangkok", food: "bkkChinatown" }),
+    S("17:15", "Collect bags, head to Suvarnabhumi (BKK)", "Allow 60–75 min in evening traffic.", { route: ["Phrom Phong Bangkok", "Suvarnabhumi Airport"] }),
+    S("20:40", "Fly home", "HYD: Air India AI2338 at 20:40 → Tue 07:50 (or Thai TG329 nonstop 21:50 → 23:55). DEL: IndiGo 6E1305 from Don Mueang at 20:50 → Tue 00:05, so the DEL friend heads to DMK instead.", {})
+  ] };
+const PLAN = { A: [day1, day2, day3A, day4A], B: [day1, day2, day3BC, day4B], C: [day1, day2, day3BC, day4C, day5C] };
+
+/* ---------------- Options ---------------- */
+const OPTS = {
+  A: { code: "Option A", name: "Phuket only", leave: "No extra leave", home: "Mon morning", nights: "3 nights Phuket", foodDays: 4, bkk: 0, transferOut: 367, nightlife: 2500 },
+  B: { code: "Option B", name: "Phuket + Bangkok day", leave: "No extra leave", home: "Sun night (or Mon am)", nights: "3 nights Phuket + a day in Bangkok", foodDays: 3, bkk: 1300, transferOut: 233, nightlife: 2500 },
+  C: { code: "Option C", name: "Phuket + Bangkok night", leave: "+1 day (Mon 8 Feb)", home: "Tue morning", nights: "3 nights Phuket + 1 night Bangkok", foodDays: 3, bkk: 4400, transferOut: 233, nightlife: 2500 }
+};
+
+/* ---------------- State ---------------- */
+const store = { get(k, d) { try { const v = localStorage.getItem("pbt:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("pbt:" + k, JSON.stringify(v)); } catch (e) {} } };
+const fromHash = () => ({ "option-a": "A", "option-b": "B", "option-c": "C" })[location.hash.slice(1)];
+const state = {
+  opt: fromHash() || store.get("opt", "B"), from: store.get("from", "HYD"), diet: store.get("diet", "all"),
+  stay: store.get("stay", "lime"), bkkStay: store.get("bkkStay", "pod"), day: 0, fcat: store.get("fcat", "all"),
+  beach: store.get("beach", true), fee: store.get("fee", true), adds: new Set(store.get("adds", []))
+};
+const save = () => { store.set("opt", state.opt); store.set("from", state.from); store.set("diet", state.diet); store.set("stay", state.stay); store.set("bkkStay", state.bkkStay); store.set("beach", state.beach); store.set("fee", state.fee); store.set("adds", [...state.adds]); store.set("fcat", state.fcat); };
+
+/* ---------------- Budget ---------------- */
+function pick(list) { return list.find(x => x.pick) || list[0]; }
+function budget(opt, from) {
+  const o = OPTS[opt];
+  const out = pick(OUT[from]).price;
+  const hop = opt === "A" ? 0 : pick(HOP[opt]).price;
+  const ret = pick(RET[opt][from]).price;
+  const stay = STAYS.find(s => s.id === state.stay) || STAYS[0];
+  const stayPP = (stay.total + stay.rides) / 6;
+  const bkkHotel = opt === "C" ? (BKK_STAYS.find(s => s.id === state.bkkStay) || BKK_STAYS[0]).total / 6 : 0;
+  const core = 2600 + 1550 + (state.beach ? 1500 : 0);
+  const addThb = EXPS.filter(e => e.add && state.adds.has(e.id)).reduce((a, e) => a + e.thb, 0);
+  const daily = 233 + o.transferOut + 400 + 750 + o.foodDays * 800 + o.nightlife + (state.fee ? 450 : 0);
+  const lines = [
+    ["Flights", out + hop + ret],
+    ["Stay share (incl. rides)", stayPP + bkkHotel],
+    ["Phi Phi, Muay Thai" + (state.beach ? ", beach club" : ""), core * FX],
+    ["Food, drinks, transfers, SIM", daily * FX],
+    ...(o.bkk ? [["Bangkok food, rides, sights", o.bkk * FX]] : []),
+    ...(addThb ? [["Add-on experiences", addThb * FX]] : [])
+  ];
+  return { lines, total: lines.reduce((a, l) => a + l[1], 0) };
+}
+
+/* ---------------- Render ---------------- */
+const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function renderTickets() {
+  const box = document.getElementById("tickets"); box.innerHTML = "";
+  for (const k of ["A", "B", "C"]) {
+    const o = OPTS[k], b = budget(k, state.from);
+    const t = el(`<button type="button" class="ticket" aria-pressed="${state.opt === k}" data-opt="${k}">
+      <span class="sel">Selected</span>
+      <span class="code">${o.code}</span><h3>${o.name}</h3>
+      <span class="row"><span>${o.nights}</span></span>
+      <span class="perf"></span>
+      <span class="row"><span>Leave</span><b>${o.leave}</b></span>
+      <span class="row"><span>Home</span><b>${o.home}</b></span>
+      <span class="row" style="align-items:baseline"><span>Per person (${state.from})</span><span class="price">${inr(b.total)}</span></span>
+    </button>`);
+    t.addEventListener("click", () => { state.opt = k; state.day = 0; history.replaceState(null, "", "#option-" + k.toLowerCase()); save(); render(); });
+    box.appendChild(t);
+  }
+}
+
+function passHTML(f, isPick) {
+  const site = SITE[f.airline];
+  const route = f.route.map((c, i) => i ? `<i>→</i>${c}` : c).join(" ");
+  return `<div class="pass">
+    <div class="l">
+      <div class="route">${route}</div>
+      <div class="meta"><span><b>${esc(f.airline)}</b> ${esc(f.fn)}</span><span>${esc(f.dep)} → ${esc(f.arr)}</span></div>
+      <div class="meta"><span>${esc(f.lay)}</span><span>Bag: ${esc(f.bag)}</span></div>
+      <div class="links">${site ? `<a href="${site}" target="_blank" rel="noopener">Book on ${esc(f.airline)}</a>` : ""}<a href="${gflights(f.f, f.t, f.date, f.n)}" target="_blank" rel="noopener">Google Flights</a><a href="${ixigo(f.f, f.t, f.date, f.n)}" target="_blank" rel="noopener">ixigo</a></div>
+    </div>
+    <div class="r">${isPick ? '<span class="pill pick">Pick</span>' : ""}<span class="price">${inr(f.price)}</span><span class="note">per person · ${esc(f.src)}</span></div>
+  </div>`;
+}
+function legBlock(title, list) {
+  const p = pick(list), alts = list.filter(x => x !== p);
+  return `<div class="leg-title">${title}</div>${passHTML(p, true)}${alts.length ? `<details class="alts"><summary>${alts.length} other option${alts.length > 1 ? "s" : ""}</summary>${alts.map(a => passHTML(a, false)).join("")}</details>` : ""}`;
+}
+function renderFlights() {
+  const o = state.opt, f = state.from;
+  let h = legBlock(f === "HYD" ? "Out · 5 from Hyderabad" : "Out · 1 from Delhi", OUT[f]);
+  if (o !== "A") h += legBlock("Phuket → Bangkok · whole group (6)", HOP[o]);
+  h += legBlock(o === "A" ? "Home from Phuket" : "Home from Bangkok", RET[o][f]);
+  const b = pick(OUT[f]).price + (o === "A" ? 0 : pick(HOP[o]).price) + pick(RET[o][f]).price;
+  h += `<p class="note" style="margin-top:12px">Picked flights total <b class="mono">${inr(b)}</b> per person. ${o === "A" ? "" : "Both return legs allow 7 kg cabin bags only on the cheapest fares; add bags at booking (Nok prepaid ~฿500+ per flight, must be bought 24 h ahead) or pack light."} ${f === "HYD" && o !== "A" ? "Tip: Google Flights sold IndiGo out + Nok DD958 back as one multi-city booking for ₹27,957 pp, about ₹1,270 less than booking separately." : ""}</p>`;
+  document.getElementById("flights").innerHTML = h;
+  document.getElementById("flights-sub").textContent = `${OPTS[o].code} · from ${f === "HYD" ? "Hyderabad" : "Delhi"}`;
+}
+
+function renderStays() {
+  const box = document.getElementById("stays"); box.innerHTML = "";
+  for (const s of STAYS) {
+    const pp = (s.total + s.rides) / 6;
+    const c = el(`<div class="stay" role="button" tabindex="0" aria-pressed="${state.stay === s.id}">
+      <div class="top"><h3>${esc(s.name)}</h3><span class="pp">${inr(pp)} pp</span></div>
+      <div><span class="pill ${s.id === "lime" ? "pick" : ""}">${esc(s.tag)}</span> <span class="pill">${esc(s.area)}</span></div>
+      <div class="facts2"><span>${esc(s.kind)} · ${esc(s.beds)}</span><span>${esc(s.reach)}</span><span>${esc(s.rating)} · ${esc(s.cxl)}</span>
+      <span class="mono">Stay ${inr(s.total)} + rides ${inr(s.rides)} = ${inr(s.total + s.rides)} for 6</span><span>${esc(s.where)}</span></div>
+      <div class="links">${s.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}<a href="${gmap(s.q)}" target="_blank" rel="noopener">Map</a><a href="${groute(s.q, "Bangla Road Patong")}" target="_blank" rel="noopener">Route to Bangla</a></div>
+    </div>`);
+    const choose = (e) => { if (e.target.closest("a")) return; state.stay = s.id; save(); render(); };
+    c.addEventListener("click", choose);
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e); } });
+    box.appendChild(c);
+  }
+  const bk = document.getElementById("bkk-stay");
+  if (state.opt === "C") {
+    bk.innerHTML = `<div class="leg-title" style="margin-top:16px">Bangkok · Sun 7 to Mon 8 Feb (1 night)</div><div class="stays" id="bkk-list"></div>`;
+    const list = bk.querySelector("#bkk-list");
+    for (const s of BKK_STAYS) {
+      const c = el(`<div class="stay" role="button" tabindex="0" aria-pressed="${state.bkkStay === s.id}">
+        <div class="top"><h3>${esc(s.name)}</h3><span class="pp">${inr(s.total / 6)} pp</span></div>
+        <div class="facts2"><span>${esc(s.area)} · ${esc(s.beds)}</span><span>${esc(s.reach)} · ${esc(s.rating)}</span><span class="mono">${inr(s.total)} for 6 incl. ~8% tax</span></div>
+        <div class="links">${s.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}<a href="${gmap(s.name)}" target="_blank" rel="noopener">Map</a></div>
+      </div>`);
+      const choose = (e) => { if (e.target.closest("a")) return; state.bkkStay = s.id; save(); render(); };
+      c.addEventListener("click", choose);
+      c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e); } });
+      list.appendChild(c);
+    }
+  } else bk.innerHTML = "";
+}
+
+function foodHTML(key) {
+  const items = (FOOD[key] || []).filter(d => state.diet === "all" || d.diet === "both" || d.diet === state.diet);
+  if (!items.length) return "";
+  return `<div class="food">${items.map(d => {
+    const mark = d.diet === "both" ? `<span class="dot veg" title="veg options"></span><span class="dot nonveg" title="non-veg options"></span>` : `<span class="dot ${d.diet}" title="${d.diet === "veg" ? "vegetarian" : "non-vegetarian"}"></span>`;
+    const chips = d.dishes.map(id => DISHES.find(x => x.id === id)).filter(Boolean)
+      .filter(x => state.diet !== "veg" || x.diet !== "nonveg")
+      .map(x => `<button type="button" class="chip ${PHOTOS[x.id] ? "" : "noimg"}" data-dish="${x.id}" title="See ${esc(x.name)}">${PHOTOS[x.id] ? `<img src="${imgSrc(x.id)}" alt="" loading="lazy">` : ""}${dietDots(x.diet)} ${esc(x.name)}</button>`).join("");
+    return `<div class="dish"><span style="display:inline-flex;gap:3px">${mark}</span><span><a href="${gmap(d.q)}" target="_blank" rel="noopener"><b>${esc(d.name)}</b></a> · ${esc(d.what)}${chips ? `<span class="chips">${chips}</span>` : ""}</span><span class="cost">${esc(d.cost)}</span></div>`;
+  }).join("")}</div>`;
+}
+
+/* ---------------- Photos + lightbox ---------------- */
+const imgSrc = k => `img/${k}.jpg`;
+const dietDots = d => d === "both" ? `<span class="dot veg"></span><span class="dot nonveg"></span>` : `<span class="dot ${d}"></span>`;
+const MAPIMG = {
+  "Phuket International Airport": "airport", "Banzaan Fresh Market Patong": "banzaan", "Patong Beach": "patong", "Bangla Road Patong": "bangla",
+  "Maya Bay Phi Phi": "mayabay", "Khai Island Phuket": "khai", "Illuzion Phuket": "illuzion", "Big Buddha Phuket": "bigbuddha", "Karon Viewpoint": "karonview",
+  "Cafe del Mar Phuket": "kamala", "Bangla Boxing Stadium Patong": "stadium", "Thalang Road Phuket Town": "oldtown", "Mee Ton Poe Phuket": "meehokkien",
+  "Soi Romanee Phuket": "romanee", "Lard Yai Phuket Walking Street": "lardyai", "Chatuchak Weekend Market": "chatuchak", "Wat Traimit Bangkok": "traimit",
+  "Wat Pho Bangkok": "watpho", "Yaowarat Road Bangkok": "yaowarat", "Grand Palace Bangkok": "grandpalace", "Wat Arun Bangkok": "watarun",
+  "rooftop bar Sukhumvit Bangkok": "rooftop", "Sukhumvit Soi 11 Bangkok": "sukhumvit", "Kan Eang@Pier Chalong": "chalong"
+};
+const AIRPORTS = ["Phuket International Airport", "Don Mueang International Airport", "Suvarnabhumi Airport"];
+function slotImg(s) {
+  if (s.img === false) return null;
+  const k = s.img || MAPIMG[s.map] || (s.route && !AIRPORTS.includes(s.route[1]) ? MAPIMG[s.route[1]] : null);
+  return k && PHOTOS[k] ? k : null;
+}
+function credit(k) {
+  const p = PHOTOS[k]; if (!p) return "";
+  return `Photo: ${esc(p.a)} · ${p.u ? `<a href="${p.u}" target="_blank" rel="noopener">${esc(p.l || "Wikimedia Commons")}</a>` : esc(p.l)}`;
+}
+let lbReturn = null;
+function openLB(inner, k) {
+  const lb = document.getElementById("lb");
+  lbReturn = document.activeElement;
+  document.getElementById("lb-box").innerHTML = `${k ? `<img src="${imgSrc(k)}" alt="">` : ""}<div class="cap">${inner}${k ? `<div class="credit">${credit(k)}</div>` : ""}</div>`;
+  lb.hidden = false;
+  document.getElementById("lb-x").focus();
+}
+function closeLB() { document.getElementById("lb").hidden = true; if (lbReturn && lbReturn.focus) lbReturn.focus(); }
+function dishDetail(x) {
+  const heads = x.flags.length ? `<span><b>Contains:</b> ${esc(x.flags.join(", "))}</span>` : "";
+  return `<div class="tags">${x.must ? '<span class="pill must">Must try</span>' : ""}<span class="pill ${x.diet === "veg" ? "vegp" : "meat"}">${x.diet === "veg" ? "Vegetarian" : esc(x.meat.split(";")[0])}</span>${x.diet === "both" ? '<span class="pill vegp">Veg version</span>' : ""}${spice(x.spice)}</div>
+    <p>${esc(x.what)}</p>
+    <div class="kv"><span><b>Meat:</b> ${esc(x.meat)}</span><span><b>Veg?</b> ${esc(x.veg)}</span>${heads}<span><b>Where:</b> ${esc(x.where)}</span><span><b>Price:</b> ${esc(x.price)} (approx)</span></div>`;
+}
+const spice = n => n ? `<span class="spice" title="Spice ${n} of 3">${"●".repeat(n)}<i>${"●".repeat(3 - n)}</i></span>` : `<span class="spice" title="Not spicy"><i>●●●</i></span>`;
+function openDish(id) {
+  const x = DISHES.find(d => d.id === id); if (!x) return;
+  openLB(`<h3>${dietDots(x.diet)} ${esc(x.name)}</h3><div class="sub">${esc(x.th)}</div><div class="dcard" style="border:0;background:none"><div class="kv" style="gap:6px">${dishDetail(x)}</div></div>`, PHOTOS[x.id] ? x.id : null);
+}
+function renderPlan() {
+  const days = PLAN[state.opt];
+  if (state.day >= days.length) state.day = 0;
+  const tabs = document.getElementById("days"); tabs.innerHTML = "";
+  days.forEach((d, i) => {
+    const b = el(`<button type="button" aria-pressed="${i === state.day}"><small class="dn">Day ${i + 1}</small><span>${esc(d.tab)}</span><small>${esc(d.sub)}</small></button>`);
+    b.addEventListener("click", () => { state.day = i; renderPlan(); });
+    tabs.appendChild(b);
+  });
+  const d = days[state.day];
+  const slots = d.slots.map(s => {
+    const acts = [];
+    if (s.map) acts.push(`<a href="${gmap(s.map)}" target="_blank" rel="noopener">Map</a>`);
+    if (s.route) acts.push(`<a href="${groute(s.route[0], s.route[1])}" target="_blank" rel="noopener">Route</a>`);
+    if (s.cost) acts.push(`<span class="pill">${esc(s.cost)}</span>`);
+    const k = slotImg(s);
+    const th = k ? `<button type="button" class="thumb" data-photo="${k}" data-title="${esc(s.title)}" data-text="${esc(s.p || "")}" aria-label="Enlarge photo: ${esc(s.title)}"><img src="${imgSrc(k)}" alt="" loading="lazy"></button>` : "";
+    return `<li class="slot${k ? " has-img" : ""}"><div class="t">${esc(s.t)}</div><div class="b"><h4>${esc(s.title)}</h4>${s.p ? `<p>${esc(s.p)}</p>` : ""}${acts.length ? `<div class="acts">${acts.join("")}</div>` : ""}${s.food ? foodHTML(s.food) : ""}</div>${th}</li>`;
+  }).join("");
+  const dr = d.dayroute ? `<div class="dayroute"><a href="${groute(d.dayroute[0], d.dayroute[1], d.dayroute[2])}" target="_blank" rel="noopener">Open the whole day's route in Google Maps</a></div>` : "";
+  document.getElementById("day").innerHTML = `<div class="dayhead"><span class="eyebrow" style="color:var(--sea);opacity:1">Day ${state.day + 1} of ${days.length}</span><h3>${esc(d.title)}</h3><span class="sub">${esc(d.line)}</span></div><ol class="timeline">${slots}</ol>${dr}`;
+  document.getElementById("plan-sub").textContent = `${OPTS[state.opt].code} · ${days.length} days · food: ${state.diet === "all" ? "veg + non-veg" : state.diet === "veg" ? "vegetarian" : "non-veg"}`;
+}
+
+function renderExps() {
+  const box = document.getElementById("exps"); box.innerHTML = "";
+  for (const e of EXPS) {
+    const checked = e.core ? true : e.toggle === "beach" ? state.beach : state.adds.has(e.id);
+    const status = e.core ? '<span class="pill good">In the plan</span>' : e.toggle ? '<span class="pill">In the plan · optional</span>' : '<span class="pill">Add-on</span>';
+    const k = PHOTOS[e.img] ? e.img : null;
+    const a = ([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`;
+    const c = el(`<div class="exp">
+      ${k ? `<button type="button" class="ph" data-photo="${k}" data-title="${esc(e.name)}" data-text="${esc(e.what)}" aria-label="Enlarge photo: ${esc(e.name)}"><img src="${imgSrc(k)}" alt="" loading="lazy"><span class="cr">tap to enlarge</span></button>` : ""}
+      <div class="in">
+        <label><input type="checkbox" id="x-${e.id}" ${checked ? "checked" : ""} ${e.core ? "disabled" : ""}>
+          <span style="display:grid;gap:4px"><h3>${esc(e.name)}</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${status}<span class="p">${e.thb ? `${thb(e.thb)} ≈ ${inr(e.thb * FX)} pp` : "Free"}</span></span></span></label>
+        <p class="what">${esc(e.what)}</p>
+        <p>${esc(e.note)}</p>
+        ${e.book.length ? `<div class="links"><b>Book</b>${e.book.map(a).join("")}</div>` : ""}
+        ${e.links.length ? `<div class="links"><b>Map</b>${e.links.map(a).join("")}</div>` : ""}
+      </div></div>`);
+    const input = c.querySelector("input");
+    input.addEventListener("change", () => {
+      if (e.toggle === "beach") state.beach = input.checked;
+      else if (input.checked) state.adds.add(e.id); else state.adds.delete(e.id);
+      save(); renderTickets(); renderStub();
+    });
+    box.appendChild(c);
+  }
+}
+
+function renderFood() {
+  const bar = document.getElementById("fbar");
+  const cats = DCATS.filter(([c]) => !(c === "bangkok" && state.opt === "A") && !(c === "veg" && state.diet === "nonveg"));
+  if (!cats.some(([c]) => c === state.fcat)) state.fcat = "all";
+  bar.innerHTML = cats.map(([c, l]) => `<button type="button" data-fcat="${c}" aria-pressed="${state.fcat === c}">${l}</button>`).join("");
+  const list = DISHES.filter(x => {
+    if (state.opt === "A" && x.cat === "bangkok") return false;
+    if (state.diet === "veg" && x.diet === "nonveg") return false;
+    if (state.diet === "nonveg" && x.diet === "veg" && x.cat === "veg") return false;
+    if (state.fcat === "must") return x.must;
+    if (state.fcat === "veg") return x.diet === "veg";
+    return state.fcat === "all" || x.cat === state.fcat;
+  });
+  document.getElementById("dgrid").innerHTML = list.map(x => `<div class="dcard" id="dish-${x.id}">
+      ${PHOTOS[x.id] ? `<button type="button" class="ph" data-dish="${x.id}" aria-label="Enlarge photo: ${esc(x.name)}"><img src="${imgSrc(x.id)}" alt="${esc(x.name)}" loading="lazy"></button>` : ""}
+      <div class="in"><h3>${dietDots(x.diet)} ${esc(x.name)}</h3><div class="th">${esc(x.th)}</div>${dishDetail(x)}</div></div>`).join("")
+    || `<p class="note">Nothing in this group for the current food filter.</p>`;
+  const dl = state.diet === "all" ? "veg + non-veg" : state.diet === "veg" ? "vegetarian, plus dishes with an easy veg version" : "non-veg";
+  document.getElementById("food-sub").textContent = `${list.length} dishes · ${dl}${state.opt === "A" ? "" : " · incl. Bangkok"}`;
+  document.getElementById("phrase").innerHTML = PHRASES.map(([h, l]) => `<div><h3>${esc(h)}</h3><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+}
+
+function renderStub() {
+  const b = budget(state.opt, state.from);
+  const other = budget(state.opt, state.from === "HYD" ? "DEL" : "HYD");
+  const hyd = state.from === "HYD" ? b.total : other.total, del = state.from === "DEL" ? b.total : other.total;
+  const group = hyd * 5 + del;
+  const pct = Math.min(100, b.total / 90000 * 100), lo = 60000 / 90000 * 100, hi = 70000 / 90000 * 100;
+  const col = b.total <= 70000 ? "var(--good)" : b.total <= 80000 ? "var(--warn)" : "var(--bad)";
+  const verdict = b.total <= 60000 ? '<span class="pill good">Under ₹60k</span>' : b.total <= 70000 ? '<span class="pill good">Inside ₹60–70k</span>' : `<span class="pill ${b.total <= 80000 ? "warn" : "bad"}">${inr(b.total - 70000)} over ₹70k</span>`;
+  const stay = STAYS.find(s => s.id === state.stay) || STAYS[0];
+  document.getElementById("stub").innerHTML = `
+    <div class="head"><small>${OPTS[state.opt].code} · per person from ${state.from}</small><span class="big">${inr(b.total)}</span><small>≈ ${thb(b.total / FX)} · stay: ${esc(stay.name)}</small></div>
+    <div class="body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="sub">Target ₹60–70k</span>${verdict}</div>
+      <div class="meter" aria-hidden="true"><div class="fill" style="width:${pct}%;background:${col}"></div><div class="band60" style="left:${lo}%"></div><div class="band60" style="left:${hi}%"></div></div>
+      <div class="lines">${b.lines.map(([l, v]) => `<div><span>${esc(l)}</span><span>${inr(v)}</span></div>`).join("")}<div class="tot"><span>Total per person</span><span>${inr(b.total)}</span></div></div>
+      <div class="lines"><div><span>Per person, HYD</span><span>${inr(hyd)}</span></div><div><span>Per person, DEL</span><span>${inr(del)}</span></div><div class="tot"><span>Group of 6 (5 + 1)</span><span>${inr(group)}</span></div></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-beach" ${state.beach ? "checked" : ""}> Beach club sunset (฿1,500 pp)</label>
+        <label><input type="checkbox" id="t-fee" ${state.fee ? "checked" : ""}> Proposed ฿450 tourist entry fee (not confirmed)</label>
+      </div>
+      <p class="note" style="margin:0">Food is budgeted at ฿800 a day, drinks and nightlife at ฿2,500 for 3 nights, local rides ฿750, eSIM ฿400. Prices are 29 Nov 2026 snapshots; flights move daily.</p>
+    </div>`;
+  document.getElementById("t-beach").addEventListener("change", e => { state.beach = e.target.checked; save(); render(); });
+  document.getElementById("t-fee").addEventListener("change", e => { state.fee = e.target.checked; save(); render(); });
+}
+
+function renderEss() {
+  const blocks = [
+    ["Entry (Indian passports)", ["Visa-exempt for 30 days since 15 Sep 2026; no visa on arrival.", "Fill the free TDAC at tdac.immigration.go.th within 3 days before landing (1 to 4 Feb). Paid look-alike sites exist.", "Carry passport valid 6+ months, return ticket, hotel booking; proof of funds can be asked (฿10,000 pp).", "A ฿450 tourist entry fee is proposed for 2027 air arrivals; not confirmed."]],
+    ["Money", ["฿1 ≈ ₹2.74 today. Use a forex card (0.5–1.8% markup) over Indian debit/credit cards (~3.5%).", "Thai ATMs charge ฿220–250 per foreign withdrawal; take fewer, larger withdrawals.", "Always decline dynamic currency conversion; pay in baht.", "Booking.com shows Patong prices before 7% VAT + 1% city tax."]],
+    ["Getting around", ["Install Grab and Bolt before flying. After midnight, book the ride home early; supply thins.", "Group of 6: one van or two cars. Red tuk-tuk vans at Bangla fit 6; agree the price first.", "No scooters (licence and insurance). Patong Hill crashes are mostly motorbikes."]],
+    ["Safety + scams", ["Skip jet ski rentals on Patong beach (damage-claim scam); use a guided tour company.", "Bangla 'show' bars can run surprise bills; agree prices up front.", "Vapes and e-cigarettes are illegal in Thailand.", "Tourist Police 1155 · Police 191 · Medical 1669."]],
+    ["Dates to know", ["Fri 5 Feb: Chinese New Year's Eve. Sat 6 Feb: Chinese New Year, peak crowds; book boat, beach club and Muay Thai a week ahead.", "No alcohol-ban days on these dates (next is 21 Feb).", "Lard Yai Sunday market on Thalang Rd, Sundays 16:00–22:00."]],
+    ["Packing", ["Options B and C: cheapest return fares allow 7 kg cabin bags only.", "Dry bag, reef-safe sunscreen, motion-sickness tablets for the speedboat.", "Covered shoulders and knees for Big Buddha and Bangkok temples (long trousers for the Grand Palace).", "Universal adapter: Thai sockets are A/B/C/O at 220V."]]
+  ];
+  document.getElementById("ess").innerHTML = blocks.map(([h, l]) => `<div><h3>${esc(h)}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+}
+
+function renderSegs() {
+  document.querySelectorAll("#from-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.from === state.from)));
+  document.querySelectorAll("#diet-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.diet === state.diet)));
+}
+function render() { renderSegs(); renderTickets(); renderFlights(); renderStays(); renderPlan(); renderFood(); renderExps(); renderStub(); }
+
+document.querySelectorAll("#from-seg button").forEach(b => b.addEventListener("click", () => { state.from = b.dataset.from; save(); render(); }));
+document.querySelectorAll("#diet-seg button").forEach(b => b.addEventListener("click", () => { state.diet = b.dataset.diet; save(); renderSegs(); renderPlan(); renderFood(); }));
+document.addEventListener("click", e => {
+  const ph = e.target.closest("[data-photo]");
+  if (ph) { openLB(`<h3>${esc(ph.dataset.title || "")}</h3>${ph.dataset.text ? `<p>${esc(ph.dataset.text)}</p>` : ""}`, ph.dataset.photo); return; }
+  const di = e.target.closest("[data-dish]");
+  if (di) { openDish(di.dataset.dish); return; }
+  const fc = e.target.closest("[data-fcat]");
+  if (fc) { state.fcat = fc.dataset.fcat; save(); renderFood(); return; }
+  if (e.target.id === "lb" || e.target.closest("#lb-x")) closeLB();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("lb").hidden) closeLB(); });
+window.addEventListener("hashchange", () => { const k = fromHash(); if (k) { state.opt = k; state.day = 0; save(); render(); } });
+renderEss();
+render();
+</script>
+
+</body>
+</html>
