@@ -1417,8 +1417,6 @@ function renderFood() {
 function renderStub() {
   const b = budget(state.opt, state.from);
   const N = groupN();
-  const same = ["HYD", "DEL", "PNQ", "MAA", "BOM"].map(c => [c, budget(state.opt, c, c).total]);
-  const group = b.total * N;
   const pct = Math.min(100, b.total / 90000 * 100), lo = 60000 / 90000 * 100, hi = 70000 / 90000 * 100;
   const col = b.total <= 70000 ? "var(--good)" : b.total <= 80000 ? "var(--warn)" : "var(--bad)";
   const verdict = b.total <= 60000 ? '<span class="pill good">Under ₹60k</span>' : b.total <= 70000 ? '<span class="pill good">Inside ₹60–70k</span>' : `<span class="pill ${b.total <= 80000 ? "warn" : "bad"}">${inr(b.total - 70000)} over ₹70k</span>`;
@@ -1429,12 +1427,11 @@ function renderStub() {
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="sub">Target ₹60–70k</span>${verdict}</div>
       <div class="meter" aria-hidden="true"><div class="fill" style="width:${pct}%;background:${col}"></div><div class="band60" style="left:${lo}%"></div><div class="band60" style="left:${hi}%"></div></div>
       <div class="lines">${b.lines.map(([l, v]) => `<div><span>${esc(l)}</span><span>${inr(v)}</span></div>`).join("")}<div class="tot"><span>Total per person</span><span>${inr(b.total)}</span></div></div>
-      <div class="lines">${same.map(([c, v]) => `<div><span>Per person, ${CITY[c]} round trip</span><span>${inr(v)}</span></div>`).join("")}<div class="tot"><span>Group of ${N} at this route (approx)</span><span>${inr(group)}</span></div></div>
       <div class="toggles">
         <label><input type="checkbox" id="t-beach" ${state.beach ? "checked" : ""}> Beach club sunset (฿1,500 pp)</label>
         <label><input type="checkbox" id="t-fee" ${state.fee ? "checked" : ""}> Proposed ฿450 tourist entry fee (not confirmed)</label>
       </div>
-      <p class="note" style="margin:0">Food is budgeted at ฿800 a day, drinks and nightlife at ฿2,500 for 3 nights, local rides ฿750, eSIM ฿400. Prices are 29 Nov 2026 snapshots; flights move daily.</p>
+      <p class="note" style="margin:0">Food is budgeted at ฿800 a day, drinks and nightlife at ฿2,500 for 3 nights, local rides ฿750, eSIM ฿400. Prices are 2 Dec 2026 snapshots; flights move daily. Pick your own "Flying from" and "Flying back to" above to see your cost.</p>
     </div>`;
   document.getElementById("t-beach").addEventListener("change", e => { state.beach = e.target.checked; save(); render(); });
   document.getElementById("t-fee").addEventListener("change", e => { state.fee = e.target.checked; save(); render(); });
