@@ -691,7 +691,7 @@ const cnyNote = x => isCNYEve(x) ? " (Chinese New Year's Eve)" : isCNY(x) ? " (C
 
 function day1(dk) {
   const x = dayInfo(dk, 0), op = pick(OUT[dk][state.from] || [{}]);
-  return { id: "d1", tab: x.tab, sub: "Arrive + Illuzion", title: `${x.long}${cnyNote(x)} · Land, shooting range, massage, Patong stroll, Illuzion`, line: "Range, massage, a short stroll and a nap, then Illuzion early and home by about 01:00. Phi Phi pickup is about 07:00 tomorrow.",
+  return { id: "d1", tab: x.tab, sub: "Arrive + Illuzion", title: `${x.long}${cnyNote(x)} · Land, shooting range, massage, Patong stroll, Illuzion`, line: "Range, massage, a short stroll and a nap, early dinner, Illuzion from about 21:30, back around 00:30. Phi Phi pickup is about 07:00 tomorrow.",
     slots: [
       S(op.extra ? "Night before" : (op.arrT || "Morning"), "Land at Phuket (HKT)", `${op.fn ? `${CITY[state.from]} pick: ${op.airline} ${op.fn} lands ${op.arr}${op.extra ? " (one hostel night first, counted in the budget)" : ""}. ` : ""}Immigration 30–60 min. Keep the TDAC, return ticket and stay booking handy.`, { map: "Phuket International Airport" }),
       S("12:30", "SIM, a little cash, then the van", "Buy an eSIM or airport SIM. Change only ฿1,000–2,000 at the airport (rates 6–9% worse). Counter minibus for the group about ฿1,400, about 1 h to Patong.", { route: ["Phuket International Airport", "Patong Beach"], cost: "฿233 pp" }),
@@ -702,9 +702,9 @@ function day1(dk) {
         : S("14:45", "Settle in (or add the shooting range)", "The Patong Beach Shooting Range add-on fits here: see Experiences.", { img: false }),
       S("16:00", "Thai massage, 1 hour", "About ฿300–400 at street shops (approx). Pick a clean one with a price board; tip ฿50–100.", { map: "Thai massage Patong", img: "massage", cost: "฿400 pp" }),
       S("17:15", "Quick Patong beach stroll, 30–45 min", "Beach road and Bangla by daylight; stay for sunset (~18:30) if you like. A stroll, not a beach session.", { map: "Patong Beach" }),
-      S("18:30", "Shower and nap", "You've been up most of the night; sleep 2 hours.", { img: false }),
-      S("21:00", "Dinner", "Seafood or Indian near Bangla.", { food: "dinnerD1" }),
-      S("22:15", "Bangla Road, then Illuzion: in early, out early", "5,000-capacity club, opens 21:00. Get in early (often free on the general floor on normal nights; big-DJ nights ticketed, e.g. ฿700). VIP table for 6 from ฿5,000 minimum spend (≈ ฿833 pp on drinks). Age 20+, passport, smart casual. Head back around 01:00 to sleep before the ~07:00 Phi Phi pickup.", { map: "Illuzion Phuket", cost: "฿1,000–1,500 pp" })
+      S("18:00", "Shower and nap", "You've been up most of the night; about 1.5 hours.", { img: false }),
+      S("19:45", "Early dinner", "Seafood or Indian near Bangla.", { food: "dinnerD1" }),
+      S("21:15", "Bangla Road, then Illuzion by about 21:30", "Doors open 21:00. Early on it is quieter and easy to get in (the general floor is often free on normal nights; big-DJ nights are ticketed, e.g. ฿700). Patong clubs usually fill up from about 23:00 and peak after midnight (approx), so you catch the warm-up and the first busy hours. VIP table for 6 from ฿5,000 minimum spend (≈ ฿833 pp on drinks). Age 20+, passport, smart casual. Head back around 00:30 for about 6 hours of sleep before the ~07:00 Phi Phi pickup.", { map: "Illuzion Phuket", cost: "฿1,000–1,500 pp" })
     ] };
 }
 
@@ -813,11 +813,12 @@ function day3(dk) {
 
 function day4(dk) {
   const x = dayInfo(dk, 3), kb = curKBoat();
-  return { id: "d4", tab: x.tab, sub: "Tiger Cave + boat", title: `${x.long}${cnyNote(x)} · Tiger Cave, ${kb.short}`, line: "Lie in after the late arrival, climb Tiger Cave before the midday heat, then the boat out to sunset. CNY falls on the new moon (6 Feb), so nights are dark: good for plankton.",
+  return { id: "d4", tab: x.tab, sub: "Tiger Cave + boat", title: `${x.long}${cnyNote(x)} · Tiger Cave, ${kb.short}`, line: "Pick on the night: sunrise climb or a relaxed morning climb. Either way you are back well before the 13:30 boat. CNY falls on the new moon (6 Feb), so nights are dark: good for plankton.",
     slots: [
-      S("07:45", "Taxi to Tiger Cave Temple (~25 min)", "Book through the stay or use Grab; about ฿800 return for the group (approx). You arrived in Ao Nang late, so no sunrise alarm.", { route: ["Ao Nang Beach", "Tiger Cave Temple Krabi"], cost: "≈ ฿133 pp", img: false }),
-      S("08:15", "Climb the 1,260 steps", "Steep: 45–90 min up. Go before 10:00: the stairs are in full sun later. Carry 1 L of water each, watch the monkeys, cover shoulders and knees. Free or about ฿50 (reports vary).", { map: "Tiger Cave Temple Krabi", img: "tigercave" }),
-      S("10:30", "Brunch, shower, rest", "Back in Ao Nang by about 11:00; the boat leaves at 13:30.", { food: "aonang", img: false }),
+      S("05:00", "Option 1 · Sunrise: taxi to Tiger Cave (~25 min)", "Start climbing about 05:30 with a phone torch to be at the top before sunrise (about 06:50, approx). The stairway opening time is reported anywhere from 05:00 to 06:00, so ask your stay the night before. Back in Ao Nang about 08:30, then sleep until the boat.", { route: ["Ao Nang Beach", "Tiger Cave Temple Krabi"], img: false }),
+      S("07:45", "Option 2 · Relaxed: taxi to Tiger Cave (~25 min)", "A lie-in after the late arrival. Start climbing about 08:15, before the stairs get full sun around 10:00. Back in Ao Nang about 11:00.", { route: ["Ao Nang Beach", "Tiger Cave Temple Krabi"], cost: "≈ ฿133 pp either way", img: false }),
+      S("Climb", "Tiger Cave Temple: 1,260 steps", "Steep: 45–90 min up. Carry 1 L of water each, watch the monkeys, cover shoulders and knees at the top shrine. Free or about ฿50 (reports vary). Taxi about ฿800 return for the group (approx); book through the stay or use Grab.", { map: "Tiger Cave Temple Krabi", img: "tigercave" }),
+      S("11:00", "Brunch, shower, rest", "The boat leaves at 13:30.", { food: "aonang", img: false }),
       ...(KDAY[kb.id] || KDAY.privLongtail)(kb),
       S("20:30", "Dinner in Ao Nang, beach-road bars", "Easy night.", { food: "aonang" })
     ] };
