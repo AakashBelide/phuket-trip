@@ -864,7 +864,7 @@ function day3(dk) {
       S("11:30", "Karon Viewpoint", "Kata Noi, Kata and Karon bays in one shot; 10 minutes.", { map: "Karon Viewpoint" }),
       S("12:15", "Phuket Old Town: lunch + walk", `${isCNY(x) ? "Chinese New Year day: lanterns, shrines, maybe lion dances. " : isCNYEve(x) ? "CNY Eve: lanterns up all over the old town. " : ""}Thalang Road, Soi Romanee, Peranakan shophouses; lunch at Mee Ton Poe or One Chun.`, { map: "Thalang Road Phuket Town", food: "oldtown" }),
       S("15:40", "Drive to Kamala (~50 min)", "No separate beach stop: Café del Mar sits on Kamala Beach.", { route: ["Thalang Road Phuket Town", "Cafe del Mar Phuket"], img: false }),
-      S("17:00", "Café del Mar: sunset table", `Book the 17:00 restaurant slot (tables for 2–8 open at 15:00, 16:00, 17:00 and 18:00 on 4, 5 and 6 Feb, SevenRooms, checked 3 Dec 2026). ฿1,000 pp minimum, all on food and drinks; table held 2 hours, so it covers sunset ~18:30.${fire ? " Fire shows tonight (Fri to Sun)." : " Fire shows are Fri to Sun only."} Beach chic dress code.`, { map: "Cafe del Mar Phuket", cost: "฿1,000–1,500 pp" }),
+      S("17:00", "Café del Mar: sunset table", `Book the 17:00 Restaurant (or The Harem) slot for 6 on SevenRooms: wide open on 4 Feb when checked on 5 Dec 2026. Prepaid and non-refundable: a ฿1,000 pp food-and-drink credit; the table is yours for 2 hours, so it covers sunset ~18:34. A 10% service charge and taxes may be added (not confirmed).${fire ? " Fire shows tonight (Fri to Sun)." : " Fire shows are Fri to Sun only."} Beach chic dress code.`, { map: "Cafe del Mar Phuket", cost: "฿1,000–1,500 pp" }),
       S("19:10", "Van to Ao Nang, Krabi (~2 h 45 m)", "Over the Sarasin Bridge; sleep in the van.", { route: ["Cafe del Mar Phuket", "Ao Nang Beach"], img: false }),
       S("22:00", "Check in at Ao Nang, late street food", "Beach-road stalls and the Ao Nang night market.", { food: "aonang", map: "Ao Nang Beach", img: "aonang" })
     ], dayroute: ["Patong Beach", "Ao Nang Beach", ["Hanuman Luge Phuket", "Big Buddha Phuket", "Karon Viewpoint", "Thalang Road Phuket Town", "Cafe del Mar Phuket"]] };
@@ -893,6 +893,14 @@ const KDAY = {
     S("17:00", "Poda Island", "White sand, clear water, a big limestone rock offshore. A shorter stop if you did the viewpoint.", { map: "Poda Island Krabi" }),
     S("18:15", "Sunset from the boat", "Sunset ~18:30.", { img: false }),
     S("19:00", "Plankton swim, if the captain agrees", "Glowing plankton shows best on dark nights. Agree it when booking. Back about 19:30.", { img: false })
+  ],
+  gygLongtail: b => [
+    S("12:30", "Meet your private longtail at Nopparat cafe, Ao Nang", "Booked online (Discover Thailand on GetYourGuide). Boat and captain for the 6 of you; snorkel masks, fruit and water on board. Park fee in cash.", { cost: thb(kboatPP(b)) + " pp", map: "Nopparat Thara Beach Ao Nang", img: "longtail" }),
+    S("12:50", "Railay and Phra Nang Cave Beach", "Swim under the cliffs; walk across to Railay West if the captain lands there.", { map: "Phra Nang Cave Beach", img: "phranang" }),
+    S("14:30", "Chicken Island: snorkel", "The rock shaped like a chicken's head.", { map: "Chicken Island Krabi", img: "chicken" }),
+    S("15:15", "Tup Island and Thale Waek sandbar", "At low tide you walk across the sea between the islands.", { map: "Tup Island Krabi", img: "tup" }),
+    S("16:30", "Poda Island", "White sand and clear water.", { map: "Poda Island Krabi" }),
+    S("18:15", "Sunset at sea", "The afternoon departure is sold as the sunset trip; back at about 18:30–19:00.", { img: false })
   ],
   shared7: b => [
     S("12:30", "Pickup for the 7 Islands sunset tour", "Shared longtail or speedboat; snorkel gear included.", { cost: thb(kboatPP(b)) + " pp", img: "longtail" }),
@@ -923,7 +931,7 @@ function day5P1(dk) {
       S(h.depT ? addMin(h.depT, -135) : "16:15", "Taxi to Krabi airport (30–40 min)", "Domestic flight: be there 1.5 h early. Private transfer about ฿850 for the group, or the airport shuttle bus ฿150 pp.", { cost: `≈ ${thb(vpp("kbv"))} pp`,  route: ["Ao Nang Beach", "Krabi International Airport"], img: false }),
       S(h.depT || "18:35", `${h.airline || "Flight"} ${h.fn || ""} to Bangkok ${ap[0]}`, `Lands ${h.arrT || ""}. 7 kg cabin bag on this fare.`, { img: false }),
       S(h.arrT ? addMin(h.arrT, 45) : "20:45", "Grab to Khao San (~45–60 min), check in", "", { route: [ap[1], "Khao San Road Bangkok"], img: false }),
-      S(h.arrT ? addMin(h.arrT, 105) : "21:45", "Chinatown street food", `Yaowarat Road comes alive at night. Nai Ek Roll Noodles was Michelin-listed (2019 article, open till midnight then).${x.wd === "Monday" ? " Pa Tong Go Savoey is closed on Mondays." : ""} Khao San Road for drinks after.`, { map: "Yaowarat Road Bangkok", food: "bkkChinatown" })
+      S(h.arrT ? addMin(h.arrT, 105) : "21:45", "Chinatown street food", `${isCNY(x) ? "Chinese New Year night: the 2027 Yaowarat programme and road closures were not announced yet (checked 5 Dec 2026; the 2026 event was cancelled during royal mourning), and some shops close for the holiday. " : ""}Yaowarat Road comes alive at night. Nai Ek Roll Noodles was Michelin-listed (2019 article, open till midnight then).${x.wd === "Monday" ? " Pa Tong Go Savoey is closed on Mondays." : ""} Khao San Road for drinks after.`, { map: "Yaowarat Road Bangkok", food: "bkkChinatown" })
     ] };
 }
 
@@ -984,7 +992,7 @@ function day3PO(dk, opt) {
       S("11:30", "Karon Viewpoint", "Kata Noi, Kata and Karon bays in one shot; 10 minutes.", { map: "Karon Viewpoint" }),
       S("12:15", "Phuket Old Town: lunch + walk", `${isCNY(x) ? "Chinese New Year day: lanterns, shrines, maybe lion dances. " : isCNYEve(x) ? "CNY Eve: lanterns up all over the old town. " : ""}Thalang Road, Soi Romanee, Peranakan shophouses; lunch at Mee Ton Poe or One Chun.`, { map: "Thalang Road Phuket Town", food: "oldtown" }),
       S("15:40", "Drive to Kamala (~50 min)", "No separate beach stop: Café del Mar sits on Kamala Beach.", { route: ["Thalang Road Phuket Town", "Cafe del Mar Phuket"], img: false }),
-      S("17:00", "Café del Mar: sunset table", `Book the 17:00 restaurant slot (tables for 2–8 open at 15:00, 16:00, 17:00 and 18:00 on 4, 5 and 6 Feb, SevenRooms, checked 3 Dec 2026). ฿1,000 pp minimum, all on food and drinks; table held 2 hours, so it covers sunset ~18:30.${fire ? " Fire shows tonight (Fri to Sun)." : " Fire shows are Fri to Sun only."}`, { map: "Cafe del Mar Phuket", cost: "฿1,000–1,500 pp" }),
+      S("17:00", "Café del Mar: sunset table", `Book the 17:00 Restaurant (or The Harem) slot for 6 on SevenRooms: wide open on 4 Feb when checked on 5 Dec 2026. Prepaid and non-refundable: a ฿1,000 pp food-and-drink credit; the table is yours for 2 hours, so it covers sunset ~18:34. A 10% service charge and taxes may be added (not confirmed).${fire ? " Fire shows tonight (Fri to Sun)." : " Fire shows are Fri to Sun only."}`, { map: "Cafe del Mar Phuket", cost: "฿1,000–1,500 pp" }),
       S("19:15", "Back to Patong (~30 min)", "", { route: ["Cafe del Mar Phuket", "Patong Beach"], img: false }),
       S("20:00", "Dinner", "", { food: "dinnerD2" }),
       S("21:30", "Last night on Bangla", "Optional: Muay Thai at Bangla Boxing Stadium tonight instead of Day 2 (add-on; check the fight calendar).", { map: "Bangla Road Patong", cost: "฿500–1,000 pp" })
@@ -1019,7 +1027,7 @@ function day4PB(dk, opt = "pb") {
       S(leave, "Van to Phuket airport (~1 h)", "About ฿1,200 per van, pre-booked (see Getting around).", { route: ["Patong Beach", "Phuket International Airport"], cost: `≈ ${thb(vpp("airOut"))} pp`, img: false }),
       S(h.depT || "13:00", `${h.airline || "Flight"} ${h.fn || ""} to Bangkok ${ap[0]}`, `Lands ${h.arrT || ""}. Check the cabin-bag allowance on this fare.`, { img: false }),
       S(h.arrT ? addMin(h.arrT, 45) : "16:00", "Grab to Khao San (~45–60 min), check in", "", { route: [ap[1], "Khao San Road Bangkok"], img: false }),
-      S(h.arrT && toMin(h.arrT) < toMin("17:00") ? "18:00" : (h.arrT ? addMin(h.arrT, 150) : "19:00"), "Chinatown street food", `Yaowarat Road at night. Nai Ek Roll Noodles was Michelin-listed (2019 article, open till midnight then).${x.wd === "Monday" ? " Pa Tong Go Savoey is closed on Mondays." : ""}`, { map: "Yaowarat Road Bangkok", food: "bkkChinatown" }),
+      S(h.arrT && toMin(h.arrT) < toMin("17:00") ? "18:00" : (h.arrT ? addMin(h.arrT, 150) : "19:00"), "Chinatown street food", `${isCNY(x) ? "Chinese New Year night: the 2027 Yaowarat programme and road closures were not announced yet (checked 5 Dec 2026; the 2026 event was cancelled during royal mourning), and some shops close for the holiday. " : ""}Yaowarat Road at night. Nai Ek Roll Noodles was Michelin-listed (2019 article, open till midnight then).${x.wd === "Monday" ? " Pa Tong Go Savoey is closed on Mondays." : ""}`, { map: "Yaowarat Road Bangkok", food: "bkkChinatown" }),
       S("22:30", "Khao San Road", "Bars, street food and music; 10 min from Chinatown by Grab.", { map: "Khao San Road Bangkok", img: "khaosan" })
     ] };
 }
@@ -1094,7 +1102,7 @@ const buildDays = (opt = state.opt, dk = state.date) => ({
 const PAT = "https://www.phuketalltours.com/phuket-private-boat-charter/privare-speedboat-charters-service.htm";
 const BOATS = [
   { id: "shared", short: "Shared: Phi Phi + Bamboo", lab: "shared boat", tag: "Most reviewed", kind: "Shared speedboat, 35–70 people", img: "mayabay",
-    gallery: ["mayabay", "bamboo", "phiphidon", "speedboat"], ppFixed: 2596, early: "No, peak hours", back: "~18:30",
+    gallery: ["mayabay", "bamboo", "phiphidon", "speedboat"], ppFixed: 2500, early: "No, peak hours", back: "~18:30",
     trust: "GetYourGuide 4.6 · 22,696 reviews", trusted: true,
     name: "Shared speedboat: Phi Phi, Maya Bay + Bamboo Island (One Asia)",
     what: "The most-booked Phi Phi day trip on GetYourGuide. A big shared speedboat from Phuket: Maya Bay (the beach from the film The Beach), Pileh Lagoon, Viking Cave, Monkey Beach, a buffet lunch on Phi Phi Don, then Bamboo Island.",
@@ -1102,7 +1110,7 @@ const BOATS = [
     incl: ["Shared hotel pickup and drop-off (07:00–08:00)", "National park fee (in this option)", "Speedboat, guide, mask and snorkel", "Buffet lunch, water, juice, fruit"],
     ask: ["Towel, tips", "Vegetarian plates at lunch (ask when booking)", "Klook sells similar tours from ₹2,138–2,874 pp, excluding pickup and park fee; Klook's Khai tour has a vegetarian buffet option"],
     good: "Huge review count, free cancellation up to 24 h. Sea Angel (4.4, 2,272 reviews) is ฿200 cheaper with pickup and park fee: ฿2,396.", watch: "Big boat (35–70 people), fixed timetable, Maya Bay at its busiest, short stops.",
-    src: "Saved page, 30 Nov 2026: GetYourGuide, One Asia Corporation, \"Day Trip with Shared Transfer including National Park Fee\", $459.00 for 6 adults on Sat 6 Feb = $76.50 = ฿2,596 pp. The $42 promo did not apply.",
+    src: "Saved page, 30 Nov 2026: GetYourGuide, One Asia Corporation, \"Day Trip with Shared Transfer including National Park Fee\", $459.00 for 6 adults on Sat 6 Feb = $76.50 = ฿2,596 pp. The $42 promo did not apply. Re-checked live 5 Dec 2026 02:13 EST for Wed 3 Feb, 6 adults: shared transfer with park fee ฿15,600 (฿2,600 pp); shared transfer without park fee ฿12,600 + ฿400 pp cash = ฿2,500 pp (used here). Pickup 07:00–08:00.",
     book: [["GetYourGuide", "https://www.getyourguide.com/phuket-l32123/phuket-phi-phi-and-bamboo-island-trip-with-buffet-lunch-t431461/"]] },
   { id: "sharedPrem", short: "Premium shared: V. Marine", lab: "premium shared boat", tag: "Best shared", kind: "Shared premium speedboat, max 28", img: "bamboo",
     gallery: ["bamboo", "mayabay", "pileh", "phiphidon"], ppFixed: 3694, early: "No", back: "~18:00",
@@ -1127,7 +1135,7 @@ const BOATS = [
     src: "Saved page, 30 Nov 2026: Viator, $168.77 per person for Fri 5 Feb 2027 (06:00 start, \"only 8 spots left\") = ฿5,726 pp. Klook lists Simba's sunrise tour from ₹15,295 pp.",
     book: [["Viator", "https://www.viator.com/tours/Phuket/Phi-Phi-Sunrise-by-Simba-Sea-Trips/d349-85890P5"]] },
   { id: "ppLongtail", short: "Phi Phi: speedboat + private longtail", lab: "private longtail at Phi Phi", tag: "Recommended", kind: "Shared speedboat across, then a private longtail for your 6 (3 h)", img: "longtail",
-    gallery: ["longtail", "mayabay", "pileh", "ppview"], boat: 20439, fee: 400, early: "Depends on pickup (07:15–09:00)", back: "~16:30", how: "with your own private longtail",
+    gallery: ["longtail", "mayabay", "pileh", "ppview"], boat: 20400, fee: 400, early: "Depends on pickup (07:15–09:00)", back: "~16:30", how: "with your own private longtail",
     trust: "GetYourGuide 4.6 · 95 reviews", trusted: true,
     name: "Phi Phi with your own private longtail, hotel transfer included (Tourly Tours)",
     what: "The cheapest checked way to have a private boat at Phi Phi: a shared speedboat across from Phuket, then a longtail and captain for just the 6 of you for 3 hours around the islands. You set the pace and the order of the stops.",
@@ -1135,10 +1143,10 @@ const BOATS = [
     incl: ["Hotel pickup and drop-off", "Speedboat Phuket ⇄ Phi Phi", "3 h private longtail with captain", "Snorkel gear, life jackets, water, fruit, insurance"],
     ask: ["National park fee ฿400 pp in cash (not included)", "Lunch", "The exact stops, and whether Maya Bay is on the longtail route"],
     good: "A private boat at Phi Phi for about ฿1,200 pp more than the big shared tour. Free cancellation per GetYourGuide terms.", watch: "The crossing itself is on a shared speedboat, and the private part is 3 hours, so it is shorter than a full private charter.",
-    src: "Live on GetYourGuide, 5 Dec 2026 13:30 ICT: $600.18 for 6 adults on Thu 4 Feb 2027, all taxes and fees included ≈ ฿20,439 at $1 = ฿34.055 (ECB, 4 Dec 2026). Park fee ฿400 pp extra.",
+    src: "Live on GetYourGuide, 5 Dec 2026 13:30 ICT: $600.18 for 6 adults on Thu 4 Feb 2027, all taxes and fees included ≈ ฿20,439 at $1 = ฿34.055 (ECB, 4 Dec 2026). Park fee ฿400 pp extra. Wed 3 Feb: ฿20,400 for 6 (live 5 Dec 2026 02:13 EST, only 10 spots left).",
     book: [["GetYourGuide", "https://www.getyourguide.com/muang-krabi-l214034/phuket-phi-phi-private-longtail-boat-with-hotel-transfer-t1258341/"]] },
   { id: "pngLongtail", short: "Phang Nga Bay: private longtail", lab: "private longtail, Phang Nga Bay", tag: "Best value private", kind: "Private longtail for your 6 (4 h) + a hired van", img: "jamesbond",
-    gallery: ["jamesbond", "panyi", "hongcave", "longtail"], boat: 5300, fee: 300, extra: 500, early: "Your pick: 08:00 or 10:00", back: "~16:15", place: "Phang Nga Bay", how: "by private longtail",
+    gallery: ["jamesbond", "panyi", "hongcave", "longtail"], boat: 5290, fee: 300, extra: 500, early: "Your pick: 08:00 or 10:00", back: "~16:15", place: "Phang Nga Bay", how: "by private longtail",
     trust: "GetYourGuide 4.8 · 28 reviews", trusted: true,
     name: "Phang Nga Bay private longtail: James Bond Island + Koh Panyee (Discover Thailand)",
     what: "Not Phi Phi, but the cheapest checked private boat with big scenery: limestone towers, James Bond Island and the Koh Panyee stilt village. Your own longtail and captain for 4 hours from a pier near Phang Nga town, about 1 h 50 m by van from Patong.",
@@ -1160,7 +1168,7 @@ const BOATS = [
     src: "Live on GetYourGuide, 5 Dec 2026 13:32 ICT: $191.23 for 6 adults, 6 h, Thu 4 Feb 2027 ≈ ฿6,512 at $1 = ฿34.055 (same on Fri 5 Feb). Operator rating from Google Maps via SerpApi, 5 Dec 2026. Cheaper unverified: Rawai beach booths ฿1,500–2,500 per boat (phuket101.net, prices checked Oct 2026); haggle and check life jackets.",
     book: [["GetYourGuide", "https://www.getyourguide.com/phuket-city-l187/coral-island-private-longtail-boat-tour-from-phuket-t522629/"]] },
   { id: "privGYG", short: "Private: Phuket Private Boats", lab: "private boat", tag: "Private speedboat · best value", kind: "Private speedboat, your 6 only (up to 8)", img: "pileh",
-    gallery: ["pileh", "mayabay", "ppview", "speedboat"], boat: 32061, fee: 400, early: "Yes, you set the time", back: "~17:00",
+    gallery: ["pileh", "mayabay", "ppview", "speedboat"], boat: 32000, fee: 400, early: "Yes, you set the time", back: "~17:00",
     trust: "GetYourGuide 4.7 · 25 reviews (not found on Google Maps)", trusted: true,
     name: "Private speedboat: Phi Phi, Maya Bay + Khai (Phuket Private Boats)",
     what: "Your own speedboat and crew, booked through GetYourGuide so you get free cancellation and platform support. You set the route and timing: Maya Bay early, a long Pileh Lagoon swim, the Phi Phi Viewpoint, and your own music.",
@@ -1168,7 +1176,7 @@ const BOATS = [
     incl: ["Private speedboat, captain and crew, up to 8 people", "Private pickup and drop-off from anywhere in Phuket", "Lunch, seasonal fruit, snorkel gear, life jackets, guide, insurance"],
     ask: ["฿400 pp park fee, paid on the spot (counted here)", "Alcohol, tips", "Swap Khai for Bamboo Island if you prefer"],
     good: "Private boat with transport and lunch included, plus free cancellation.", watch: "Only 25 reviews; the operator didn't show up on Google Maps.",
-    src: "Saved page, 30 Nov 2026: GetYourGuide, Phuket Private Boats, $941.51 for 6 on Sat 6 Feb = ฿31,946 ÷ 6 + ฿400 park fee paid on the spot. Re-checked live 5 Dec 2026 13:37 ICT: $941.45 for 6 on Thu 4 Feb 2027 ≈ ฿32,061 at $1 = ฿34.055.",
+    src: "Saved page, 30 Nov 2026: GetYourGuide, Phuket Private Boats, $941.51 for 6 on Sat 6 Feb = ฿31,946 ÷ 6 + ฿400 park fee paid on the spot. Re-checked live 5 Dec 2026 13:37 ICT: $941.45 for 6 on Thu 4 Feb 2027 ≈ ฿32,061 at $1 = ฿34.055; ฿32,000 for 6 on Wed 3 Feb (live, 02:14 EST).",
     book: [["GetYourGuide", "https://www.getyourguide.com/phuket-l32123/private-vip-speed-boat-charter-to-maya-bay-khai-islands-t550903/"]] },
   { id: "viPrivate", short: "Private: Viator top-rated", lab: "private boat", tag: "Most reviewed private", kind: "Private boat, up to 15", img: "longtail",
     gallery: ["longtail", "mayabay", "pileh", "bamboo"], boat: 36430, fee: 400, early: "Yes, you set the route", back: "~16:00",
@@ -1244,6 +1252,17 @@ const KBOATS = [
     good: "Cheapest private boat, flexible stops, Railay included, stay out for sunset.", watch: "The booth's Google rating is 3.1 with reports of haggling and overcharging. The online listings (Headout, TUI) are dearer but bookable in advance. Planned at ฿3,500 per boat (approx).",
     src: "Guide-reported posted rates at the Ao Nang Longtail Boat Service Club: private 5-island boat (Phra Nang, Railay, Chicken, Tup, Poda) ฿2,200 for up to 6; full day about ฿3,000. Online: Headout private longtail from $114.33 (4 h); TUI says one booking is one boat, max 6. Checked 3 Dec 2026. ฿3,500 covers the longer sunset-and-plankton trip (estimate).",
     book: [["Booth on Google Maps", gmap("Ao Nang Longtail Boat Service Club")], ["Headout", "https://www.headout.com/krabi-island-tours/krabi-private-longtail-boat-island-hopping-tour-from-ao-nang-e-49251/"], ["TUI", "https://www.tui.co.uk/things-to-do/krabi/private-longtail-boat-island-hopping-tour-from-ao-nang-460843/"]] },
+  { id: "gygLongtail", short: "Private longtail, booked online: 12:30 to sunset", lab: "private longtail (online)", tag: "Verified · reviewed", kind: "Private longtail for your 6, 6 h, booked in advance", img: "longtail",
+    gallery: ["longtail", "phranang", "chicken", "tup"], boat: 6190, fee: 400, early: "12:30 start", back: "~18:30–19:00",
+    trust: "GetYourGuide 4.7 · 1,586 reviews", trusted: true,
+    name: "Ao Nang private longtail: Poda, Tup, Chicken, Thale Waek, Railay and Phra Nang Cave Beach (Discover Thailand)",
+    what: "The same islands as the beach-booth boat, but booked in advance with free cancellation and a big review count. The 12:30 departure is sold as the sunset trip. About ฿450 pp more than the booth price.",
+    stops: ["Railay and Phra Nang Cave Beach", "Chicken Island: snorkel", "Tup Island and the Thale Waek sandbar", "Poda Island", "Sunset at sea"],
+    incl: ["Private longtail and captain, 6 h", "Snorkel masks, fruit, water", "Free cancellation until 4 Feb"],
+    ask: ["Park fee in cash: the listing says ฿200 pp, travel guides say ฿400 for foreigners (฿400 used here)", "Meeting point: Nopparat cafe, Ao Nang (no hotel pickup)", "Food"],
+    good: "Verified operator, fixed price for the boat, no haggling, sunset included.", watch: "Starts at 12:30, so the Tiger Cave morning must finish by about 12:00.",
+    src: "Live on GetYourGuide, 5 Dec 2026 02:16 EST: ฿6,190 for 6 adults on Fri 5 Feb 2027 (Option 2, 6 h, 12:30), all taxes and fees included. Alternatives seen: Railay Eco Tour 14:30–18:30 ฿6,300 (4.5 · 68); Neptune luxury longtail 14:00–18:00 ฿9,800 (4.8 · 539).",
+    book: [["GetYourGuide", "https://www.getyourguide.com/krabi-l2174/krabiao-nang-island-hopping-tour-by-private-longtail-boat-t674039/"]] },
   { id: "shared7", short: "Shared: 7 Islands sunset + plankton + BBQ", lab: "shared sunset tour", tag: "Plankton included", kind: "Shared longtail or speedboat", img: "chicken",
     gallery: ["chicken", "tup", "longtail"], ppFixed: 1700, early: "-", back: "~20:30",
     trust: "Expedia listings (GR Rungtawan ฿1,300, free cancellation); reviews not captured", trusted: true,
