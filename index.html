@@ -1076,16 +1076,16 @@ const OPTS = {
   p5: { code: "Plan 5 · group's pick", name: "Phuket + Bangkok, home Sunday night", nights: "3 nights Phuket · 1 Bangkok · 5 days", pn: 3, kn: 0, bn: 1, bkey: "1d4", days: 5, ret: "RET5", food: 3, night: 2500, bkk: 4500, bkkLabel: "1 night + Sunday", from: "Bangkok", only: ["d3"] },
   po: { code: "Plan 1", name: "Phuket only", nights: "3 nights Phuket · 4 days", pn: 3, kn: 0, bn: 0, days: 4, ret: "RET0", food: 4, night: 2500, bkk: 0, from: "Phuket" },
   pb: { code: "Plan 2", name: "Phuket + Bangkok", nights: "3 nights Phuket · 2 Bangkok · 6 days", pn: 3, kn: 0, bn: 2, days: 6, ret: "RET1", food: 3, night: 2500, bkk: 5800, from: "Bangkok" },
-  pk: { code: "Plan 3", name: "Phuket + Krabi", nights: "2 nights Phuket · 3 Krabi · 6 days", pn: 2, kn: 3, bn: 0, days: 6, ret: "RET2", food: 6, night: 3000, bkk: 0, from: "Krabi" },
-  pkb: { code: "Plan 4", name: "Phuket + Krabi + Bangkok", nights: "2 nights Phuket · 2 Krabi · 1 Bangkok · 6 days", pn: 2, kn: 2, bn: 1, days: 6, ret: "RET1", food: 5, night: 2500, bkk: 3000, from: "Bangkok" }
+  pk: { boat: "shared", code: "Plan 3", name: "Phuket + Krabi", nights: "2 nights Phuket · 3 Krabi · 6 days", pn: 2, kn: 3, bn: 0, days: 6, ret: "RET2", food: 6, night: 3000, bkk: 0, from: "Krabi" },
+  pkb: { boat: "shared", code: "Plan 4", name: "Phuket + Krabi + Bangkok", nights: "2 nights Phuket · 2 Krabi · 1 Bangkok · 6 days", pn: 2, kn: 2, bn: 1, days: 6, ret: "RET1", food: 5, night: 2500, bkk: 3000, from: "Bangkok" }
 };
 const PLAN_KEYS = ["p5", "po", "pb", "pk", "pkb"];
 const buildDays = (opt = state.opt, dk = state.date) => ({
-  po: () => [day1(dk), day2For(curBoat()), day3PO(dk, "po"), day4PO(dk)],
-  pb: () => [day1(dk), day2For(curBoat()), day3PO(dk, "pb"), day4PB(dk), day5PB(dk), day6PB(dk)],
-  p5: () => [day1(dk), day2For(curBoat()), day3PO(dk, "pb"), day4PB(dk, "p5"), day5P5(dk)],
-  pk: () => [day1(dk), day2For(curBoat()), day3(dk), day4(dk), day5P2(dk), day6P2(dk)],
-  pkb: () => [day1(dk), day2For(curBoat()), day3(dk), day4(dk), day5P1(dk), day6P1(dk)]
+  po: () => [day1(dk), day2For(curBoat(opt)), day3PO(dk, "po"), day4PO(dk)],
+  pb: () => [day1(dk), day2For(curBoat(opt)), day3PO(dk, "pb"), day4PB(dk), day5PB(dk), day6PB(dk)],
+  p5: () => [day1(dk), day2For(curBoat(opt)), day3PO(dk, "pb"), day4PB(dk, "p5"), day5P5(dk)],
+  pk: () => [day1(dk), day2For(curBoat(opt)), day3(dk), day4(dk), day5P2(dk), day6P2(dk)],
+  pkb: () => [day1(dk), day2For(curBoat(opt)), day3(dk), day4(dk), day5P1(dk), day6P1(dk)]
 })[opt]();
 
 /* ---------------- Phi Phi day: boat options ----------------
@@ -1229,7 +1229,7 @@ const BOATS = [
 const boatPP = b => b.ppFixed || Math.round(b.boat / groupN()) + b.fee + (b.extraCars ? Math.round(b.extraCars * 1500 / groupN()) : (b.extra || 0));
 const boatOK = b => !(b.max && groupN() > b.max);
 const expThb = e => e.thbFn ? e.thbFn() : e.thb;
-const curBoat = () => { const b = BOATS.find(b => b.id === state.boat); return b && boatOK(b) ? b : BOATS[0]; };
+const curBoat = (opt = state.opt) => { const id = (state.boats || {})[opt] || OPTS[opt].boat || "ppLongtail"; const b = BOATS.find(b => b.id === id); return b && boatOK(b) ? b : BOATS[0]; };
 
 /* ---------------- Krabi boat (Day 4 afternoon) ---------------- */
 const KBOATS = [
@@ -1340,14 +1340,14 @@ const store = { get(k, d) { try { const v = localStorage.getItem("pbt4:" + k); r
 const fromHash = () => ({ "plan-1": "po", "plan-2": "pb", "plan-3": "pk", "plan-4": "pkb", "plan-5": "p5" })[location.hash.slice(1)];
 const state = {
   opt: fromHash() || store.get("opt6", "p5"), date: store.get("date", null), from: store.get("from", "HYD"), back: store.get("back", "HYD"), diet: store.get("diet", "all"),
-  stay: store.get("stay", {}), day: 0, fcat: store.get("fcat", "all"), beach: store.get("beach", true), boat: store.get("boat6", "ppLongtail"), kboat: store.get("kboat", "privLongtail"),
+  stay: store.get("stay", {}), day: 0, fcat: store.get("fcat", "all"), beach: store.get("beach", true), boats: store.get("boats7", {}), kboat: store.get("kboat", "privLongtail"),
   fee: store.get("fee", true), fl: store.get("fl5", {}), adds: new Set(store.get("adds5", ["shoot"]))
 };
 if (!OPTS[state.opt]) state.opt = "p5";
 const ROUTES = ["HYD-HYD", "DEL-DEL", "BLR-BLR", "HYD-BLR"];
 if (!ROUTES.includes(state.from + "-" + state.back)) { state.from = "HYD"; state.back = "HYD"; }
 if (!state.stay || typeof state.stay !== "object") state.stay = {};
-const save = () => { store.set("opt6", state.opt); store.set("boat6", state.boat); for (const k of ["date", "from", "back", "diet", "stay", "beach", "kboat", "fee", "fcat"]) store.set(k, state[k]); store.set("adds5", [...state.adds]); store.set("fl5", state.fl); };
+const save = () => { store.set("opt6", state.opt); store.set("boats7", state.boats); for (const k of ["date", "from", "back", "diet", "stay", "beach", "kboat", "fee", "fcat"]) store.set(k, state[k]); store.set("adds5", [...state.adds]); store.set("fl5", state.fl); };
 
 /* ---------------- Budget ---------------- */
 function pick(list) { return (list || []).find(x => x.pick) || (list || [])[0] || { price: 0 }; }
@@ -1359,7 +1359,7 @@ function budget(opt = state.opt, from = state.from, back = state.back, dk = stat
   const sel = (g, list) => (list || []).find(s => s.id === state.stay[g]) || (list || []).find(s => s.rec) || (list || [])[0] || Z;
   const ps = sel("phk", PHK_STAYS[dk][o.pn]), ks = krabi ? sel("kbv", KBV_STAYS[dk][o.kn]) : Z, bs = o.bn ? sel("bkk", bkkStays(dk, o)) : Z;
   const stayPP = (ps.total + ps.rides + ks.total + ks.rides + bs.total + bs.rides) / N;
-  const acts = boatPP(curBoat()) + (krabi ? kboatPP(curKBoat()) + 600 : 0) + 400 + 990 + (state.beach ? 1500 : 0);
+  const acts = boatPP(curBoat(opt)) + (krabi ? kboatPP(curKBoat()) + 600 : 0) + 400 + 990 + (state.beach ? 1500 : 0);
   const moves = (krabi
     ? VAN.airIn + VAN.d3krabi + VAN.tiger + VAN.emerald + (opt === "pk" && rp.f === "HKT" ? 0 : VAN.kbv)
     : VAN.airIn + VAN.d3phuket + VAN.airOut) / N;
@@ -1371,7 +1371,7 @@ function budget(opt = state.opt, from = state.from, back = state.back, dk = stat
     ...(extra ? [["Night before (flight lands the evening before)", extra]] : []),
     ...(retVan ? [["Van to Phuket airport for the flight home", retVan]] : []),
     [`Stays: Phuket ${o.pn}${o.kn ? ` + Krabi ${o.kn}` : ""}${o.bn ? ` + Bangkok ${o.bn}` : ""} nights, incl. rides`, stayPP],
-    [`${curBoat().place || "Phi Phi"}, luge, massage` + (krabi ? ", Krabi boat, Emerald Pool" : "") + (state.beach ? ", Café del Mar" : ""), acts * FX],
+    [`${curBoat(opt).place || "Phi Phi"}, luge, massage` + (krabi ? ", Krabi boat, Emerald Pool" : "") + (state.beach ? ", Café del Mar" : ""), acts * FX],
     [krabi ? "Vans: airport, Day 3 to Krabi, Tiger Cave, Emerald Pool" + (opt === "pk" && rp.f === "HKT" ? "" : ", Krabi airport") : "Vans: airport in, Day 3 day van, airport out", moves * FX],
     [`Food (${o.food} days), drinks, nightlife, SIM, local rides` + (state.fee ? ", entry fee" : ""), daily * FX],
     ...(o.bkk ? [[`Bangkok (${o.bkkLabel || (o.bn === 2 ? "2 days" : "1 day")}): temples, river boat, food, night out, Grabs`, o.bkk * FX]] : []),
@@ -1723,7 +1723,7 @@ document.addEventListener("click", e => {
   const dt = e.target.closest("[data-date]");
   if (dt) { state.date = dt.dataset.date; state.day = 0; save(); render(); return; }
   const bo = e.target.closest("[data-boat]");
-  if (bo) { state.boat = bo.dataset.boat; save(); renderBoats(); renderPlan(); renderExps(); renderSegs(); renderTickets(); renderStub(); return; }
+  if (bo) { state.boats[state.opt] = bo.dataset.boat; save(); renderBoats(); renderPlan(); renderExps(); renderSegs(); renderTickets(); renderStub(); return; }
   const fs = e.target.closest("[data-fkey]");
   if (fs) { if (fs.dataset.fid) state.fl[fs.dataset.fkey] = fs.dataset.fid; else delete state.fl[fs.dataset.fkey]; save(); render(); return; }
   const kb = e.target.closest("[data-kboat]");
